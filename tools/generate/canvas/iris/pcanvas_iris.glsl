@@ -78,12 +78,11 @@ int pcanvasVertex(sampler2D atlas, vec3 position, vec4 color, vec2 uv0, mat4 mod
     pcFaceUv = vec2(0.0);
     pcTintOut = vec3(1.0);
     int vertex;
-    int canvas = pcanvasVertex(atlas, uv0, color, pcShape, pcMode, pcFace, vertex, pcOrigin, pcLocal);
+    int flags;
+    int canvas = pcanvasVertexInfo(atlas, uv0, color, pcShape, pcMode, pcFace, vertex, pcOrigin, pcLocal, pcInfo, flags);
     if (canvas == PCANVAS_HIDDEN) {
         pcShape = -1;
     } else if (canvas == PCANVAS_VISIBLE) {
-        int flags;
-        pcanvasShapeInfo(atlas, pcOrigin, pcShape, pcInfo, flags);
         pcFast = (flags & PC_FLAG_FULL_CUBE) != 0 && pcMode == 0 ? 1 : 0;
         if (pcFast == 1) {
             pcanvasFaceTexture(atlas, pcOrigin, pcInfo, pcFace, vertex, pcTile, pcFaceUv, pcUvBounds, pcTintOut, pcTranslucent);

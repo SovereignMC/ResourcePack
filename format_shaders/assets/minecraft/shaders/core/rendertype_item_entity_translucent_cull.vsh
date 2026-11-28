@@ -118,7 +118,8 @@ void main() {
     pcFaceUv = vec2(0.0);
     pcView = Position;
     int pcVertex;
-    int canvas = pcanvasVertex(Sampler0, UV0, Color, pcShape, pcMode, pcFace, pcVertex, pcOrigin, pcLocal);
+    int flags;
+    int canvas = pcanvasVertexInfo(Sampler0, UV0, Color, pcShape, pcMode, pcFace, pcVertex, pcOrigin, pcLocal, pcInfo, flags);
     if (canvas != PCANVAS_NONE) {
         sgvmPos = Position;
         sphericalVertexDistance = fog_spherical_distance(Position);
@@ -128,8 +129,6 @@ void main() {
             gl_Position = PC_CULLED_VERTEX;
             return;
         }
-        int flags;
-        pcanvasShapeInfo(Sampler0, pcOrigin, pcShape, pcInfo, flags);
         pcFast = (flags & PC_FLAG_FULL_CUBE) != 0 && pcMode == 0 ? 1 : 0;
         if (pcFast == 1) {
             pcanvasFaceTexture(Sampler0, pcOrigin, pcInfo, pcFace, pcVertex, pcTile, pcFaceUv, pcUvBounds, pcTint, pcTranslucent);

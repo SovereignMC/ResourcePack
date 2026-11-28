@@ -101,18 +101,25 @@ ivec2 pcRows(sampler2D atlas, ivec2 origin) {
 #endif
 }
 
-// Vertex stage: recognises a canvas proxy vertex and decodes its cell word. Returns PCANVAS_NONE for
-// every other vertex (a white vertex before any texture read), PCANVAS_HIDDEN for a hidden cell or an
-// occluded face (move it to PC_CULLED_VERTEX, outside the clip volume), else PCANVAS_VISIBLE with the
-// shape, debug mode, face, corner index, palette origin and cell corner.
-int pcanvasVertex(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int mode, out int face,
-        out int vertex, out ivec2 origin, out vec3 local) {
+// Vertex stage: recognises a canvas proxy vertex, decodes its cell word and reads its shape header.
+// Every proxy corner sits on a texel centre of a face-header tile (the slab models' UVs are half-texel
+// inset), while vanilla item corners sit on texel edges, so a vertex whose UV is not on a texel centre,
+// or a white one, is PCANVAS_NONE before any texture read, and an empty cell (shape 0) is
+// PCANVAS_HIDDEN before any read too. An occluded face is PCANVAS_HIDDEN after the header texel
+// alone. A visible face reads the marker and its shape header and flags together (one dependent
+// step, not two) and is PCANVAS_VISIBLE when the marker matches, with the shape, debug mode, face,
+// corner index, palette origin, cell corner, info (first element, element count, element row,
+// texture row) and flags (bit0 full cube). Hidden vertices go to PC_CULLED_VERTEX.
+int pcanvasVertexInfo(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int mode, out int face,
+        out int vertex, out ivec2 origin, out vec3 local, out ivec4 info, out int flags) {
     shape = 0;
     mode = 0;
     face = 0;
     vertex = 0;
     origin = ivec2(0);
     local = vec3(0.0);
+    info = ivec4(0);
+    flags = 0;
     ivec3 c = ivec3(color.rgb * 255.0 + 0.5);
     int word = (c.r << 16) | (c.g << 8) | c.b;
     if (word == 0xFFFFFF) {
@@ -120,6 +127,13 @@ int pcanvasVertex(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int 
     }
     ivec2 atlasSize = textureSize(atlas, 0);
     vec2 uvPx = uv0 * vec2(atlasSize);
+    vec2 offCentre = abs(fract(uvPx) - 0.5);
+    if (offCentre.x > 0.25 || offCentre.y > 0.25) {
+        return PCANVAS_NONE;
+    }
+    if ((word & 0x7FFF) == 0) {
+        return PCANVAS_HIDDEN;
+    }
     ivec2 px = ivec2(uvPx);
     if (px.x < 0 || px.y < 0 || px.x >= atlasSize.x || px.y >= atlasSize.y) {
         return PCANVAS_NONE;
@@ -129,21 +143,39 @@ int pcanvasVertex(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int 
         return PCANVAS_NONE;
     }
     ivec2 tl = px - h.rg;
-    if (tl.x < 0 || tl.y < 0 || pcTexel(atlas, tl) != PC_MARKER) {
+    if (tl.x < 0 || tl.y < 0) {
         return PCANVAS_NONE;
     }
     face = h.b - 1;
-    shape = word & 0x7FFF;
-    mode = (word >> 21) & 7;
-    if (shape == 0 || ((word >> (15 + face)) & 1) != 0) {
-        shape = 0;
+    if (((word >> (15 + face)) & 1) != 0) {
         return PCANVAS_HIDDEN;
     }
+    shape = word & 0x7FFF;
+    int base = PC_SHAPE_TEXELS * shape;
+    ivec4 marker = pcTexel(atlas, tl);
+    ivec4 header = pcAt(atlas, tl, PC_SHAPE_ROW, base);
+    ivec4 flagTexel = pcAt(atlas, tl, PC_SHAPE_ROW, base + 3);
+    ivec2 rows = pcRows(atlas, tl);
+    if (marker != PC_MARKER) {
+        shape = 0;
+        return PCANVAS_NONE;
+    }
+    mode = (word >> 21) & 7;
+    flags = flagTexel.r;
+    info = ivec4(header.r * 256 + header.g, header.b, rows.x, rows.y);
     vec2 corner = step(vec2(8.0), uvPx - vec2(tl) - vec2(float(16 * (face + 1)), 0.0));
     vertex = corner.x < 0.5 ? (corner.y < 0.5 ? 0 : 1) : (corner.y < 0.5 ? 3 : 2);
     local = vec3(PC_FACE_INFO[face * 4 + vertex]);
     origin = tl;
     return PCANVAS_VISIBLE;
+}
+
+// Vertex stage: pcanvasVertexInfo without the shape header outputs (read them with pcanvasShapeInfo).
+int pcanvasVertex(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int mode, out int face,
+        out int vertex, out ivec2 origin, out vec3 local) {
+    ivec4 info;
+    int flags;
+    return pcanvasVertexInfo(atlas, uv0, color, shape, mode, face, vertex, origin, local, info, flags);
 }
 
 // Vertex stage: the shape's element range and flags without its bounding box. info = (first element,
