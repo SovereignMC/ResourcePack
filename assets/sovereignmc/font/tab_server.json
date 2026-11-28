@@ -1,0 +1,19 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 2
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/tab/servers.png",
+      "ascent": 7,
+      "height": 7,
+      "chars": [
+        "\ue000\ue001\ue002\ue003\ue004"
+      ]
+    }
+  ]
+}
