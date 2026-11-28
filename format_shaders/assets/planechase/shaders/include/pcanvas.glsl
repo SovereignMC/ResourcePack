@@ -25,9 +25,10 @@
 // (every untinted vanilla item) leaves before any texture read. Proxy cubes face outward.
 //
 // Proxy geometry: per tile, supers of 8x4x8 cells, each split per face direction into sixteen 4x4x1
-// slabs of that face's quads (planechase:canvas/s_<sx>_<sy>_<sz>_<face>_<j>), gated by custom model
-// data flags super s, then S + 6s + d, then 7S + 16(6s + d) + j. The plugin turns a slab on only
-// while one of its cells shows that face, so the client walks, transforms and sorts only those quads.
+// slabs of four 2x2 patches of that face's quads (planechase:canvas/p_<sx>_<sy>_<sz>_<face>_<j>_<p>),
+// gated by custom model data flags super s, then S + 6s + d, then 7S + 16(6s + d) + j, then
+// 103S + 4(16(6s + d) + j) + p. The plugin turns a patch on only while one of its four cells shows
+// that face, so the client walks, transforms and sorts only those quads.
 //
 // Cost model: the vertex stage does every per-quad read. A full cube reads the header texel, the
 // marker, the shape header and flags, and its face's tile, UV corners, tint and element flags; its

@@ -6,9 +6,10 @@ RandomSource 42, multipart parts reseeded per part, variant x/y rotation and uvl
 elements, default tints), deduplicates the rendered shapes, and writes:
 
   * the resource pack pieces: the palette sprite (planechase:block/canvas_palette), the slab models
-    (planechase:canvas/s_<sx>_<sy>_<sz>_<face>_<j>: one face of the 16 cells of a 4x4x1 slab of an
-    8x4x8 super), one item definition per tile size (planechase:canvas_<x>x<y>x<z>, condition-gated
-    supers, each six condition-gated face directions of sixteen condition-gated slabs), the
+    (planechase:canvas/p_<sx>_<sy>_<sz>_<face>_<j>_<p>: one face of the 4 cells of 2x2 patch p of
+    4x4x1 slab j of an 8x4x8 super), one item definition per tile size (planechase:canvas_<x>x<y>x<z>, condition-gated
+    supers, each six condition-gated face directions of sixteen condition-gated slabs of four
+    condition-gated patches), the
     item-entity translucent shaders (vanilla + sgvm gun viewmodel + canvas) and the shared decoder
     include with the palette rows compiled in;
   * with --iris <dir>, the Iris / OptiFine shader-pack adapter (pcanvas_core.glsl + pcanvas.glsl);
@@ -57,7 +58,7 @@ FACE_INFO = [
     (0, 1, 0), (0, 0, 0), (0, 0, 1), (0, 1, 1),
     (1, 1, 1), (1, 0, 1), (1, 0, 0), (1, 1, 0),
 ]
-TILE_LADDER = [(16, 8, 16), (24, 8, 24), (32, 12, 32), (48, 12, 48), (48, 24, 48)]
+TILE_LADDER = [(16, 8, 16), (24, 8, 24)]
 MAX_TILE = TILE_LADDER[-1]
 
 RENAMED = {"chain": "iron_chain"}
@@ -610,6 +611,7 @@ def normalise(block, props):
 
 SUPER = (8, 4, 8)
 SLABS = 16
+PATCHES = 4
 
 
 def slab_cells(face, j):
@@ -626,13 +628,20 @@ def slab_cells(face, j):
     return [(lx, a, 4 * bz + b) for a in range(4) for b in range(4)]
 
 
-def slab_model(sx, sy, sz, face, j, rows):
+def patch_cells(face, j, patch):
+    """The 4 super-local cells of 2x2 patch `patch` of slab j, in tint order. A slab cell at slab_cells
+    index i = 4a + b lies in patch (a >> 1) * 2 + (b >> 1) (PlaneChase CanvasTileSize.patchIndex)."""
+    cells = slab_cells(face, j)
+    return [cells[i] for i in range(16) if ((i >> 3) << 1) + ((i & 3) >> 1) == patch]
+
+
+def patch_model(sx, sy, sz, face, j, patch, rows):
     name = FACES[face]
     left = 16 * (face + 1)
     uv = [round((left + 0.5) * 16 / SPRITE_W, 6), round(0.5 * 16 / rows, 6),
           round((left + 15.5) * 16 / SPRITE_W, 6), round(15.5 * 16 / rows, 6)]
     elements = []
-    for tint, (lx, ly, lz) in enumerate(slab_cells(face, j)):
+    for tint, (lx, ly, lz) in enumerate(patch_cells(face, j, patch)):
         cx, cy, cz = SUPER[0] * sx + lx, SUPER[1] * sy + ly, SUPER[2] * sz + lz
         elements.append({"from": [cx - 16, cy - 16, cz - 16], "to": [cx - 15, cy - 15, cz - 15],
                          "faces": {name: {"uv": uv, "texture": "#p", "tintindex": tint}}})
@@ -649,8 +658,9 @@ def colour_index(size, cx, cy, cz):
 def tile_item(size):
     """Custom model data flags (PlaneChase CanvasTileSize): supers of 8x4x8 cells, S of them indexed
     s = (sx * SY + sy) * SZ + sz; flag s turns super s on, S + 6s + d its face direction d (down, up,
-    north, south, west, east), 7S + 16(6s + d) + j slab j of that direction. Colors 8g + k: the word
-    of cell k of 2x2x2 group g, unchanged."""
+    north, south, west, east), 7S + 16(6s + d) + j slab j of that direction, 103S + 4(16(6s + d) + j)
+    + p 2x2 patch p of that slab (487 flags per super). Colors 8g + k: the word of cell k of 2x2x2
+    group g, unchanged."""
     nx, ny, nz = size[0] // SUPER[0], size[1] // SUPER[1], size[2] // SUPER[2]
     count = nx * ny * nz
     entries = []
@@ -662,16 +672,23 @@ def tile_item(size):
                 for face in range(6):
                     slabs = []
                     for j in range(SLABS):
-                        tints = [{"type": "minecraft:custom_model_data", "default": 0,
-                                  "index": colour_index(size, SUPER[0] * sx + lx, SUPER[1] * sy + ly,
-                                                        SUPER[2] * sz + lz)}
-                                 for lx, ly, lz in slab_cells(face, j)]
+                        patches = []
+                        for patch in range(PATCHES):
+                            tints = [{"type": "minecraft:custom_model_data", "default": 0,
+                                      "index": colour_index(size, SUPER[0] * sx + lx, SUPER[1] * sy + ly,
+                                                            SUPER[2] * sz + lz)}
+                                     for lx, ly, lz in patch_cells(face, j, patch)]
+                            patches.append({
+                                "type": "minecraft:condition", "property": "minecraft:custom_model_data",
+                                "index": 103 * count + PATCHES * (SLABS * (6 * s + face) + j) + patch,
+                                "on_true": {"type": "minecraft:model",
+                                            "model": f"{NS}:canvas/p_{sx}_{sy}_{sz}_{FACES[face]}_{j}_{patch}",
+                                            "tints": tints},
+                                "on_false": {"type": "minecraft:empty"}})
                         slabs.append({
                             "type": "minecraft:condition", "property": "minecraft:custom_model_data",
                             "index": 7 * count + SLABS * (6 * s + face) + j,
-                            "on_true": {"type": "minecraft:model",
-                                        "model": f"{NS}:canvas/s_{sx}_{sy}_{sz}_{FACES[face]}_{j}",
-                                        "tints": tints},
+                            "on_true": {"type": "minecraft:composite", "models": patches},
                             "on_false": {"type": "minecraft:empty"}})
                     directions.append({
                         "type": "minecraft:condition", "property": "minecraft:custom_model_data",
@@ -696,8 +713,9 @@ def write_layout(put, rows, shaders):
             for sz in range(MAX_TILE[2] // SUPER[2]):
                 for face in range(6):
                     for j in range(SLABS):
-                        put(f"assets/{NS}/models/canvas/s_{sx}_{sy}_{sz}_{FACES[face]}_{j}.json",
-                            json.dumps(slab_model(sx, sy, sz, face, j, rows), separators=SEP).encode())
+                        for patch in range(PATCHES):
+                            put(f"assets/{NS}/models/canvas/p_{sx}_{sy}_{sz}_{FACES[face]}_{j}_{patch}.json",
+                                json.dumps(patch_model(sx, sy, sz, face, j, patch, rows), separators=SEP).encode())
     for size in TILE_LADDER:
         put(f"assets/{NS}/items/canvas_{size[0]}x{size[1]}x{size[2]}.json",
             json.dumps(tile_item(size), separators=SEP).encode())
