@@ -2,7 +2,7 @@
 // (assets/planechase/shaders/include/pcanvas.glsl, #moj_import <planechase:pcanvas.glsl>) and the
 // Iris shader pack adapter (shaders/lib/pcanvas_core.glsl). Pure functions only: no inputs, outputs or
 // uniforms, so each host declares its own varyings. Written by canvas_gen.py; edit it there.
-// Targets Minecraft 1.21.8 - 1.21.11 (GLSL 330; nothing here depends on a vanilla uniform block).
+// Targets Minecraft 1.21.8 - 1.21.11 (GLSL 150, which 1.21.8's OpenGL 3.2 context requires; nothing here depends on a vanilla uniform block).
 //
 // Palette sprite (block atlas, read with texelFetch at mip 0; every data texel has alpha 255):
 //   (0,0) marker 80,67,86,255; (1,0) element row; (2,0) texture row (r,g = 16-bit row, b = format).

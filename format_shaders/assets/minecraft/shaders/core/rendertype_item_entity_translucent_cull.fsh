@@ -1,4 +1,4 @@
-#version 330
+#version 150
 #extension GL_ARB_derivative_control : enable
 #extension GL_ARB_conservative_depth : enable
 

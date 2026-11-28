@@ -1,4 +1,4 @@
-#version 330
+#version 150
 
 // PlaneChase head canvas: quads on the canvas palette's face headers are cell proxy faces (palette
 // format 4, planechase:pcanvas.glsl). A white vertex (any untinted item) skips the canvas test with no

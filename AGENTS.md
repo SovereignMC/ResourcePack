@@ -253,7 +253,7 @@ uses this pack's core shaders unchanged.
 ## Gun viewmodel core shader
 
 `assets/minecraft/shaders/core/rendertype_item_entity_translucent_cull.{vsh,fsh}` override the
-vanilla item shader (same body in 1.21.8–1.21.11 apart from `#version`; the files use 330 and
+vanilla item shader (same body in 1.21.8–1.21.11 apart from `#version`; the files use 150, since 1.21.8 runs an OpenGL 3.2 context that rejects 330, and
 import only vanilla includes). 26.1 removed this pipeline (items render through `core/item`,
 and 26.3 switched shader includes from `#moj_import` to `#include`), so on 26.x the files are
 inert and guns draw their plain item model in first person. A 26.x port needs a new hand

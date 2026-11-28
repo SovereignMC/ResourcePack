@@ -1,4 +1,4 @@
-#version 330
+#version 150
 
 // Vanilla rendertype_item_entity_translucent_cull + SovereignMC gun viewmodel lighting.
 // Arm texels (sgvmGun == 2) take their colour from the tint and are shaded like the gun.
