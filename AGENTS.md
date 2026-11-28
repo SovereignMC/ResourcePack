@@ -161,6 +161,12 @@ against a real client.
   The gun data textures (`assets/weapons/textures/item/objmc/*.png`) are exempt from
   PackSquash colour quantization and alpha optimizations; any other texture the shaders
   decode with texelFetch needs the same per-file override.
+  The generated PlaneChase canvas files (`assets/planechase/items/canvas_*.json` and
+  `assets/planechase/models/canvas/`, ~20k files, item definitions up to 26 MB) are moved out
+  of the tree before PackSquash and appended to the zip afterwards by
+  `tools/release/append_files.py` (DEFLATE 9). With them in the tree, PackSquash ran the
+  runner out of memory or hung. Keep any other bulk generated, already-minified output out of
+  PackSquash the same way.
 - `discord.yml` — posts each commit to `DISCORD_WEBHOOK`. Add `[nodiscord]` to the commit
   message to skip a commit.
 
