@@ -21,6 +21,9 @@ jobs:
   packsquash:
     name: Optimize resource pack
     runs-on: ubuntu-latest
+    # A healthy run takes 2-7 minutes. Without a cap, a runner starved of memory hangs
+    # until GitHub's 6-hour limit (or loses contact after ~45 minutes).
+    timeout-minutes: 30
     steps:
       - name: Clone repository
         uses: actions/checkout@v4
@@ -66,6 +69,12 @@ jobs:
           options: |
             pack_directory = '.'
             output_file_path = '/tmp/pack.zip'
+
+            # The pack has ~24k files (20k+ PlaneChase canvas slab models). With the defaults
+            # (one worker per CPU thread, spool buffers sized from free RAM) PackSquash ran the
+            # runner out of memory. Fewer workers and small buffers spill to disk instead.
+            threads = 2
+            spooling_buffers_size = 64
 
             # Gun viewmodel data textures: every pixel is shader data (header, vertices,
             # bone matrices), read with texelFetch. Palette quantization or alpha
