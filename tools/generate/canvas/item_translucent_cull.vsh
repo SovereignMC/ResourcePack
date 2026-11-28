@@ -58,11 +58,13 @@ flat out ivec2 pcOrigin;
 flat out ivec2 pcTile;
 flat out ivec4 pcInfo;
 flat out vec4 pcUvBounds;
+flat out vec2 pcUvStart;
+flat out vec4 pcUvAxes;
 flat out vec3 pcBoxLo;
 flat out vec3 pcBoxHi;
 flat out vec3 pcCamera;
 flat out vec3 pcTint;
-out vec2 pcFaceUv;
+out vec2 pcFaceParam;
 out vec3 pcLocal;
 out vec3 pcView;
 
@@ -115,7 +117,9 @@ void main() {
     pcBoxHi = vec3(0.0);
     pcCamera = vec3(0.0);
     pcTint = vec3(1.0);
-    pcFaceUv = vec2(0.0);
+    pcFaceParam = vec2(0.0);
+    pcUvStart = vec2(0.0);
+    pcUvAxes = vec4(0.0);
     pcView = Position;
     int pcVertex;
     int flags;
@@ -131,7 +135,7 @@ void main() {
         }
         pcFast = (flags & PC_FLAG_FULL_CUBE) != 0 && pcMode == 0 ? 1 : 0;
         if (pcFast == 1) {
-            pcanvasFaceTexture(Sampler0, pcOrigin, pcInfo, pcFace, pcVertex, pcTile, pcFaceUv, pcUvBounds, pcTint, pcTranslucent);
+            pcanvasFaceTexture(Sampler0, UV0, pcOrigin, pcInfo, pcFace, pcVertex, pcTile, pcFaceParam, pcUvStart, pcUvAxes, pcUvBounds, pcTint, pcTranslucent);
         } else {
             pcanvasShapeBox(Sampler0, pcOrigin, pcShape, pcBoxLo, pcBoxHi);
             pcCamera = -(transpose(mat3(ModelViewMat)) * ModelViewMat[3].xyz);

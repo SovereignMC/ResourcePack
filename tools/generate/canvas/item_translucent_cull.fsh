@@ -61,11 +61,13 @@ flat in ivec2 pcOrigin;
 flat in ivec2 pcTile;
 flat in ivec4 pcInfo;
 flat in vec4 pcUvBounds;
+flat in vec2 pcUvStart;
+flat in vec4 pcUvAxes;
 flat in vec3 pcBoxLo;
 flat in vec3 pcBoxHi;
 flat in vec3 pcCamera;
 flat in vec3 pcTint;
-in vec2 pcFaceUv;
+in vec2 pcFaceParam;
 in vec3 pcLocal;
 in vec3 pcView;
 
@@ -77,7 +79,7 @@ void main() {
             discard;
         }
         if (pcFast == 1) {
-            vec4 texel = pcanvasFaceTexel(Sampler0, pcTile, pcFaceUv, pcUvBounds, pcTranslucent);
+            vec4 texel = pcanvasFaceTexel(Sampler0, pcTile, pcFaceParam, pcUvStart, pcUvAxes, pcUvBounds, pcTranslucent);
             if (texel.a < 0.1) {
                 discard;
             }

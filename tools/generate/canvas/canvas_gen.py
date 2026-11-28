@@ -5,11 +5,11 @@ texture from a client jar, resolves each state the way a block display renders i
 RandomSource 42, multipart parts reseeded per part, variant x/y rotation and uvlock baked into the
 elements, default tints), deduplicates the rendered shapes, and writes:
 
-  * the resource pack pieces: the palette sprite (planechase:block/canvas_palette), the slab models
-    (planechase:canvas/p_<sx>_<sy>_<sz>_<face>_<j>_<p>: one face of the 4 cells of 2x2 patch p of
-    4x4x1 slab j of an 8x4x8 super), one item definition per tile size (planechase:canvas_<x>x<y>x<z>, condition-gated
-    supers, each six condition-gated face directions of sixteen condition-gated slabs of four
-    condition-gated patches), the
+  * the resource pack pieces: the palette sprite (planechase:block/canvas_palette), per 4x4x1 slab of
+    an 8x4x8 super (three-digit base-36 key K) the models planechase:c/{p,m}K<patch> (a 2x2 patch as
+    four quads or one merged quad) and planechase:c/{f,u}K (the slab as sixteen quads or one uniform
+    quad), all children of planechase:c/base, one item definition per tile size (planechase:canvas_<x>x<y>x<z>: condition-gated
+    supers and face directions, string-selected slab and patch states), the
     item-entity translucent shaders (vanilla + sgvm gun viewmodel + canvas) and the shared decoder
     include with the palette rows compiled in;
   * with --iris <dir>, the Iris / OptiFine shader-pack adapter (pcanvas_core.glsl + pcanvas.glsl);
@@ -635,18 +635,56 @@ def patch_cells(face, j, patch):
     return [cells[i] for i in range(16) if ((i >> 3) << 1) + ((i & 3) >> 1) == patch]
 
 
-def patch_model(sx, sy, sz, face, j, patch, rows):
-    name = FACES[face]
+def header_uv(face, rows, inset):
+    """Face-header tile UV with corners `inset` texels in from the tile edge (on texel centres). The
+    shader reads the inset as the quad's span in cells: 0 one cell, 1 two (a merged 2x2 patch), 2 four
+    (a uniform 4x4 slab)."""
     left = 16 * (face + 1)
-    uv = [round((left + 0.5) * 16 / SPRITE_W, 6), round(0.5 * 16 / rows, 6),
-          round((left + 15.5) * 16 / SPRITE_W, 6), round(15.5 * 16 / rows, 6)]
+    lo = inset + 0.5
+    hi = 15.5 - inset
+    return [round((left + lo) * 16 / SPRITE_W, 6), round(lo * 16 / rows, 6),
+            round((left + hi) * 16 / SPRITE_W, 6), round(hi * 16 / rows, 6)]
+
+
+MODEL_DIR = "c"
+BASE_MODEL = f"{NS}:{MODEL_DIR}/base"
+DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
+
+
+def base_model():
+    return {"textures": {"p": f"{NS}:block/canvas_palette", "particle": f"{NS}:block/canvas_palette"}}
+
+
+def slab_key(sx, sy, sz, face, j):
+    """Short base-36 name of a slab of the largest tile: its index (((sx * SY + sy) * SZ + sz) * 6 + face)
+    * 16 + j over the largest tile's supers, three digits."""
+    ny, nz = MAX_TILE[1] // SUPER[1], MAX_TILE[2] // SUPER[2]
+    index = (((sx * ny + sy) * nz + sz) * 6 + face) * SLABS + j
+    return DIGITS[index // 1296] + DIGITS[(index // 36) % 36] + DIGITS[index % 36]
+
+
+def cell_quads_model(sx, sy, sz, face, cells, rows):
+    """One single-cell quad of face `face` per cell, tint i for cells[i]."""
+    name = FACES[face]
+    uv = header_uv(face, rows, 0)
     elements = []
-    for tint, (lx, ly, lz) in enumerate(patch_cells(face, j, patch)):
+    for tint, (lx, ly, lz) in enumerate(cells):
         cx, cy, cz = SUPER[0] * sx + lx, SUPER[1] * sy + ly, SUPER[2] * sz + lz
         elements.append({"from": [cx - 16, cy - 16, cz - 16], "to": [cx - 15, cy - 15, cz - 15],
                          "faces": {name: {"uv": uv, "texture": "#p", "tintindex": tint}}})
-    return {"textures": {"p": f"{NS}:block/canvas_palette", "particle": f"{NS}:block/canvas_palette"},
-            "elements": elements}
+    return {"parent": BASE_MODEL, "elements": elements}
+
+
+def merged_quad_model(sx, sy, sz, face, cells, inset, rows):
+    """One quad of face `face` covering every cell of `cells` (a planar square), tint 0."""
+    name = FACES[face]
+    xs = [SUPER[0] * sx + c[0] for c in cells]
+    ys = [SUPER[1] * sy + c[1] for c in cells]
+    zs = [SUPER[2] * sz + c[2] for c in cells]
+    element = {"from": [min(xs) - 16, min(ys) - 16, min(zs) - 16],
+               "to": [max(xs) - 15, max(ys) - 15, max(zs) - 15],
+               "faces": {name: {"uv": header_uv(face, rows, inset), "texture": "#p", "tintindex": 0}}}
+    return {"parent": BASE_MODEL, "elements": [element]}
 
 
 def colour_index(size, cx, cy, cz):
@@ -655,14 +693,28 @@ def colour_index(size, cx, cy, cz):
     return 8 * g + ((cx & 1) << 2) + ((cy & 1) << 1) + (cz & 1)
 
 
+MODEL_KINDS = (("p", "patch"), ("m", "merged patch"), ("f", "full slab"), ("u", "uniform slab"))
+
+
 def tile_item(size):
-    """Custom model data flags (PlaneChase CanvasTileSize): supers of 8x4x8 cells, S of them indexed
-    s = (sx * SY + sy) * SZ + sz; flag s turns super s on, S + 6s + d its face direction d (down, up,
-    north, south, west, east), 7S + 16(6s + d) + j slab j of that direction, 103S + 4(16(6s + d) + j)
-    + p 2x2 patch p of that slab (487 flags per super). Colors 8g + k: the word of cell k of 2x2x2
-    group g, unchanged."""
+    """Custom model data (PlaneChase CanvasTileSize): supers of 8x4x8 cells, S of them indexed
+    s = (sx * SY + sy) * SZ + sz. Flags: s turns super s on, S + 6s + d its face direction d (down, up,
+    north, south, west, east). Strings: k = 16(6s + d) + j is slab j's state ("p" its patches decide,
+    "f" sixteen single-cell quads, "u" one 4x4 quad, empty none), 96S + 4k + p patch p's state ("p"
+    four single-cell quads, "m" one 2x2 quad, empty none). A merged quad's tint is its first cell's
+    word. Colors 8g + k: the word of cell k of 2x2x2 group g."""
     nx, ny, nz = size[0] // SUPER[0], size[1] // SUPER[1], size[2] // SUPER[2]
     count = nx * ny * nz
+    empty = {"type": "minecraft:empty"}
+
+    def tints_of(sx, sy, sz, cells):
+        return [{"type": "minecraft:custom_model_data", "default": 0,
+                 "index": colour_index(size, SUPER[0] * sx + lx, SUPER[1] * sy + ly, SUPER[2] * sz + lz)}
+                for lx, ly, lz in cells]
+
+    def model(name, tints):
+        return {"type": "minecraft:model", "model": f"{NS}:{MODEL_DIR}/{name}", "tints": tints}
+
     entries = []
     for sx in range(nx):
         for sy in range(ny):
@@ -672,33 +724,35 @@ def tile_item(size):
                 for face in range(6):
                     slabs = []
                     for j in range(SLABS):
+                        k = SLABS * (6 * s + face) + j
+                        key = slab_key(sx, sy, sz, face, j)
+                        cells = slab_cells(face, j)
                         patches = []
                         for patch in range(PATCHES):
-                            tints = [{"type": "minecraft:custom_model_data", "default": 0,
-                                      "index": colour_index(size, SUPER[0] * sx + lx, SUPER[1] * sy + ly,
-                                                            SUPER[2] * sz + lz)}
-                                     for lx, ly, lz in patch_cells(face, j, patch)]
+                            pc = patch_cells(face, j, patch)
                             patches.append({
-                                "type": "minecraft:condition", "property": "minecraft:custom_model_data",
-                                "index": 103 * count + PATCHES * (SLABS * (6 * s + face) + j) + patch,
-                                "on_true": {"type": "minecraft:model",
-                                            "model": f"{NS}:canvas/p_{sx}_{sy}_{sz}_{FACES[face]}_{j}_{patch}",
-                                            "tints": tints},
-                                "on_false": {"type": "minecraft:empty"}})
+                                "type": "minecraft:select", "property": "minecraft:custom_model_data",
+                                "index": 96 * count + PATCHES * k + patch,
+                                "cases": [
+                                    {"when": "p", "model": model(f"p{key}{patch}", tints_of(sx, sy, sz, pc))},
+                                    {"when": "m", "model": model(f"m{key}{patch}", tints_of(sx, sy, sz, pc[:1]))}],
+                                "fallback": empty})
                         slabs.append({
-                            "type": "minecraft:condition", "property": "minecraft:custom_model_data",
-                            "index": 7 * count + SLABS * (6 * s + face) + j,
-                            "on_true": {"type": "minecraft:composite", "models": patches},
-                            "on_false": {"type": "minecraft:empty"}})
+                            "type": "minecraft:select", "property": "minecraft:custom_model_data", "index": k,
+                            "cases": [
+                                {"when": "p", "model": {"type": "minecraft:composite", "models": patches}},
+                                {"when": "f", "model": model(f"f{key}", tints_of(sx, sy, sz, cells))},
+                                {"when": "u", "model": model(f"u{key}", tints_of(sx, sy, sz, cells[:1]))}],
+                            "fallback": empty})
                     directions.append({
                         "type": "minecraft:condition", "property": "minecraft:custom_model_data",
                         "index": count + 6 * s + face,
                         "on_true": {"type": "minecraft:composite", "models": slabs},
-                        "on_false": {"type": "minecraft:empty"}})
+                        "on_false": empty})
                 entries.append({
                     "type": "minecraft:condition", "property": "minecraft:custom_model_data", "index": s,
                     "on_true": {"type": "minecraft:composite", "models": directions},
-                    "on_false": {"type": "minecraft:empty"}})
+                    "on_false": empty})
     return {"model": {"type": "minecraft:composite", "models": entries}}
 
 
@@ -707,15 +761,28 @@ SEP = (",", ":")
 
 def write_layout(put, rows, shaders):
     """Calls put(relative path, bytes) for every model and item definition, then for each
-    (path, bytes) of `shaders`."""
+    (path, bytes) of `shaders`. Under planechase:c/ (parent c/base holds the palette texture), per
+    slab of the largest tile with three-digit base-36 key K (slab_key): pK<patch> (four cells), mK<patch>
+    (one 2x2 quad), fK (sixteen cells) and uK (one 4x4 quad)."""
+    folder = f"assets/{NS}/models/{MODEL_DIR}"
+    put(f"{folder}/base.json", json.dumps(base_model(), separators=SEP).encode())
     for sx in range(MAX_TILE[0] // SUPER[0]):
         for sy in range(MAX_TILE[1] // SUPER[1]):
             for sz in range(MAX_TILE[2] // SUPER[2]):
                 for face in range(6):
                     for j in range(SLABS):
+                        key = slab_key(sx, sy, sz, face, j)
                         for patch in range(PATCHES):
-                            put(f"assets/{NS}/models/canvas/p_{sx}_{sy}_{sz}_{FACES[face]}_{j}_{patch}.json",
-                                json.dumps(patch_model(sx, sy, sz, face, j, patch, rows), separators=SEP).encode())
+                            pc = patch_cells(face, j, patch)
+                            put(f"{folder}/p{key}{patch}.json",
+                                json.dumps(cell_quads_model(sx, sy, sz, face, pc, rows), separators=SEP).encode())
+                            put(f"{folder}/m{key}{patch}.json",
+                                json.dumps(merged_quad_model(sx, sy, sz, face, pc, 1, rows), separators=SEP).encode())
+                        cells = slab_cells(face, j)
+                        put(f"{folder}/f{key}.json",
+                            json.dumps(cell_quads_model(sx, sy, sz, face, cells, rows), separators=SEP).encode())
+                        put(f"{folder}/u{key}.json",
+                            json.dumps(merged_quad_model(sx, sy, sz, face, cells, 2, rows), separators=SEP).encode())
     for size in TILE_LADDER:
         put(f"assets/{NS}/items/canvas_{size[0]}x{size[1]}x{size[2]}.json",
             json.dumps(tile_item(size), separators=SEP).encode())
@@ -765,10 +832,12 @@ def layout(root, exact_depth, iris_dir):
         image = image.convert("RGBA")
         rows = image.height
         element_row, texture_row = palette_rows(image)
-    models = root / "assets" / NS / "models" / "canvas"
-    for old in models.glob("*.json"):
-        old.unlink()
-    models.mkdir(parents=True, exist_ok=True)
+    for folder in ("canvas", MODEL_DIR):
+        models = root / "assets" / NS / "models" / folder
+        for old in models.glob("*.json"):
+            old.unlink()
+        if models.is_dir() and not any(models.iterdir()):
+            models.rmdir()
 
     def put(rel, data):
         target = root / rel

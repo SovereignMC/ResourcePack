@@ -25,10 +25,10 @@
 // (every untinted vanilla item) leaves before any texture read. Proxy cubes face outward.
 //
 // Proxy geometry: per tile, supers of 8x4x8 cells, each split per face direction into sixteen 4x4x1
-// slabs of four 2x2 patches of that face's quads (planechase:canvas/p_<sx>_<sy>_<sz>_<face>_<j>_<p>),
-// gated by custom model data flags super s, then S + 6s + d, then 7S + 16(6s + d) + j, then
-// 103S + 4(16(6s + d) + j) + p. The plugin turns a patch on only while one of its four cells shows
-// that face, so the client walks, transforms and sorts only those quads.
+// slabs of four 2x2 patches. Flags gate supers (s) and directions (S + 6s + d); strings select each
+// slab (16(6s + d) + j: patches, sixteen quads, or one uniform 4x4 quad) and each patch (96S + 4k + p:
+// four quads or one merged 2x2 quad). A merged or uniform quad covers cells of one opaque full-cube
+// shape and carries its first cell's word; its header UV inset tells the shader its span.
 //
 // Cost model: the vertex stage does every per-quad read. A full cube reads the header texel, the
 // marker, the shape header and flags, and its face's tile, UV corners, tint and element flags; its
@@ -205,10 +205,15 @@ void pcanvasShapeHeader(sampler2D atlas, ivec2 origin, int shape, out ivec4 info
 }
 
 // Vertex stage, full cubes only: the texture of the proxy face itself (the cube's only element has
-// exactly the proxy's geometry). uv is this corner's texel coordinate (0..16), uvBounds the face's
-// clamped texel rectangle (min.xy, max.zw), tile the tile's atlas origin.
-void pcanvasFaceTexture(sampler2D atlas, ivec2 origin, ivec4 info, int face, int vertex, out ivec2 tile,
-        out vec2 uv, out vec4 uvBounds, out vec3 tint, out int translucent) {
+// exactly the proxy's geometry). uv0 is the vertex's own header UV: its corner sits `inset` texels in
+// from the header tile edge, and the inset is the quad's span in cells (0 one cell, 1 a merged 2x2
+// patch, 2 a uniform 4x4 slab of one shape). param is this corner's cell parameter (0..span on the
+// face's two axes), interpolated across the quad; uvStart and uvAxes (u axis xy, v axis zw) map the
+// fractional part of it to the face's texel coordinate (0..16), so the texture repeats once per cell.
+// uvBounds is the face's clamped texel rectangle (min.xy, max.zw), tile the tile's atlas origin.
+void pcanvasFaceTexture(sampler2D atlas, vec2 uv0, ivec2 origin, ivec4 info, int face, int vertex,
+        out ivec2 tile, out vec2 param, out vec2 uvStart, out vec4 uvAxes, out vec4 uvBounds, out vec3 tint,
+        out int translucent) {
     int base = info.x * PC_ELEMENT_TEXELS;
     int fb = base + PC_FACE_TEXELS + face * 4;
     ivec4 fa = pcAt(atlas, origin, info.z, fb);
@@ -216,19 +221,29 @@ void pcanvasFaceTexture(sampler2D atlas, ivec2 origin, ivec4 info, int face, int
     ivec4 fv = pcAt(atlas, origin, info.z, fb + 2);
     tint = vec3(pcAt(atlas, origin, info.z, fb + 3).rgb) / 255.0;
     translucent = (pcAt(atlas, origin, info.z, base + 3).r >> 3) & 1;
-    vec2 uv0 = vec2(pcUv(fu.r), pcUv(fu.g));
-    vec2 uv3 = vec2(pcUv(fu.b), pcUv(fv.r));
-    vec2 uv1 = vec2(pcUv(fv.g), pcUv(fv.b));
-    vec2 uv2 = uv3 + uv1 - uv0;
-    uv = vertex == 0 ? uv0 : (vertex == 1 ? uv1 : (vertex == 2 ? uv2 : uv3));
-    vec2 lo = min(min(uv0, uv1), min(uv2, uv3)) + 1e-3;
-    uvBounds = vec4(lo, max(lo, max(max(uv0, uv1), max(uv2, uv3)) - 1e-3));
+    vec2 c0 = vec2(pcUv(fu.r), pcUv(fu.g));
+    vec2 c3 = vec2(pcUv(fu.b), pcUv(fv.r));
+    vec2 c1 = vec2(pcUv(fv.g), pcUv(fv.b));
+    vec2 c2 = c3 + c1 - c0;
+    uvStart = c0;
+    uvAxes = vec4(c3 - c0, c1 - c0);
+    ivec2 inTile = ivec2(uv0 * vec2(textureSize(atlas, 0))) - origin - ivec2(16 * (face + 1), 0);
+    int inset = min(min(inTile.x, 15 - inTile.x), min(inTile.y, 15 - inTile.y));
+    float span = inset >= 2 ? 4.0 : (inset == 1 ? 2.0 : 1.0);
+    vec2 corner = vertex == 0 ? vec2(0.0) : (vertex == 1 ? vec2(0.0, 1.0) : (vertex == 2 ? vec2(1.0) : vec2(1.0, 0.0)));
+    param = corner * span;
+    vec2 lo = min(min(c0, c1), min(c2, c3)) + 1e-3;
+    uvBounds = vec4(lo, max(lo, max(max(c0, c1), max(c2, c3)) - 1e-3));
     int t = fa.r * 256 + fa.g;
     tile = origin + ivec2(16 * (t & 15), info.w + 16 * (t >> 4));
 }
 
-// Fragment stage, full cubes: one nearest texel of the face (alpha 1 unless translucent, cutout 0.1).
-vec4 pcanvasFaceTexel(sampler2D atlas, ivec2 tile, vec2 uv, vec4 uvBounds, int translucent) {
+// Fragment stage, full cubes: one nearest texel of the face at the cell-local fraction of param
+// (alpha 1 unless translucent, cutout 0.1).
+vec4 pcanvasFaceTexel(sampler2D atlas, ivec2 tile, vec2 param, vec2 uvStart, vec4 uvAxes, vec4 uvBounds,
+        int translucent) {
+    vec2 f = fract(param);
+    vec2 uv = uvStart + f.x * uvAxes.xy + f.y * uvAxes.zw;
     ivec2 texel = clamp(ivec2(clamp(uv, uvBounds.xy, uvBounds.zw)), ivec2(0), ivec2(15));
     vec4 color = texelFetch(atlas, tile + texel, 0);
     if (translucent == 0) {
