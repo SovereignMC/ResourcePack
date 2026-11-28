@@ -1,9 +1,11 @@
 #version 330
 
 // PlaneChase head canvas: quads on the canvas palette's face headers are cell proxy faces (palette
-// format 3, planechase:pcanvas.glsl). Hidden cells and occluded faces collapse; a full-cube face gets
-// its real texture corner, tint and vanilla face lighting here so its fragment is one texel fetch;
-// other shapes pass the shape header and camera for the fragment ray cast. The sgvm path is unchanged.
+// format 4, planechase:pcanvas.glsl). A white vertex (any untinted item) skips the canvas test with no
+// texture read. Hidden cells and occluded faces move outside the clip volume, so the rasterizer drops
+// them before any fragment; a full-cube face gets its real texture corner, tint and vanilla face
+// lighting here so its fragment is one texel fetch, and only other shapes read their bounding box and
+// pass the camera for the fragment ray cast. The sgvm path is unchanged.
 
 // Vanilla rendertype_item_entity_translucent_cull (1.21.8 - 1.21.11) + the SovereignMC gun
 // viewmodel decoder ("sgvm"). Derived from objmc by Godlander (MIT, see LICENSE-OBJMC):
@@ -123,16 +125,18 @@ void main() {
         cylindricalVertexDistance = fog_cylindrical_distance(Position);
         if (canvas == PCANVAS_HIDDEN) {
             pcShape = -1;
-            gl_Position = vec4(0.0, 0.0, 0.0, 1.0);
+            gl_Position = PC_CULLED_VERTEX;
             return;
         }
         int flags;
-        pcanvasShapeHeader(Sampler0, pcOrigin, pcShape, pcInfo, pcBoxLo, pcBoxHi, flags);
-        pcFast = (flags & 1) != 0 && pcMode == 0 ? 1 : 0;
+        pcanvasShapeInfo(Sampler0, pcOrigin, pcShape, pcInfo, flags);
+        pcFast = (flags & PC_FLAG_FULL_CUBE) != 0 && pcMode == 0 ? 1 : 0;
         if (pcFast == 1) {
             pcanvasFaceTexture(Sampler0, pcOrigin, pcInfo, pcFace, pcVertex, pcTile, pcFaceUv, pcUvBounds, pcTint, pcTranslucent);
+        } else {
+            pcanvasShapeBox(Sampler0, pcOrigin, pcShape, pcBoxLo, pcBoxHi);
+            pcCamera = -(transpose(mat3(ModelViewMat)) * ModelViewMat[3].xyz);
         }
-        pcCamera = -(transpose(mat3(ModelViewMat)) * ModelViewMat[3].xyz);
         vertexColor = minecraft_mix_light(Light0_Direction, Light1_Direction, Normal, vec4(pcTint, 1.0)) * sgvmLight;
         gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
         return;

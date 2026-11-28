@@ -5,11 +5,13 @@ texture from a client jar, resolves each state the way a block display renders i
 RandomSource 42, multipart parts reseeded per part, variant x/y rotation and uvlock baked into the
 elements, default tints), deduplicates the rendered shapes, and writes:
 
-  * the resource pack pieces: the palette sprite (planechase:block/canvas_palette), the 2x2x2 cell
-    per-face group models (planechase:canvas/g_<gx>_<gy>_<gz>_<face>: eight cells, one face each), one
-    item definition per tile size (planechase:canvas_<x>x<y>x<z>, a composite of condition-gated
-    groups, each a composite of six condition-gated faces), the item-entity translucent
-    shaders (vanilla + sgvm gun viewmodel + canvas) and the shared decoder include;
+  * the resource pack pieces: the palette sprite (planechase:block/canvas_palette), the slab models
+    (planechase:canvas/s_<sx>_<sy>_<sz>_<face>_<j>: one face of the 16 cells of a 4x4x1 slab of an
+    8x4x8 super), one item definition per tile size (planechase:canvas_<x>x<y>x<z>, condition-gated
+    supers, each six condition-gated face directions of sixteen condition-gated slabs), the
+    item-entity translucent shaders (vanilla + sgvm gun viewmodel + canvas) and the shared decoder
+    include with the palette rows compiled in;
+  * with --iris <dir>, the Iris / OptiFine shader-pack adapter (pcanvas_core.glsl + pcanvas.glsl);
   * canvas-shapes.json for PlaneChase (normalised blockstate -> shape id and flags).
 
 Signs are built from PlaneChase's SignBoardMapper pieces (planks board, stripped-log post or
@@ -19,6 +21,9 @@ for them. Animated textures use their first frame.
 
 Usage:
   python -I canvas_gen.py <client.jar> <blocks.json> <pack_out.zip> <canvas-shapes.json> [--iris <dir>]
+      [--no-exact-depth]
+  python -I canvas_gen.py --layout <ResourcePack root> [--iris <dir>] [--no-exact-depth]
+      (rewrites only the slab models, item definitions and shaders against the pack's existing palette)
   python3 -I canvas_gen.py --layout <pack_root>
     refreshes the models, item definitions and shaders of a pack checkout without a client jar (the
     palette height is read from its canvas_palette.png, which is left as is).
@@ -603,46 +608,79 @@ def normalise(block, props):
     return f"minecraft:{block}[" + ",".join(f"{k}={props[k]}" for k in sorted(props)) + "]"
 
 
-def face_model(gx, gy, gz, face, rows):
+SUPER = (8, 4, 8)
+SLABS = 16
+
+
+def slab_cells(face, j):
+    """The 16 super-local cells (lx, ly, lz) of slab j of face direction `face`, in tint order. The
+    inverse of PlaneChase CanvasTileSize.slabIndex: up/down j = ((lx >> 2) * 4 + ly) * 2 + (lz >> 2),
+    north/south j = (lx >> 2) * 8 + lz, west/east j = lx * 2 + (lz >> 2)."""
+    if face < 2:
+        bx, ly, bz = j // 8, (j // 2) % 4, j % 2
+        return [(4 * bx + a, ly, 4 * bz + b) for a in range(4) for b in range(4)]
+    if face < 4:
+        bx, lz = j // 8, j % 8
+        return [(4 * bx + a, b, lz) for a in range(4) for b in range(4)]
+    lx, bz = j // 2, j % 2
+    return [(lx, a, 4 * bz + b) for a in range(4) for b in range(4)]
+
+
+def slab_model(sx, sy, sz, face, j, rows):
     name = FACES[face]
     left = 16 * (face + 1)
+    uv = [round((left + 0.5) * 16 / SPRITE_W, 6), round(0.5 * 16 / rows, 6),
+          round((left + 15.5) * 16 / SPRITE_W, 6), round(15.5 * 16 / rows, 6)]
     elements = []
-    for dx in range(2):
-        for dy in range(2):
-            for dz in range(2):
-                cx, cy, cz = 2 * gx + dx, 2 * gy + dy, 2 * gz + dz
-                faces = {name: {
-                    "uv": [round((left + 0.5) * 16 / SPRITE_W, 6), round(0.5 * 16 / rows, 6),
-                           round((left + 15.5) * 16 / SPRITE_W, 6), round(15.5 * 16 / rows, 6)],
-                    "texture": "#p", "tintindex": dx * 4 + dy * 2 + dz}}
-                elements.append({"from": [cx - 16, cy - 16, cz - 16], "to": [cx - 15, cy - 15, cz - 15],
-                                 "faces": faces})
+    for tint, (lx, ly, lz) in enumerate(slab_cells(face, j)):
+        cx, cy, cz = SUPER[0] * sx + lx, SUPER[1] * sy + ly, SUPER[2] * sz + lz
+        elements.append({"from": [cx - 16, cy - 16, cz - 16], "to": [cx - 15, cy - 15, cz - 15],
+                         "faces": {name: {"uv": uv, "texture": "#p", "tintindex": tint}}})
     return {"textures": {"p": f"{NS}:block/canvas_palette", "particle": f"{NS}:block/canvas_palette"},
             "elements": elements}
 
 
+def colour_index(size, cx, cy, cz):
+    gyn, gzn = size[1] // 2, size[2] // 2
+    g = ((cx >> 1) * gyn + (cy >> 1)) * gzn + (cz >> 1)
+    return 8 * g + ((cx & 1) << 2) + ((cy & 1) << 1) + (cz & 1)
+
+
 def tile_item(size):
-    """Custom model data flags 0..G-1: group g on; G + 6g + f: face f of group g on (face order down,
-    up, north, south, west, east). Colors 8g + k: the word of cell k of group g."""
-    sx, sy, sz = size
-    gxn, gyn, gzn = sx // 2, sy // 2, sz // 2
-    count = gxn * gyn * gzn
+    """Custom model data flags (PlaneChase CanvasTileSize): supers of 8x4x8 cells, S of them indexed
+    s = (sx * SY + sy) * SZ + sz; flag s turns super s on, S + 6s + d its face direction d (down, up,
+    north, south, west, east), 7S + 16(6s + d) + j slab j of that direction. Colors 8g + k: the word
+    of cell k of 2x2x2 group g, unchanged."""
+    nx, ny, nz = size[0] // SUPER[0], size[1] // SUPER[1], size[2] // SUPER[2]
+    count = nx * ny * nz
     entries = []
-    for gx in range(gxn):
-        for gy in range(gyn):
-            for gz in range(gzn):
-                g = (gx * gyn + gy) * gzn + gz
-                tints = [{"type": "minecraft:custom_model_data", "index": 8 * g + k, "default": 0}
-                         for k in range(8)]
-                faces = [{
-                    "type": "minecraft:condition", "property": "minecraft:custom_model_data",
-                    "index": count + 6 * g + f,
-                    "on_true": {"type": "minecraft:model", "model": f"{NS}:canvas/g_{gx}_{gy}_{gz}_{FACES[f]}",
-                                "tints": tints},
-                    "on_false": {"type": "minecraft:empty"}} for f in range(6)]
+    for sx in range(nx):
+        for sy in range(ny):
+            for sz in range(nz):
+                s = (sx * ny + sy) * nz + sz
+                directions = []
+                for face in range(6):
+                    slabs = []
+                    for j in range(SLABS):
+                        tints = [{"type": "minecraft:custom_model_data", "default": 0,
+                                  "index": colour_index(size, SUPER[0] * sx + lx, SUPER[1] * sy + ly,
+                                                        SUPER[2] * sz + lz)}
+                                 for lx, ly, lz in slab_cells(face, j)]
+                        slabs.append({
+                            "type": "minecraft:condition", "property": "minecraft:custom_model_data",
+                            "index": 7 * count + SLABS * (6 * s + face) + j,
+                            "on_true": {"type": "minecraft:model",
+                                        "model": f"{NS}:canvas/s_{sx}_{sy}_{sz}_{FACES[face]}_{j}",
+                                        "tints": tints},
+                            "on_false": {"type": "minecraft:empty"}})
+                    directions.append({
+                        "type": "minecraft:condition", "property": "minecraft:custom_model_data",
+                        "index": count + 6 * s + face,
+                        "on_true": {"type": "minecraft:composite", "models": slabs},
+                        "on_false": {"type": "minecraft:empty"}})
                 entries.append({
-                    "type": "minecraft:condition", "property": "minecraft:custom_model_data", "index": g,
-                    "on_true": {"type": "minecraft:composite", "models": faces},
+                    "type": "minecraft:condition", "property": "minecraft:custom_model_data", "index": s,
+                    "on_true": {"type": "minecraft:composite", "models": directions},
                     "on_false": {"type": "minecraft:empty"}})
     return {"model": {"type": "minecraft:composite", "models": entries}}
 
@@ -650,32 +688,65 @@ def tile_item(size):
 SEP = (",", ":")
 
 
-def write_layout(put, rows, glsl_and_shaders):
-    """Calls put(relative path, bytes) for every model and item definition, then for the shaders."""
-    for gx in range(MAX_TILE[0] // 2):
-        for gy in range(MAX_TILE[1] // 2):
-            for gz in range(MAX_TILE[2] // 2):
+def write_layout(put, rows, shaders):
+    """Calls put(relative path, bytes) for every model and item definition, then for each
+    (path, bytes) of `shaders`."""
+    for sx in range(MAX_TILE[0] // SUPER[0]):
+        for sy in range(MAX_TILE[1] // SUPER[1]):
+            for sz in range(MAX_TILE[2] // SUPER[2]):
                 for face in range(6):
-                    put(f"assets/{NS}/models/canvas/g_{gx}_{gy}_{gz}_{FACES[face]}.json",
-                        json.dumps(face_model(gx, gy, gz, face, rows), separators=SEP).encode())
+                    for j in range(SLABS):
+                        put(f"assets/{NS}/models/canvas/s_{sx}_{sy}_{sz}_{FACES[face]}_{j}.json",
+                            json.dumps(slab_model(sx, sy, sz, face, j, rows), separators=SEP).encode())
     for size in TILE_LADDER:
         put(f"assets/{NS}/items/canvas_{size[0]}x{size[1]}x{size[2]}.json",
             json.dumps(tile_item(size), separators=SEP).encode())
-    glsl_and_shaders(put)
+    for rel, data in shaders:
+        put(rel, data)
 
 
-def shader_files():
-    out = [("assets/planechase/shaders/include/pcanvas.glsl", HERE / "pcanvas.glsl")]
+def decoder_glsl(element_row, texture_row, exact_depth):
+    """pcanvas.glsl with the palette rows (and the depth switch) filled in at its PC_LAYOUT line."""
+    text = (HERE / "pcanvas.glsl").read_text()
+    defines = f"#define PC_ELEMENT_ROW {element_row}\n#define PC_TEXTURE_ROW {texture_row}"
+    if not exact_depth:
+        defines += "\n#define PC_EXACT_DEPTH 0"
+    if "// PC_LAYOUT" not in text:
+        raise SystemExit("pcanvas.glsl lost its PC_LAYOUT line")
+    return text.replace("// PC_LAYOUT", defines, 1).encode()
+
+
+def shader_files(element_row, texture_row, exact_depth, prefix="assets/"):
+    out = [(f"{prefix}planechase/shaders/include/pcanvas.glsl", decoder_glsl(element_row, texture_row, exact_depth))]
     for ext in ("vsh", "fsh"):
-        out.append((f"assets/minecraft/shaders/core/rendertype_item_entity_translucent_cull.{ext}",
-                    HERE / f"item_translucent_cull.{ext}"))
+        out.append((f"{prefix}minecraft/shaders/core/rendertype_item_entity_translucent_cull.{ext}",
+                    (HERE / f"item_translucent_cull.{ext}").read_bytes()))
     return out
 
 
-def layout(root):
+def write_iris(iris_dir, element_row, texture_row, exact_depth):
+    """The Iris / OptiFine shader-pack adapter: shaders/lib/pcanvas_core.glsl (the shared decoder) and
+    shaders/lib/pcanvas.glsl (the gbuffers adapter, iris/pcanvas_iris.glsl)."""
+    target = Path(iris_dir)
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "pcanvas_core.glsl").write_bytes(decoder_glsl(element_row, texture_row, exact_depth))
+    (target / "pcanvas.glsl").write_bytes((HERE / "iris" / "pcanvas_iris.glsl").read_bytes())
+
+
+def palette_rows(image):
+    e = image.getpixel((1, 0))
+    t = image.getpixel((2, 0))
+    if tuple(image.getpixel((0, 0))) != MARKER or t[2] != FORMAT:
+        raise SystemExit("canvas palette marker or format mismatch")
+    return e[0] * 256 + e[1], t[0] * 256 + t[1]
+
+
+def layout(root, exact_depth, iris_dir):
     root = Path(root)
     with Image.open(root / "assets" / NS / "textures" / "block" / "canvas_palette.png") as image:
+        image = image.convert("RGBA")
         rows = image.height
+        element_row, texture_row = palette_rows(image)
     models = root / "assets" / NS / "models" / "canvas"
     for old in models.glob("*.json"):
         old.unlink()
@@ -686,20 +757,20 @@ def layout(root):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 
-    def shaders(put):
-        for rel, src in shader_files():
-            put(rel.replace("assets/", "format_shaders/assets/", 1), src.read_bytes())
-
-    write_layout(put, rows, shaders)
-    print(f"layout written to {root} (palette height {rows})")
+    write_layout(put, rows, shader_files(element_row, texture_row, exact_depth, "format_shaders/assets/"))
+    if iris_dir:
+        write_iris(iris_dir, element_row, texture_row, exact_depth)
+    print(f"layout written to {root} (palette height {rows}, element row {element_row}, "
+          f"texture row {texture_row})")
 
 
 def main(argv):
+    exact_depth = "--no-exact-depth" not in argv
+    iris_dir = argv[argv.index("--iris") + 1] if "--iris" in argv else None
     if argv[1] == "--layout":
-        layout(argv[2])
+        layout(argv[2], exact_depth, iris_dir)
         return
     jar, blocks_json, pack_out, shapes_out = argv[1:5]
-    iris_dir = argv[argv.index("--iris") + 1] if "--iris" in argv else None
     client = Client(jar)
     tints = Tints(client)
     report = json.loads(Path(blocks_json).read_text())
@@ -788,7 +859,6 @@ def main(argv):
         for i, rgba in enumerate(client.texture(ref)):
             put(ox + i % 16, oy + i // 16, rgba)
 
-    glsl = (HERE / "pcanvas.glsl").read_bytes()
     with zipfile.ZipFile(pack_out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("pack.mcmeta", json.dumps({"pack": {
             "description": "PlaneChase head canvas (palette format 4)",
@@ -799,18 +869,15 @@ def main(argv):
         image.save(buffer, "PNG", optimize=True)
         z.writestr(f"assets/{NS}/textures/block/canvas_palette.png", buffer.getvalue())
 
-        def shaders(put):
-            for rel, src in shader_files():
-                put(rel, src.read_bytes())
-
-        write_layout(lambda rel, data: z.writestr(rel, data), rows, shaders)
+        write_layout(lambda rel, data: z.writestr(rel, data), rows,
+                     shader_files(element_row, texture_row, exact_depth))
     for old, new in RENAMED.items():
         for key in [k for k in table if k == f"minecraft:{new}" or k.startswith(f"minecraft:{new}[")]:
             table[f"minecraft:{old}" + key[len(f"minecraft:{new}"):]] = table[key]
     Path(shapes_out).write_text(json.dumps({"format": 1, "palette": FORMAT, "shapes": table},
                                            separators=(",", ":"), sort_keys=True))
     if iris_dir:
-        Path(iris_dir, "pcanvas_core.glsl").write_bytes(glsl)
+        write_iris(iris_dir, element_row, texture_row, exact_depth)
     for w in sorted(warnings)[:40]:
         print("warning:", w)
     print(f"{len(table)} states -> {len(shapes)} shapes, {len(element_texels) // ELEMENT_TEXELS} elements, "

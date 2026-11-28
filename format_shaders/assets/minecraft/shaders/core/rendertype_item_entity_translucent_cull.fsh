@@ -4,9 +4,6 @@
 
 precision highp float;
 precision highp int;
-#ifdef GL_ARB_conservative_depth
-layout(depth_greater) out float gl_FragDepth;
-#endif
 #ifdef GL_ARB_derivative_control
 #define PC_DFDX dFdxFine
 #define PC_DFDY dFdyFine
@@ -15,10 +12,15 @@ layout(depth_greater) out float gl_FragDepth;
 #define PC_DFDY dFdy
 #endif
 
-// PlaneChase head canvas (palette format 3, planechase:pcanvas.glsl): a full-cube proxy fragment is
+// PlaneChase head canvas (palette format 4, planechase:pcanvas.glsl): a full-cube proxy fragment is
 // one nearest texel of its face, lit per vertex like vanilla and at its own depth; any other proxy
-// fragment ray casts its cell's shape, shades the hit like a block display and writes its depth.
-// Outward proxies keep the hit behind the face, so the write is depth_greater and early-z stays on.
+// fragment ray casts its cell's shape and shades the hit like a block display. With PC_EXACT_DEPTH 1
+// (pcanvas.glsl, the default) a ray-cast hit writes its own depth; outward proxies keep the hit behind
+// the face, so the write is declared depth_greater and early depth rejection stays on where the
+// driver has GL_ARB_conservative_depth. A shader that writes gl_FragDepth must write it on every
+// path, which costs every item drawn with this program; PC_EXACT_DEPTH 0 drops the write entirely
+// (hits keep the proxy face's depth: entities inside a non-cube cell, such as a player standing on
+// a slab, then draw behind its proxy face).
 
 // Vanilla rendertype_item_entity_translucent_cull + SovereignMC gun viewmodel lighting.
 // Arm texels (sgvmGun == 2) take their colour from the tint and are shaded like the gun.
@@ -29,6 +31,15 @@ layout(depth_greater) out float gl_FragDepth;
 #moj_import <minecraft:dynamictransforms.glsl>
 #moj_import <minecraft:projection.glsl>
 #moj_import <planechase:pcanvas.glsl>
+
+#if PC_EXACT_DEPTH
+#ifdef GL_ARB_conservative_depth
+layout(depth_greater) out float gl_FragDepth;
+#endif
+#define PC_WRITE_DEPTH(value) gl_FragDepth = (value)
+#else
+#define PC_WRITE_DEPTH(value)
+#endif
 
 uniform sampler2D Sampler0;
 
@@ -70,7 +81,7 @@ void main() {
             if (texel.a < 0.1) {
                 discard;
             }
-            gl_FragDepth = gl_FragCoord.z;
+            PC_WRITE_DEPTH(gl_FragCoord.z);
             fragColor = apply_fog(texel * vertexColor * ColorModulator, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
             return;
         }
@@ -80,7 +91,7 @@ void main() {
             discard;
         }
         if (pcMode == 1) {
-            gl_FragDepth = gl_FragCoord.z;
+            PC_WRITE_DEPTH(gl_FragCoord.z);
             fragColor = vec4(pcLocal, 1.0);
             return;
         }
@@ -91,12 +102,14 @@ void main() {
             discard;
         }
         vec4 shaded = albedo * minecraft_mix_light(Light0_Direction, Light1_Direction, normal, vec4(1.0)) * sgvmLight * ColorModulator;
+#if PC_EXACT_DEPTH
         vec4 clip = ProjMat * ModelViewMat * vec4(hit, 1.0);
-        gl_FragDepth = max(gl_FragCoord.z, clip.z / clip.w * 0.5 + 0.5);
+        PC_WRITE_DEPTH(max(gl_FragCoord.z, clip.z / clip.w * 0.5 + 0.5));
+#endif
         fragColor = apply_fog(shaded, fog_spherical_distance(hit), fog_cylindrical_distance(hit), FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
         return;
     }
-    gl_FragDepth = gl_FragCoord.z;
+    PC_WRITE_DEPTH(gl_FragCoord.z);
     vec4 color = texture(Sampler0, texCoord0);
     if (sgvmGun == 2) {
         // skinned arm texel: flat colour from the tint (alpha 0 = transparent sleeve texel)

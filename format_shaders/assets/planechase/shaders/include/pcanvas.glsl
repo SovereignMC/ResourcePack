@@ -1,7 +1,8 @@
 // PlaneChase head canvas decoder, palette format 4. Shared verbatim by the vanilla core shader
 // (assets/planechase/shaders/include/pcanvas.glsl, #moj_import <planechase:pcanvas.glsl>) and the
-// Iris shader pack (shaders/lib/pcanvas_core.glsl). Pure functions only: no inputs, outputs or
+// Iris shader pack adapter (shaders/lib/pcanvas_core.glsl). Pure functions only: no inputs, outputs or
 // uniforms, so each host declares its own varyings. Written by canvas_gen.py; edit it there.
+// Targets Minecraft 1.21.8 - 1.21.11 (GLSL 330; nothing here depends on a vanilla uniform block).
 //
 // Palette sprite (block atlas, read with texelFetch at mip 0; every data texel has alpha 255):
 //   (0,0) marker 80,67,86,255; (1,0) element row; (2,0) texture row (r,g = 16-bit row, b = format).
@@ -16,21 +17,33 @@
 //     (u0, v0, u3), (v3, u1, v1), (tint r, g, b) with u/v at face corners 0, 1, 3 in 1/16 texel
 //     (255 = 16).
 //   texture rows: 16x16 tiles, 16 per row.
+// The generator writes the element and texture rows of the palette it built as PC_ELEMENT_ROW and
+// PC_TEXTURE_ROW at the "PC_LAYOUT" line below, so no vertex reads them; without them they are read
+// from the palette's (1,0) and (2,0) texels.
 // Cell word (vertex colour, 24 bits): shape id bits 0-14, occluded face mask bits 15-20 (down, up,
-// north, south, west, east), debug mode bits 21-23. Proxy cubes face outward.
+// north, south, west, east), debug mode bits 21-23. 0xFFFFFF is never a cell word, so a white vertex
+// (every untinted vanilla item) leaves before any texture read. Proxy cubes face outward.
 //
-// Proxy geometry: the cell models are split per face (planechase:canvas/g_<gx>_<gy>_<gz>_<face>, one
-// face of each of a 2x2x2 group's eight cells). The plugin turns a face model on only for the faces
-// that can be seen (custom model data flags G + 6g + f), so the client sorts and transforms only
-// those quads instead of all 48 per group; the shader treats every quad the same as before.
+// Proxy geometry: per tile, supers of 8x4x8 cells, each split per face direction into sixteen 4x4x1
+// slabs of that face's quads (planechase:canvas/s_<sx>_<sy>_<sz>_<face>_<j>), gated by custom model
+// data flags super s, then S + 6s + d, then 7S + 16(6s + d) + j. The plugin turns a slab on only
+// while one of its cells shows that face, so the client walks, transforms and sorts only those quads.
 //
-// Cost model: the vertex stage does every per-quad read (marker, shape header, and for full cubes
-// the face's texture tile, UV corners and tint), so a full-cube fragment is one texelFetch; any other
-// fragment reads four texels per element and, for elements with fully opaque textures, its face data
-// and texel once for the nearest hit only.
+// Cost model: the vertex stage does every per-quad read. A full cube reads the header texel, the
+// marker, the shape header and flags, and its face's tile, UV corners, tint and element flags; its
+// fragment is one texelFetch. Any other shape also reads its bounding box, and its fragments ray cast
+// the elements (four texels per element inside the bounding box; for elements with fully opaque
+// textures the face data and texel are read once, for the nearest hit only).
 
 #ifndef PCANVAS_GLSL
 #define PCANVAS_GLSL
+
+#define PC_ELEMENT_ROW 208
+#define PC_TEXTURE_ROW 5824
+
+#ifndef PC_EXACT_DEPTH
+#define PC_EXACT_DEPTH 1
+#endif
 
 const ivec4 PC_MARKER = ivec4(80, 67, 86, 255);
 const int PC_ELEMENT_TEXELS = 30;
@@ -41,6 +54,8 @@ const int PC_SHAPE_TEXELS = 4;
 const int PCANVAS_NONE = 0;
 const int PCANVAS_VISIBLE = 1;
 const int PCANVAS_HIDDEN = 2;
+const int PC_FLAG_FULL_CUBE = 1;
+const vec4 PC_CULLED_VERTEX = vec4(2.0, 2.0, 2.0, 1.0);
 
 const ivec3 PC_FACE_INFO[24] = ivec3[24](
     ivec3(0, 0, 1), ivec3(0, 0, 0), ivec3(1, 0, 0), ivec3(1, 0, 1),
@@ -62,10 +77,6 @@ ivec4 pcAt(sampler2D atlas, ivec2 origin, int row, int index) {
     return pcTexel(atlas, origin + ivec2(index & 255, row + (index >> 8)));
 }
 
-float pcCoord(int hi, int lo) {
-    return float(hi * 256 + lo) * 0.00390625 - 16.0;
-}
-
 vec3 pcUnpack12a(ivec4 a, ivec4 b) {
     return vec3(float((a.r << 4) | (a.g >> 4)), float(((a.g & 15) << 8) | a.b), float((b.r << 4) | (b.g >> 4)))
         * 0.015625 - 16.0;
@@ -80,9 +91,21 @@ float pcUv(int v) {
     return v == 255 ? 16.0 : float(v) * 0.0625;
 }
 
+// The palette's element and texture rows: generator constants when present, else its own texels.
+ivec2 pcRows(sampler2D atlas, ivec2 origin) {
+#if defined(PC_ELEMENT_ROW) && defined(PC_TEXTURE_ROW)
+    return ivec2(PC_ELEMENT_ROW, PC_TEXTURE_ROW);
+#else
+    ivec4 e = pcTexel(atlas, origin + ivec2(1, 0));
+    ivec4 t = pcTexel(atlas, origin + ivec2(2, 0));
+    return ivec2(e.r * 256 + e.g, t.r * 256 + t.g);
+#endif
+}
+
 // Vertex stage: recognises a canvas proxy vertex and decodes its cell word. Returns PCANVAS_NONE for
-// every other vertex, PCANVAS_HIDDEN for a hidden cell or an occluded face (collapse it), else
-// PCANVAS_VISIBLE with the shape, debug mode, face, corner index, palette origin and cell corner.
+// every other vertex (a white vertex before any texture read), PCANVAS_HIDDEN for a hidden cell or an
+// occluded face (move it to PC_CULLED_VERTEX, outside the clip volume), else PCANVAS_VISIBLE with the
+// shape, debug mode, face, corner index, palette origin and cell corner.
 int pcanvasVertex(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int mode, out int face,
         out int vertex, out ivec2 origin, out vec3 local) {
     shape = 0;
@@ -91,6 +114,11 @@ int pcanvasVertex(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int 
     vertex = 0;
     origin = ivec2(0);
     local = vec3(0.0);
+    ivec3 c = ivec3(color.rgb * 255.0 + 0.5);
+    int word = (c.r << 16) | (c.g << 8) | c.b;
+    if (word == 0xFFFFFF) {
+        return PCANVAS_NONE;
+    }
     ivec2 atlasSize = textureSize(atlas, 0);
     vec2 uvPx = uv0 * vec2(atlasSize);
     ivec2 px = ivec2(uvPx);
@@ -98,7 +126,7 @@ int pcanvasVertex(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int 
         return PCANVAS_NONE;
     }
     ivec4 h = pcTexel(atlas, px);
-    if (h.a != 255 || h.b < 1 || h.b > 6) {
+    if (h.a != 255 || h.b < 1 || h.b > 6 || h.r < 16 || h.r >= 112 || h.g >= 16) {
         return PCANVAS_NONE;
     }
     ivec2 tl = px - h.rg;
@@ -106,8 +134,6 @@ int pcanvasVertex(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int 
         return PCANVAS_NONE;
     }
     face = h.b - 1;
-    ivec3 c = ivec3(color.rgb * 255.0 + 0.5);
-    int word = (c.r << 16) | (c.g << 8) | c.b;
     shape = word & 0x7FFF;
     mode = (word >> 21) & 7;
     if (shape == 0 || ((word >> (15 + face)) & 1) != 0) {
@@ -121,17 +147,28 @@ int pcanvasVertex(sampler2D atlas, vec2 uv0, vec4 color, out int shape, out int 
     return PCANVAS_VISIBLE;
 }
 
-// Vertex stage: the shape's header. info = (first element, element count, element row, texture
-// row); flags bit0 = full cube.
-void pcanvasShapeHeader(sampler2D atlas, ivec2 origin, int shape, out ivec4 info, out vec3 boxLo,
-        out vec3 boxHi, out int flags) {
-    ivec4 rows = ivec4(pcTexel(atlas, origin + ivec2(1, 0)).rg, pcTexel(atlas, origin + ivec2(2, 0)).rg);
+// Vertex stage: the shape's element range and flags without its bounding box. info = (first element,
+// element count, element row, texture row); flags bit0 = full cube (PC_FLAG_FULL_CUBE).
+void pcanvasShapeInfo(sampler2D atlas, ivec2 origin, int shape, out ivec4 info, out int flags) {
+    ivec2 rows = pcRows(atlas, origin);
     int base = PC_SHAPE_TEXELS * shape;
     ivec4 header = pcAt(atlas, origin, PC_SHAPE_ROW, base);
+    flags = pcAt(atlas, origin, PC_SHAPE_ROW, base + 3).r;
+    info = ivec4(header.r * 256 + header.g, header.b, rows.x, rows.y);
+}
+
+// Vertex stage, ray-cast shapes only: the shape's bounding box in cell pixels (0..16).
+void pcanvasShapeBox(sampler2D atlas, ivec2 origin, int shape, out vec3 boxLo, out vec3 boxHi) {
+    int base = PC_SHAPE_TEXELS * shape;
     boxLo = vec3(pcAt(atlas, origin, PC_SHAPE_ROW, base + 1).rgb) * 0.25 - 16.0;
     boxHi = vec3(pcAt(atlas, origin, PC_SHAPE_ROW, base + 2).rgb) * 0.25 - 16.0;
-    flags = pcAt(atlas, origin, PC_SHAPE_ROW, base + 3).r;
-    info = ivec4(header.r * 256 + header.g, header.b, rows.x * 256 + rows.y, rows.z * 256 + rows.w);
+}
+
+// Vertex stage: info, bounding box and flags in one call (pcanvasShapeInfo plus pcanvasShapeBox).
+void pcanvasShapeHeader(sampler2D atlas, ivec2 origin, int shape, out ivec4 info, out vec3 boxLo,
+        out vec3 boxHi, out int flags) {
+    pcanvasShapeInfo(atlas, origin, shape, info, flags);
+    pcanvasShapeBox(atlas, origin, shape, boxLo, boxHi);
 }
 
 // Vertex stage, full cubes only: the texture of the proxy face itself (the cube's only element has
@@ -192,8 +229,10 @@ vec4 pcanvasElementTexel(sampler2D atlas, ivec2 origin, int elementRow, int text
     vec3 v0 = pcCorner(face, 0, lo, hi);
     vec3 e3 = pcCorner(face, 3, lo, hi) - v0;
     vec3 e1 = pcCorner(face, 1, lo, hi) - v0;
-    float s3 = clamp(dot(e3, e3) > 0.0 ? dot(p - v0, e3) / dot(e3, e3) : 0.0, 0.0, 1.0);
-    float s1 = clamp(dot(e1, e1) > 0.0 ? dot(p - v0, e1) / dot(e1, e1) : 0.0, 0.0, 1.0);
+    float l3 = dot(e3, e3);
+    float l1 = dot(e1, e1);
+    float s3 = l3 > 0.0 ? clamp(dot(p - v0, e3) / l3, 0.0, 1.0) : 0.0;
+    float s1 = l1 > 0.0 ? clamp(dot(p - v0, e1) / l1, 0.0, 1.0) : 0.0;
     vec2 uv0 = vec2(pcUv(fu.r), pcUv(fu.g));
     vec2 uv3 = vec2(pcUv(fu.b), pcUv(fv.r));
     vec2 uv1 = vec2(pcUv(fv.g), pcUv(fv.b));
@@ -235,7 +274,11 @@ bool pcanvasBasis(int face, vec3 dpdx, vec3 dpdy, vec3 dldx, vec3 dldy, out mat3
 
 // Fragment stage: casts the eye ray (camera and view in the vertex position space) through the
 // shape's elements inside the cell; returns the nearest texel hit (alpha 1 unless the element is
-// translucent, cutout 0.1), its position in vertex space and its snapped lighting normal.
+// translucent, cutout 0.1), its position in vertex space and its snapped lighting normal. The ray is
+// first clipped to the shape's bounding box, so a pixel that misses it reads nothing more, and the
+// box exit bounds the search; an element whose entry lies behind the best hit so far is dropped
+// before its face is decoded, and an opaque-texture element only records its entry (its face data
+// and texel are read once, for the winner).
 bool pcanvasTrace(sampler2D atlas, ivec2 origin, ivec4 info, vec3 boxLo, vec3 boxHi, vec3 local, vec3 view,
         vec3 camera, mat3 basis, mat3 toLocal, out vec4 albedo, out vec3 hitPos, out vec3 hitNormal) {
     albedo = vec4(0.0);
@@ -249,12 +292,13 @@ bool pcanvasTrace(sampler2D atlas, ivec2 origin, ivec4 info, vec3 boxLo, vec3 bo
     vec3 bb = (boxHi - rayOrigin) * invRay;
     vec3 bn = min(ba, bb);
     vec3 bf = max(ba, bb);
-    if (max(max(bn.x, bn.y), bn.z) > min(min(bf.x, bf.y), bf.z) || min(min(bf.x, bf.y), bf.z) < 0.0) {
+    float boxExit = min(min(bf.x, bf.y), bf.z);
+    if (max(max(bn.x, bn.y), bn.z) > boxExit || boxExit < 0.0) {
         return false;
     }
     int elementRow = info.z;
     int count = min(info.y, PC_MAX_ELEMENTS);
-    float bestT = 1e30;
+    float bestT = boxExit + 1e-3;
     vec4 bestColor = vec4(0.0);
     int bestLight = 1;
     int bestFace = -1;
@@ -263,13 +307,14 @@ bool pcanvasTrace(sampler2D atlas, ivec2 origin, ivec4 info, vec3 boxLo, vec3 bo
     vec3 bestLo = vec3(0.0);
     vec3 bestHi = vec3(0.0);
     bool bestDeferred = false;
+    bool found = false;
     for (int e = 0; e < PC_MAX_ELEMENTS; e++) {
         if (e >= count) break;
         int base = (info.x + e) * PC_ELEMENT_TEXELS;
-        ivec4 flags = pcAt(atlas, origin, elementRow, base + 3);
         ivec4 b0 = pcAt(atlas, origin, elementRow, base);
         ivec4 b1 = pcAt(atlas, origin, elementRow, base + 1);
         ivec4 b2 = pcAt(atlas, origin, elementRow, base + 2);
+        ivec4 flags = pcAt(atlas, origin, elementRow, base + 3);
         vec3 lo = pcUnpack12a(b0, b1);
         vec3 hi = pcUnpack12b(b1, b2);
         int axisCode = flags.r & 3;
@@ -313,23 +358,25 @@ bool pcanvasTrace(sampler2D atlas, ivec2 origin, ivec4 info, vec3 boxLo, vec3 bo
             bestLo = lo;
             bestHi = hi;
             bestDeferred = true;
+            found = true;
             continue;
         }
-        int hitLight;
-        vec4 color = pcanvasElementTexel(atlas, origin, elementRow, info.w, base, face, p, lo, hi, hitLight);
+        int light;
+        vec4 color = pcanvasElementTexel(atlas, origin, elementRow, info.w, base, face, p, lo, hi, light);
         if (color.a < 0.1) continue;
-        bestLight = hitLight;
         if ((flags.r & 8) == 0) color.a = 1.0;
         bestT = tEnter;
         bestColor = color;
+        bestLight = light;
         bestDeferred = false;
+        found = true;
+    }
+    if (!found) {
+        return false;
     }
     if (bestDeferred) {
         bestColor = pcanvasElementTexel(atlas, origin, elementRow, info.w, bestBase, bestFace, bestHit, bestLo, bestHi, bestLight);
         bestColor.a = 1.0;
-    }
-    if (bestT >= 1e29) {
-        return false;
     }
     albedo = bestColor;
     hitPos = camera + dir * bestT;

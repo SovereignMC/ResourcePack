@@ -227,6 +227,23 @@ The keybind keys (`key.freecam.toggle`, `key.wurst.zoom`, `key.meteor-client.ope
 etc.) are deliberately replaced with opaque `opec-*` strings. This is anti-cheat text, not
 a broken translation — do not restore the real names.
 
+## PlaneChase canvas shader
+
+`format_shaders/` (overlay for formats 64–97, Minecraft 1.21.8–1.21.11) carries the same item
+shader with the PlaneChase canvas decoder added (`assets/planechase/shaders/include/pcanvas.glsl`),
+plus `assets/planechase/{items/canvas_*.json,models/canvas/s_*.json,textures/block/canvas_palette.png}`.
+All of it is written by `tools/generate/canvas/canvas_gen.py`; edit the sources there
+(`pcanvas.glsl`, `item_translucent_cull.{vsh,fsh}`, `iris/pcanvas_iris.glsl`), never the outputs.
+`python -I tools/generate/canvas/canvas_gen.py --layout .` rewrites models, item definitions and
+shaders against the existing palette (no client jar needed; the palette's element and texture rows
+are compiled into the include). `--no-exact-depth` drops every `gl_FragDepth` write (faster, but a
+player standing on a canvas slab draws behind its proxy face). The flag layout (8x4x8 supers, six
+face directions, sixteen 4x4x1 slabs each) is a contract with PlaneChase `CanvasTileSize`; change
+both together. Iris with a shader pack active ignores core shaders: the canvas only draws under a
+shader pack that includes the adapter (`--iris <shaderpack>/shaders/lib` writes `pcanvas.glsl` and
+`pcanvas_core.glsl`; the include instructions are in the adapter's header). Iris with shaders off
+uses this pack's core shaders unchanged.
+
 ## Gun viewmodel core shader
 
 `assets/minecraft/shaders/core/rendertype_item_entity_translucent_cull.{vsh,fsh}` override the
