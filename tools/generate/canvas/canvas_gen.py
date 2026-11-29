@@ -7,11 +7,14 @@ elements, default tints), deduplicates the rendered shapes, and writes:
 
   * the resource pack pieces: the palette sprite (planechase:block/canvas_palette), per 4x4x1 slab of
     an 8x4x8 super (three-digit base-36 key K) the models planechase:c/{p,m}K<patch> (a 2x2 patch as
-    four quads or one merged quad) and planechase:c/{f,u}K (the slab as sixteen quads or one uniform
+    four quads or one merged quad), planechase:c/{s,d}K<patch><n> (exactly one cell, or an adjacent
+    pair of cells, of a patch) and planechase:c/{f,u}K (the slab as sixteen quads or one uniform
     quad), all children of planechase:c/base, one item definition per tile size (planechase:canvas_<x>x<y>x<z>: condition-gated
     supers and face directions, string-selected slab and patch states), the
-    item-entity translucent shaders (vanilla + sgvm gun viewmodel + canvas) and the shared decoder
-    include with the palette rows compiled in;
+    item-entity translucent shaders (vanilla + sgvm gun viewmodel + canvas), the core/entity shaders (vanilla + canvas, the
+    cutout path of opaque tiles; overlay format_canvas_entity, formats 64..83) and the shared decoder
+    include with the palette rows compiled in. Item definitions drop the "" prefix of their
+    type / property strings (valid from 1.21.8);
   * with --iris <dir>, the Iris / OptiFine shader-pack adapter (pcanvas_core.glsl + pcanvas.glsl);
   * canvas-shapes.json for PlaneChase (normalised blockstate -> shape id and flags).
 
@@ -693,7 +696,13 @@ def colour_index(size, cx, cy, cz):
     return 8 * g + ((cx & 1) << 2) + ((cy & 1) << 1) + (cz & 1)
 
 
-MODEL_KINDS = (("p", "patch"), ("m", "merged patch"), ("f", "full slab"), ("u", "uniform slab"))
+MODEL_KINDS = (("p", "patch"), ("m", "merged patch"), ("s", "single cell"), ("d", "cell pair"),
+               ("f", "full slab"), ("u", "uniform slab"))
+
+# Patch-local cell index q = 2 * (a & 1) + (b & 1) for slab cell index i = 4a + b: the order patch_cells
+# returns. Single-cell states "0".."3" (model s<key><patch><q>); adjacent pairs, model d<key><patch><n>.
+SINGLE_STATES = ("0", "1", "2", "3")
+PAIR_STATES = ("01", "23", "02", "13")
 
 
 def tile_item(size):
@@ -701,19 +710,22 @@ def tile_item(size):
     s = (sx * SY + sy) * SZ + sz. Flags: s turns super s on, S + 6s + d its face direction d (down, up,
     north, south, west, east). Strings: k = 16(6s + d) + j is slab j's state ("p" its patches decide,
     "f" sixteen single-cell quads, "u" one 4x4 quad, empty none), 96S + 4k + p patch p's state ("p"
-    four single-cell quads, "m" one 2x2 quad, empty none). A merged quad's tint is its first cell's
-    word. Colors 8g + k: the word of cell k of 2x2x2 group g."""
+    four single-cell quads, "m" one 2x2 quad, "0".."3" exactly that patch-local cell q as one quad,
+    "01" "23" "02" "13" exactly that adjacent pair as two quads, empty none). A merged quad's tint is
+    its first cell's word; a pair's tints are its two cells' words in the order named. Patch-local
+    cell q = 2 * (a & 1) + (b & 1) for slab cell index 4a + b (the order of patch_cells). Colors 8g + k:
+    the word of cell k of 2x2x2 group g. Type and property strings omit the "" prefix."""
     nx, ny, nz = size[0] // SUPER[0], size[1] // SUPER[1], size[2] // SUPER[2]
     count = nx * ny * nz
-    empty = {"type": "minecraft:empty"}
+    empty = {"type": "empty"}
 
     def tints_of(sx, sy, sz, cells):
-        return [{"type": "minecraft:custom_model_data", "default": 0,
+        return [{"type": "custom_model_data", "default": 0,
                  "index": colour_index(size, SUPER[0] * sx + lx, SUPER[1] * sy + ly, SUPER[2] * sz + lz)}
                 for lx, ly, lz in cells]
 
     def model(name, tints):
-        return {"type": "minecraft:model", "model": f"{NS}:{MODEL_DIR}/{name}", "tints": tints}
+        return {"type": "model", "model": f"{NS}:{MODEL_DIR}/{name}", "tints": tints}
 
     entries = []
     for sx in range(nx):
@@ -731,29 +743,34 @@ def tile_item(size):
                         for patch in range(PATCHES):
                             pc = patch_cells(face, j, patch)
                             patches.append({
-                                "type": "minecraft:select", "property": "minecraft:custom_model_data",
+                                "type": "select", "property": "custom_model_data",
                                 "index": 96 * count + PATCHES * k + patch,
                                 "cases": [
                                     {"when": "p", "model": model(f"p{key}{patch}", tints_of(sx, sy, sz, pc))},
-                                    {"when": "m", "model": model(f"m{key}{patch}", tints_of(sx, sy, sz, pc[:1]))}],
+                                    {"when": "m", "model": model(f"m{key}{patch}", tints_of(sx, sy, sz, pc[:1]))},
+                                    *[{"when": st, "model": model(f"s{key}{patch}{q}", tints_of(sx, sy, sz, [pc[q]]))}
+                                      for q, st in enumerate(SINGLE_STATES)],
+                                    *[{"when": st, "model": model(f"d{key}{patch}{n}",
+                                                                  tints_of(sx, sy, sz, [pc[int(c)] for c in st]))}
+                                      for n, st in enumerate(PAIR_STATES)]],
                                 "fallback": empty})
                         slabs.append({
-                            "type": "minecraft:select", "property": "minecraft:custom_model_data", "index": k,
+                            "type": "select", "property": "custom_model_data", "index": k,
                             "cases": [
-                                {"when": "p", "model": {"type": "minecraft:composite", "models": patches}},
+                                {"when": "p", "model": {"type": "composite", "models": patches}},
                                 {"when": "f", "model": model(f"f{key}", tints_of(sx, sy, sz, cells))},
                                 {"when": "u", "model": model(f"u{key}", tints_of(sx, sy, sz, cells[:1]))}],
                             "fallback": empty})
                     directions.append({
-                        "type": "minecraft:condition", "property": "minecraft:custom_model_data",
+                        "type": "condition", "property": "custom_model_data",
                         "index": count + 6 * s + face,
-                        "on_true": {"type": "minecraft:composite", "models": slabs},
+                        "on_true": {"type": "composite", "models": slabs},
                         "on_false": empty})
                 entries.append({
-                    "type": "minecraft:condition", "property": "minecraft:custom_model_data", "index": s,
-                    "on_true": {"type": "minecraft:composite", "models": directions},
+                    "type": "condition", "property": "custom_model_data", "index": s,
+                    "on_true": {"type": "composite", "models": directions},
                     "on_false": empty})
-    return {"model": {"type": "minecraft:composite", "models": entries}}
+    return {"model": {"type": "composite", "models": entries}}
 
 
 SEP = (",", ":")
@@ -763,7 +780,8 @@ def write_layout(put, rows, shaders):
     """Calls put(relative path, bytes) for every model and item definition, then for each
     (path, bytes) of `shaders`. Under planechase:c/ (parent c/base holds the palette texture), per
     slab of the largest tile with three-digit base-36 key K (slab_key): pK<patch> (four cells), mK<patch>
-    (one 2x2 quad), fK (sixteen cells) and uK (one 4x4 quad)."""
+    (one 2x2 quad), sK<patch><q> (the one cell q, 0..3), dK<patch><n> (the cell pair PAIR_STATES[n], two
+    quads), fK (sixteen cells) and uK (one 4x4 quad)."""
     folder = f"assets/{NS}/models/{MODEL_DIR}"
     put(f"{folder}/base.json", json.dumps(base_model(), separators=SEP).encode())
     for sx in range(MAX_TILE[0] // SUPER[0]):
@@ -778,6 +796,14 @@ def write_layout(put, rows, shaders):
                                 json.dumps(cell_quads_model(sx, sy, sz, face, pc, rows), separators=SEP).encode())
                             put(f"{folder}/m{key}{patch}.json",
                                 json.dumps(merged_quad_model(sx, sy, sz, face, pc, 1, rows), separators=SEP).encode())
+                            for q in range(4):
+                                put(f"{folder}/s{key}{patch}{q}.json",
+                                    json.dumps(cell_quads_model(sx, sy, sz, face, [pc[q]], rows),
+                                               separators=SEP).encode())
+                            for n, st in enumerate(PAIR_STATES):
+                                put(f"{folder}/d{key}{patch}{n}.json",
+                                    json.dumps(cell_quads_model(sx, sy, sz, face, [pc[int(c)] for c in st], rows),
+                                               separators=SEP).encode())
                         cells = slab_cells(face, j)
                         put(f"{folder}/f{key}.json",
                             json.dumps(cell_quads_model(sx, sy, sz, face, cells, rows), separators=SEP).encode())
@@ -807,6 +833,14 @@ def shader_files(element_row, texture_row, exact_depth, prefix="assets/"):
         out.append((f"{prefix}minecraft/shaders/core/rendertype_item_entity_translucent_cull.{ext}",
                     (HERE / f"item_translucent_cull.{ext}").read_bytes()))
     return out
+
+
+def entity_shader_files(prefix="format_canvas_entity/assets/"):
+    """core/entity (vanilla + canvas decoder) for the overlay that applies to 1.21.8 - 1.21.11 only
+    (pack formats 64..83; 26.1+ has other shaders). It imports planechase:pcanvas.glsl from the
+    format_shaders overlay, which covers 64..97, so the include has a single copy."""
+    return [(f"{prefix}minecraft/shaders/core/entity.{ext}", (HERE / f"entity.{ext}").read_bytes())
+            for ext in ("vsh", "fsh")]
 
 
 def write_iris(iris_dir, element_row, texture_row, exact_depth):
@@ -844,7 +878,8 @@ def layout(root, exact_depth, iris_dir):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 
-    write_layout(put, rows, shader_files(element_row, texture_row, exact_depth, "format_shaders/assets/"))
+    write_layout(put, rows, shader_files(element_row, texture_row, exact_depth, "format_shaders/assets/")
+                 + entity_shader_files())
     if iris_dir:
         write_iris(iris_dir, element_row, texture_row, exact_depth)
     print(f"layout written to {root} (palette height {rows}, element row {element_row}, "

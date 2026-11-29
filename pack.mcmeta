@@ -34,6 +34,15 @@
       },
       {
         "formats": [
+          64,
+          83
+        ],
+        "min_format": 64,
+        "max_format": 83,
+        "directory": "format_canvas_entity"
+      },
+      {
+        "formats": [
           84,
           87
         ],

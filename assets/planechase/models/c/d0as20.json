@@ -1,0 +1,1 @@
+{"parent":"planechase:c/base","elements":[{"from":[-14,-10,-8],"to":[-13,-9,-7],"faces":{"down":{"uv":[1.03125,0.001155,1.96875,0.035797],"texture":"#p","tintindex":0}}},{"from":[-14,-10,-7],"to":[-13,-9,-6],"faces":{"down":{"uv":[1.03125,0.001155,1.96875,0.035797],"texture":"#p","tintindex":1}}}]}
