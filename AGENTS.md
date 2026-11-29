@@ -162,7 +162,7 @@ against a real client.
   PackSquash colour quantization and alpha optimizations; any other texture the shaders
   decode with texelFetch needs the same per-file override.
   The generated PlaneChase canvas files (`assets/planechase/items/canvas_*.json` and
-  `assets/planechase/models/canvas/`, ~20k files, item definitions up to 26 MB) are moved out
+  `assets/planechase/models/c/`, ~17k files, item definitions up to 26 MB) are moved out
   of the tree before PackSquash and appended to the zip afterwards by
   `tools/release/append_files.py` (DEFLATE 9). With them in the tree, PackSquash ran the
   runner out of memory or hung. Keep any other bulk generated, already-minified output out of

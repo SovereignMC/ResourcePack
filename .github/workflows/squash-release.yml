@@ -26,12 +26,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Clone repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0 # A non-shallow repository clone is required
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
@@ -51,7 +51,7 @@ jobs:
         run: tools/verify/pack.sh
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -62,7 +62,7 @@ jobs:
           pip install --quiet pillow
           python3 tools/verify/glyphs.py
 
-      # The PlaneChase canvas output (tools/generate/canvas) is ~20k slab models plus item
+      # The PlaneChase canvas output (tools/generate/canvas) is ~17k slab models plus item
       # definitions up to 26 MB, already minified by the generator. PackSquash gains nothing on
       # them, and with them in the tree it ran the runner out of memory (one OOM, one 47-minute
       # hang). Move them out of the pack directory and add them to the zip after PackSquash.
@@ -71,7 +71,7 @@ jobs:
         run: |
           mkdir -p /tmp/canvas/assets/planechase/items /tmp/canvas/assets/planechase/models
           mv assets/planechase/items/canvas_*.json /tmp/canvas/assets/planechase/items/
-          mv assets/planechase/models/canvas /tmp/canvas/assets/planechase/models/
+          mv assets/planechase/models/c /tmp/canvas/assets/planechase/models/
           echo "Set aside $(find /tmp/canvas -type f | wc -l) canvas files"
 
       - name: Run PackSquash

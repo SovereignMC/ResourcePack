@@ -16,11 +16,11 @@ jobs:
     name: Regenerate wiki art
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
@@ -33,7 +33,7 @@ jobs:
           pip install -r tools/wiki-art/requirements.txt
 
       - name: Cache downloaded wiki images
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: tools/wiki-art/.cache
           key: wiki-art-images-${{ github.run_id }}
