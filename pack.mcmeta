@@ -31,6 +31,33 @@
         "min_format": 64,
         "max_format": 97,
         "directory": "format_shaders"
+      },
+      {
+        "formats": [
+          84,
+          87
+        ],
+        "min_format": 84,
+        "max_format": 87,
+        "directory": "format_84"
+      },
+      {
+        "formats": [
+          88,
+          96
+        ],
+        "min_format": 88,
+        "max_format": 96,
+        "directory": "format_88"
+      },
+      {
+        "formats": [
+          97,
+          97
+        ],
+        "min_format": 97,
+        "max_format": 97,
+        "directory": "format_97"
       }
     ]
   }

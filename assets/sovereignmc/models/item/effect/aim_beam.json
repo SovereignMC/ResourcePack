@@ -11,6 +11,7 @@
 			"from": [0, 8, 0],
 			"to": [16, 8, 16],
 			"shade": false,
+			"shade_direction_override": "up",
 			"faces": {
 				"up":   {"uv": [0, 0, 16, 16], "texture": "#beam", "rotation": 90},
 				"down": {"uv": [0, 0, 16, 16], "texture": "#beam", "rotation": 90}
@@ -20,6 +21,7 @@
 			"from": [8, 0, 0],
 			"to": [8, 16, 16],
 			"shade": false,
+			"shade_direction_override": "up",
 			"faces": {
 				"west": {"uv": [0, 0, 16, 16], "texture": "#beam"},
 				"east": {"uv": [16, 0, 0, 16], "texture": "#beam"}
@@ -29,6 +31,7 @@
 			"from": [8, 0, 0],
 			"to": [8, 16, 16],
 			"shade": false,
+			"shade_direction_override": "up",
 			"rotation": {"origin": [8, 8, 8], "axis": "z", "angle": 45, "rescale": false},
 			"faces": {
 				"west": {"uv": [0, 0, 16, 16], "texture": "#beam"},
@@ -39,6 +42,7 @@
 			"from": [8, 0, 0],
 			"to": [8, 16, 16],
 			"shade": false,
+			"shade_direction_override": "up",
 			"rotation": {"origin": [8, 8, 8], "axis": "z", "angle": -45, "rescale": false},
 			"faces": {
 				"west": {"uv": [0, 0, 16, 16], "texture": "#beam"},

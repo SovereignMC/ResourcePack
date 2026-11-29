@@ -11,6 +11,7 @@
 			"from": [0, 8, 0],
 			"to": [16, 8, 16],
 			"shade": false,
+			"shade_direction_override": "up",
 			"faces": {
 				"up":   {"uv": [0, 0, 16, 16], "texture": "#beam", "rotation": 90},
 				"down": {"uv": [0, 0, 16, 16], "texture": "#beam", "rotation": 270}
