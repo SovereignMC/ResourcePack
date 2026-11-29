@@ -252,13 +252,21 @@ All of it is written by `tools/generate/canvas/canvas_gen.py`; edit the sources 
 shaders against the existing palette (no client jar needed; the palette's element and texture rows
 are compiled into the include). `--no-exact-depth` drops every `gl_FragDepth` write (faster, but a
 player standing on a canvas slab draws behind its proxy face). The custom model data layout (8x4x8 supers, six face directions as flags; per 4x4x1 slab and 2x2 patch a
-string state selecting patches, sixteen quads, one uniform quad or one merged quad) is a contract with
+string state selecting patches, one patch, sixteen quads, one uniform quad or one merged quad) is a contract with
 PlaneChase `CanvasTileSize` / `CanvasTileData`; change
-both together. Patch states: empty (none), `m` (one merged 2x2 quad, tint = first cell), `p` (all four
+both together. Only the 16x8x16 tile exists (`canvas_16x8x16.json`; the 24x8x24 tier was dropped). Flags
+(31S): super `s`, direction `S + 6s + d`, and per direction four depth groups of four slabs at
+`7S + 4(6s + d) + g` (down/up g = layer ly, north/south lz pair, west/east lx pair; on while any slab of
+the group is non-empty). Strings (1 + 480S): string 0 is a capacity hint, one of 16, 24, 32, 48, 64, 96,
+128, 192, 256, 384, 512, 768, 1024, 1536, 2048, 3072, 4096, selecting a composite of that many empty
+models that is the first child of the top composite, so the client's per-frame layer array is sized once
+(`ensureCapacity` grows it to exactly the needed count each call). Slab k = 16(6s + d) + j is string
+`1 + k`, patch p of slab k is string `1 + 96S + 4k + p`. Slab states: empty, `p` (two or more
+non-empty patches), `p0`..`p3` (exactly that one patch), `f`, `u`. Patch states: empty (none), `m` (one merged 2x2 quad, tint = first cell), `p` (all four
 cells as quads: three shown, four with mixed shapes, diagonal pairs), `0`..`3` (exactly that one cell,
 model `s<key><patch><q>`) and the adjacent pairs `01` `23` `02` `13` (two quads, model
 `d<key><patch><n>`, n = 0..3 in that order, tints in the order named); patch-local cell
-q = 2 * (a & 1) + (b & 1) for slab cell 4a + b. Slab states stay empty, `p`, `f`, `u`. The item
+q = 2 * (a & 1) + (b & 1) for slab cell 4a + b. The item
 definitions omit the `minecraft:` prefix of their type and property strings (valid from 1.21.8).
 Opaque tiles are spawned as a `minecraft:stone` item (cutout block layer, drawn unsorted by
 `core/entity`), translucent ones on paper (`item_entity_translucent_cull`); both programs carry the

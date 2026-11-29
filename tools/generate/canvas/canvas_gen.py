@@ -61,7 +61,7 @@ FACE_INFO = [
     (0, 1, 0), (0, 0, 0), (0, 0, 1), (0, 1, 1),
     (1, 1, 1), (1, 0, 1), (1, 0, 0), (1, 1, 0),
 ]
-TILE_LADDER = [(16, 8, 16), (24, 8, 24)]
+TILE_LADDER = [(16, 8, 16)]
 MAX_TILE = TILE_LADDER[-1]
 
 RENAMED = {"chain": "iron_chain"}
@@ -705,16 +705,34 @@ SINGLE_STATES = ("0", "1", "2", "3")
 PAIR_STATES = ("01", "23", "02", "13")
 
 
+CAPACITY_BUCKETS = (16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1536, 2048, 3072, 4096)
+GROUPS = 4
+
+
+def slab_group(face, j):
+    """Depth group (0..3, four slabs) of slab j of face direction `face`: down/up the layer ly
+    ((j >> 1) & 3), north/south the lz pair ((j & 7) >> 1), west/east the lx pair (j >> 2)."""
+    if face < 2:
+        return (j >> 1) & 3
+    if face < 4:
+        return (j & 7) >> 1
+    return j >> 2
+
+
 def tile_item(size):
     """Custom model data (PlaneChase CanvasTileSize): supers of 8x4x8 cells, S of them indexed
-    s = (sx * SY + sy) * SZ + sz. Flags: s turns super s on, S + 6s + d its face direction d (down, up,
-    north, south, west, east). Strings: k = 16(6s + d) + j is slab j's state ("p" its patches decide,
-    "f" sixteen single-cell quads, "u" one 4x4 quad, empty none), 96S + 4k + p patch p's state ("p"
-    four single-cell quads, "m" one 2x2 quad, "0".."3" exactly that patch-local cell q as one quad,
-    "01" "23" "02" "13" exactly that adjacent pair as two quads, empty none). A merged quad's tint is
-    its first cell's word; a pair's tints are its two cells' words in the order named. Patch-local
+    s = (sx * SY + sy) * SZ + sz. Flags (31S): s turns super s on, S + 6s + d its face direction d (down,
+    up, north, south, west, east), 7S + 4(6s + d) + g depth group g of that direction (slab_group; on
+    while any of its four slabs is non-empty). Strings (1 + 480S): string 0 is the capacity hint, one of
+    CAPACITY_BUCKETS N: its first top-level child is a composite of N empty models, so the client sizes
+    its layer array once (ensureCapacity grows it to exactly active + n each time). String 1 + k, k =
+    16(6s + d) + j, is slab j's state ("p" two or more patches decide, "p0".."p3" exactly that one patch
+    decides, "f" sixteen single-cell quads, "u" one 4x4 quad, empty none); string 1 + 96S + 4k + p is
+    patch p's state ("p" four single-cell quads, "m" one 2x2 quad, "0".."3" exactly that patch-local cell q
+    as one quad, "01" "23" "02" "13" exactly that adjacent pair as two quads, empty none). A merged quad's
+    tint is its first cell's word; a pair's tints are its two cells' words in the order named. Patch-local
     cell q = 2 * (a & 1) + (b & 1) for slab cell index 4a + b (the order of patch_cells). Colors 8g + k:
-    the word of cell k of 2x2x2 group g. Type and property strings omit the "" prefix."""
+    the word of cell k of 2x2x2 group g. Type and property strings omit the "minecraft:" prefix."""
     nx, ny, nz = size[0] // SUPER[0], size[1] // SUPER[1], size[2] // SUPER[2]
     count = nx * ny * nz
     empty = {"type": "empty"}
@@ -727,7 +745,11 @@ def tile_item(size):
     def model(name, tints):
         return {"type": "model", "model": f"{NS}:{MODEL_DIR}/{name}", "tints": tints}
 
-    entries = []
+    hint = {"type": "select", "property": "custom_model_data", "index": 0,
+            "cases": [{"when": str(n), "model": {"type": "composite", "models": [empty] * n}}
+                      for n in CAPACITY_BUCKETS],
+            "fallback": empty}
+    entries = [hint]
     for sx in range(nx):
         for sy in range(ny):
             for sz in range(nz):
@@ -744,7 +766,7 @@ def tile_item(size):
                             pc = patch_cells(face, j, patch)
                             patches.append({
                                 "type": "select", "property": "custom_model_data",
-                                "index": 96 * count + PATCHES * k + patch,
+                                "index": 1 + 96 * count + PATCHES * k + patch,
                                 "cases": [
                                     {"when": "p", "model": model(f"p{key}{patch}", tints_of(sx, sy, sz, pc))},
                                     {"when": "m", "model": model(f"m{key}{patch}", tints_of(sx, sy, sz, pc[:1]))},
@@ -755,16 +777,25 @@ def tile_item(size):
                                       for n, st in enumerate(PAIR_STATES)]],
                                 "fallback": empty})
                         slabs.append({
-                            "type": "select", "property": "custom_model_data", "index": k,
+                            "type": "select", "property": "custom_model_data", "index": 1 + k,
                             "cases": [
                                 {"when": "p", "model": {"type": "composite", "models": patches}},
+                                *[{"when": f"p{patch}", "model": patches[patch]} for patch in range(PATCHES)],
                                 {"when": "f", "model": model(f"f{key}", tints_of(sx, sy, sz, cells))},
                                 {"when": "u", "model": model(f"u{key}", tints_of(sx, sy, sz, cells[:1]))}],
                             "fallback": empty})
+                    groups = []
+                    for g in range(GROUPS):
+                        members = [slabs[j] for j in range(SLABS) if slab_group(face, j) == g]
+                        groups.append({
+                            "type": "condition", "property": "custom_model_data",
+                            "index": 7 * count + GROUPS * (6 * s + face) + g,
+                            "on_true": {"type": "composite", "models": members},
+                            "on_false": empty})
                     directions.append({
                         "type": "condition", "property": "custom_model_data",
                         "index": count + 6 * s + face,
-                        "on_true": {"type": "composite", "models": slabs},
+                        "on_true": {"type": "composite", "models": groups},
                         "on_false": empty})
                 entries.append({
                     "type": "condition", "property": "custom_model_data", "index": s,

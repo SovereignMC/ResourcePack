@@ -25,9 +25,10 @@
 // (every untinted vanilla item) leaves before any texture read. Proxy cubes face outward.
 //
 // Proxy geometry: per tile, supers of 8x4x8 cells, each split per face direction into sixteen 4x4x1
-// slabs of four 2x2 patches. Flags gate supers (s) and directions (S + 6s + d); strings select each
-// slab (16(6s + d) + j: patches, sixteen quads, or one uniform 4x4 quad) and each patch (96S + 4k + p:
-// four quads or one merged 2x2 quad). A merged or uniform quad covers cells of one opaque full-cube
+// slabs of four 2x2 patches. Flags gate supers (s), directions (S + 6s + d) and each direction's four
+// depth groups of four slabs (7S + 4(6s + d) + g); strings (index 0 = item-model capacity hint) select
+// each slab (1 + 16(6s + d) + j: patches, one patch, sixteen quads, or one uniform 4x4 quad) and each
+// patch (1 + 96S + 4k + p: four quads, one merged 2x2 quad, one cell or an adjacent pair of cells). A merged or uniform quad covers cells of one opaque full-cube
 // shape and carries its first cell's word; its header UV inset tells the shader its span.
 //
 // Cost model: the vertex stage does every per-quad read. A full cube reads the header texel, the
