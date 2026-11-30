@@ -1,0 +1,33 @@
+# Boundary wall shader generator
+
+`boundary_shaders.py` writes the SovereignBoundaries wall shader for every client version
+from one GLSL source (`WALL_VS` / `WALL_FS` in the script). Never edit the outputs by hand.
+The contract with the plugin is `SovereignBoundaries/DESIGN.md` (marker colour, corner order,
+styles, palette); change both sides together.
+
+```bash
+python3 -I tools/generate/boundaries/boundary_shaders.py           # write all files
+python3 -I tools/generate/boundaries/boundary_shaders.py --check   # compile only
+tools/verify/boundary_shaders.sh [--includes 1.21.8=DIR] [--strict] # stale check + compile
+```
+
+| Client | Output | Notes |
+|---|---|---|
+| 1.21.8 - 1.21.11 | `assets/minecraft/shaders/core/rendertype_text_background.{vsh,fsh}` (base) | `#version 150`, same trick as the gun shader; see-through variant is another file and stays vanilla |
+| 26.1 - 26.1.2 | `format_84/.../rendertype_text_background.{vsh,fsh}` | same names, but vanilla now uses `sample_lightmap`, so it needs its own copy |
+| 26.2 | `format_88/.../text_background.{vsh,fsh}` | renamed, `IS_SEE_THROUGH` define; wall code only exists without it |
+| 26.3 | `format_97/.../text.{vsh,fsh}` | no background shader: the background is the font's white glyph through `core/text` |
+
+Wall detection: raw `Color.a` byte 5 (before the lightmap multiply). Corner order is
+`gl_VertexID % 4` = TL, BL, BR, TR for 1.21.8 - 26.2 (`DisplayRenderer` emits
+`(-1,-1) (-1,H) (W,H) (W,-1)`). 26.3 emits BL, BR, TR, TL (`BakedSheetGlyph.buildEffect`), so
+that shell uses `(id + 1) % 4`. 26.3 shares the file with all text, so the wall path is only
+compiled for the world, non-see-through, non-grayscale variants (`BOUNDARY_WALL`); GUI text,
+see-through text and grayscale (TTF) glyphs are untouched. The animation clock is `GameTime`
+read in the vertex shader and passed as a flat varying.
+
+`--check` expands each client's `#moj_import` / `#include` files (client jar from
+`~/.minecraft/versions`, or `--includes VERSION=jar|dir`) and compiles every define variant:
+`glslangValidator` for 1.21 - 26.2, `glslc --target-env=vulkan1.2 -fauto-bind-uniforms` for 26.3
+(plain, grayscale, see-through, GUI and the three OIT stages). A version without includes is
+skipped unless `--strict`.
