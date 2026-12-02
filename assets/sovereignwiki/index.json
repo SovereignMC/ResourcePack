@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "generatedAt": "2026-11-23T09:31:52Z",
+  "generatedAt": "2026-12-02T23:22:51Z",
   "source": "https://wiki-content.sovereignmc.net/pages.json",
   "images": {
     "/wiki/documentation/chest-shops/shop-browser.png": {
@@ -7573,6 +7573,565 @@
         }
       }
     },
+    "/wiki/war/battles-and-sieges/battle-detail.png": {
+      "sha1": "d4721af6f96e8fa83efe5caf467a7e90d349aa30",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 119,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴫦󴫧󴫨󴫩",
+            "󴫪󴫫󴫬󴫭",
+            "󴫮󴫯󴫰󴫱",
+            "󴫲󴫳󴫴󴫵",
+            "󴫶󴫷󴫸󴫹",
+            "󴫺󴫻󴫼󴫽",
+            "󴫾󴫿󴬀󴬁",
+            "󴬂󴬃󴬄󴬅",
+            "󴬆󴬇󴬈󴬉",
+            "󴬊󴬋󴬌󴬍",
+            "󴬎󴬏󴬐󴬑",
+            "󴬒󴬓󴬔󴬕",
+            "󴬖󴬗󴬘󴬙",
+            "󴬚󴬛󴬜󴬝"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 83,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴬞󴬟󴬠",
+            "󴬡󴬢󴬣",
+            "󴬤󴬥󴬦",
+            "󴬧󴬨󴬩",
+            "󴬪󴬫󴬬",
+            "󴬭󴬮󴬯",
+            "󴬰󴬱󴬲",
+            "󴬳󴬴󴬵",
+            "󴬶󴬷󴬸",
+            "󴬹󴬺󴬻"
+          ]
+        }
+      }
+    },
+    "/wiki/war/battles-and-sieges/battles-hub.png": {
+      "sha1": "8739677c51a9b5aeb38ee31338632806ad0322dd",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 123,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴢁󴢂󴢃󴢄",
+            "󴢅󴢆󴢇󴢈",
+            "󴢉󴢊󴢋󴢌",
+            "󴢍󴢎󴢏󴢐",
+            "󴢑󴢒󴢓󴢔",
+            "󴢕󴢖󴢗󴢘",
+            "󴢙󴢚󴢛󴢜",
+            "󴢝󴢞󴢟󴢠",
+            "󴢡󴢢󴢣󴢤",
+            "󴢥󴢦󴢧󴢨",
+            "󴢩󴢪󴢫󴢬",
+            "󴢭󴢮󴢯󴢰",
+            "󴢱󴢲󴢳󴢴",
+            "󴢵󴢶󴢷󴢸"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 86,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴢹󴢺󴢻",
+            "󴢼󴢽󴢾",
+            "󴢿󴣀󴣁",
+            "󴣂󴣃󴣄",
+            "󴣅󴣆󴣇",
+            "󴣈󴣉󴣊",
+            "󴣋󴣌󴣍",
+            "󴣎󴣏󴣐",
+            "󴣑󴣒󴣓",
+            "󴣔󴣕󴣖"
+          ]
+        }
+      }
+    },
+    "/wiki/war/battles-and-sieges/invulnerability.png": {
+      "sha1": "9b61b3bd477e4460083fb608c506d10407bb72c4",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 139,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴦃󴦄󴦅󴦆",
+            "󴦇󴦈󴦉󴦊",
+            "󴦋󴦌󴦍󴦎",
+            "󴦏󴦐󴦑󴦒",
+            "󴦓󴦔󴦕󴦖",
+            "󴦗󴦘󴦙󴦚",
+            "󴦛󴦜󴦝󴦞",
+            "󴦟󴦠󴦡󴦢",
+            "󴦣󴦤󴦥󴦦",
+            "󴦧󴦨󴦩󴦪",
+            "󴦫󴦬󴦭󴦮",
+            "󴦯󴦰󴦱󴦲",
+            "󴦳󴦴󴦵󴦶",
+            "󴦷󴦸󴦹󴦺",
+            "󴦻󴦼󴦽󴦾",
+            "󴦿󴧀󴧁󴧂"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 97,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴧃󴧄󴧅",
+            "󴧆󴧇󴧈",
+            "󴧉󴧊󴧋",
+            "󴧌󴧍󴧎",
+            "󴧏󴧐󴧑",
+            "󴧒󴧓󴧔",
+            "󴧕󴧖󴧗",
+            "󴧘󴧙󴧚",
+            "󴧛󴧜󴧝",
+            "󴧞󴧟󴧠",
+            "󴧡󴧢󴧣"
+          ]
+        }
+      }
+    },
+    "/wiki/war/battles-and-sieges/siege-camps.png": {
+      "sha1": "8ea6d2eeac2ce14eb1fd7d1640f8a4341d2f64dc",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 99,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴣗󴣘󴣙󴣚",
+            "󴣛󴣜󴣝󴣞",
+            "󴣟󴣠󴣡󴣢",
+            "󴣣󴣤󴣥󴣦",
+            "󴣧󴣨󴣩󴣪",
+            "󴣫󴣬󴣭󴣮",
+            "󴣯󴣰󴣱󴣲",
+            "󴣳󴣴󴣵󴣶",
+            "󴣷󴣸󴣹󴣺",
+            "󴣻󴣼󴣽󴣾",
+            "󴣿󴤀󴤁󴤂"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 69,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴤃󴤄󴤅",
+            "󴤆󴤇󴤈",
+            "󴤉󴤊󴤋",
+            "󴤌󴤍󴤎",
+            "󴤏󴤐󴤑",
+            "󴤒󴤓󴤔",
+            "󴤕󴤖󴤗",
+            "󴤘󴤙󴤚"
+          ]
+        }
+      }
+    },
+    "/wiki/war/main-page/allies-picker.png": {
+      "sha1": "203b7f198a34514a7231379647790aaf895f855a",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 131,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴛷󴛸󴛹󴛺",
+            "󴛻󴛼󴛽󴛾",
+            "󴛿󴜀󴜁󴜂",
+            "󴜃󴜄󴜅󴜆",
+            "󴜇󴜈󴜉󴜊",
+            "󴜋󴜌󴜍󴜎",
+            "󴜏󴜐󴜑󴜒",
+            "󴜓󴜔󴜕󴜖",
+            "󴜗󴜘󴜙󴜚",
+            "󴜛󴜜󴜝󴜞",
+            "󴜟󴜠󴜡󴜢",
+            "󴜣󴜤󴜥󴜦",
+            "󴜧󴜨󴜩󴜪",
+            "󴜫󴜬󴜭󴜮",
+            "󴜯󴜰󴜱󴜲"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 91,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴜳󴜴󴜵",
+            "󴜶󴜷󴜸",
+            "󴜹󴜺󴜻",
+            "󴜼󴜽󴜾",
+            "󴜿󴝀󴝁",
+            "󴝂󴝃󴝄",
+            "󴝅󴝆󴝇",
+            "󴝈󴝉󴝊",
+            "󴝋󴝌󴝍",
+            "󴝎󴝏󴝐",
+            "󴝑󴝒󴝓"
+          ]
+        }
+      }
+    },
+    "/wiki/war/main-page/declare.png": {
+      "sha1": "421271a387d592e840841513480e4f7e6b0c54f5",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 108,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴟎󴟏󴟐󴟑",
+            "󴟒󴟓󴟔󴟕",
+            "󴟖󴟗󴟘󴟙",
+            "󴟚󴟛󴟜󴟝",
+            "󴟞󴟟󴟠󴟡",
+            "󴟢󴟣󴟤󴟥",
+            "󴟦󴟧󴟨󴟩",
+            "󴟪󴟫󴟬󴟭",
+            "󴟮󴟯󴟰󴟱",
+            "󴟲󴟳󴟴󴟵",
+            "󴟶󴟷󴟸󴟹",
+            "󴟺󴟻󴟼󴟽"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 75,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴟾󴟿󴠀",
+            "󴠁󴠂󴠃",
+            "󴠄󴠅󴠆",
+            "󴠇󴠈󴠉",
+            "󴠊󴠋󴠌",
+            "󴠍󴠎󴠏",
+            "󴠐󴠑󴠒",
+            "󴠓󴠔󴠕",
+            "󴠖󴠗󴠘"
+          ]
+        }
+      }
+    },
+    "/wiki/war/main-page/diplomacy.png": {
+      "sha1": "9de93d7bf39e2357b3ca5ebb98521d3e0556a61d",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 147,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴧤󴧥󴧦󴧧",
+            "󴧨󴧩󴧪󴧫",
+            "󴧬󴧭󴧮󴧯",
+            "󴧰󴧱󴧲󴧳",
+            "󴧴󴧵󴧶󴧷",
+            "󴧸󴧹󴧺󴧻",
+            "󴧼󴧽󴧾󴧿",
+            "󴨀󴨁󴨂󴨃",
+            "󴨄󴨅󴨆󴨇",
+            "󴨈󴨉󴨊󴨋",
+            "󴨌󴨍󴨎󴨏",
+            "󴨐󴨑󴨒󴨓",
+            "󴨔󴨕󴨖󴨗",
+            "󴨘󴨙󴨚󴨛",
+            "󴨜󴨝󴨞󴨟",
+            "󴨠󴨡󴨢󴨣",
+            "󴨤󴨥󴨦󴨧"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 102,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴨨󴨩󴨪",
+            "󴨫󴨬󴨭",
+            "󴨮󴨯󴨰",
+            "󴨱󴨲󴨳",
+            "󴨴󴨵󴨶",
+            "󴨷󴨸󴨹",
+            "󴨺󴨻󴨼",
+            "󴨽󴨾󴨿",
+            "󴩀󴩁󴩂",
+            "󴩃󴩄󴩅",
+            "󴩆󴩇󴩈",
+            "󴩉󴩊󴩋"
+          ]
+        }
+      }
+    },
+    "/wiki/war/main-page/justify-confirm.png": {
+      "sha1": "4229ea5e023a6234f4863bb192005b403b091f27",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 150,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴠙󴠚󴠛󴠜",
+            "󴠝󴠞󴠟󴠠",
+            "󴠡󴠢󴠣󴠤",
+            "󴠥󴠦󴠧󴠨",
+            "󴠩󴠪󴠫󴠬",
+            "󴠭󴠮󴠯󴠰",
+            "󴠱󴠲󴠳󴠴",
+            "󴠵󴠶󴠷󴠸",
+            "󴠹󴠺󴠻󴠼",
+            "󴠽󴠾󴠿󴡀",
+            "󴡁󴡂󴡃󴡄",
+            "󴡅󴡆󴡇󴡈",
+            "󴡉󴡊󴡋󴡌",
+            "󴡍󴡎󴡏󴡐",
+            "󴡑󴡒󴡓󴡔",
+            "󴡕󴡖󴡗󴡘",
+            "󴡙󴡚󴡛󴡜"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 105,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴡝󴡞󴡟",
+            "󴡠󴡡󴡢",
+            "󴡣󴡤󴡥",
+            "󴡦󴡧󴡨",
+            "󴡩󴡪󴡫",
+            "󴡬󴡭󴡮",
+            "󴡯󴡰󴡱",
+            "󴡲󴡳󴡴",
+            "󴡵󴡶󴡷",
+            "󴡸󴡹󴡺",
+            "󴡻󴡼󴡽",
+            "󴡾󴡿󴢀"
+          ]
+        }
+      }
+    },
+    "/wiki/war/main-page/justify.png": {
+      "sha1": "06dc99deb154388baa4675c9c9754a70e1a59036",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 150,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴘮󴘯󴘰󴘱",
+            "󴘲󴘳󴘴󴘵",
+            "󴘶󴘷󴘸󴘹",
+            "󴘺󴘻󴘼󴘽",
+            "󴘾󴘿󴙀󴙁",
+            "󴙂󴙃󴙄󴙅",
+            "󴙆󴙇󴙈󴙉",
+            "󴙊󴙋󴙌󴙍",
+            "󴙎󴙏󴙐󴙑",
+            "󴙒󴙓󴙔󴙕",
+            "󴙖󴙗󴙘󴙙",
+            "󴙚󴙛󴙜󴙝",
+            "󴙞󴙟󴙠󴙡",
+            "󴙢󴙣󴙤󴙥",
+            "󴙦󴙧󴙨󴙩",
+            "󴙪󴙫󴙬󴙭",
+            "󴙮󴙯󴙰󴙱"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 105,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴙲󴙳󴙴",
+            "󴙵󴙶󴙷",
+            "󴙸󴙹󴙺",
+            "󴙻󴙼󴙽",
+            "󴙾󴙿󴚀",
+            "󴚁󴚂󴚃",
+            "󴚄󴚅󴚆",
+            "󴚇󴚈󴚉",
+            "󴚊󴚋󴚌",
+            "󴚍󴚎󴚏",
+            "󴚐󴚑󴚒",
+            "󴚓󴚔󴚕"
+          ]
+        }
+      }
+    },
+    "/wiki/war/main-page/war-detail.png": {
+      "sha1": "161c21abb98b0d44dfcaf72ac72f05a2c428871e",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 142,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴚖󴚗󴚘󴚙",
+            "󴚚󴚛󴚜󴚝",
+            "󴚞󴚟󴚠󴚡",
+            "󴚢󴚣󴚤󴚥",
+            "󴚦󴚧󴚨󴚩",
+            "󴚪󴚫󴚬󴚭",
+            "󴚮󴚯󴚰󴚱",
+            "󴚲󴚳󴚴󴚵",
+            "󴚶󴚷󴚸󴚹",
+            "󴚺󴚻󴚼󴚽",
+            "󴚾󴚿󴛀󴛁",
+            "󴛂󴛃󴛄󴛅",
+            "󴛆󴛇󴛈󴛉",
+            "󴛊󴛋󴛌󴛍",
+            "󴛎󴛏󴛐󴛑",
+            "󴛒󴛓󴛔󴛕"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 99,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴛖󴛗󴛘",
+            "󴛙󴛚󴛛",
+            "󴛜󴛝󴛞",
+            "󴛟󴛠󴛡",
+            "󴛢󴛣󴛤",
+            "󴛥󴛦󴛧",
+            "󴛨󴛩󴛪",
+            "󴛫󴛬󴛭",
+            "󴛮󴛯󴛰",
+            "󴛱󴛲󴛳",
+            "󴛴󴛵󴛶"
+          ]
+        }
+      }
+    },
+    "/wiki/war/main-page/war-hub.png": {
+      "sha1": "9a719830646dce5dd8059ca9d53a2dbe7f1bed0b",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 152,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴤛󴤜󴤝󴤞",
+            "󴤟󴤠󴤡󴤢",
+            "󴤣󴤤󴤥󴤦",
+            "󴤧󴤨󴤩󴤪",
+            "󴤫󴤬󴤭󴤮",
+            "󴤯󴤰󴤱󴤲",
+            "󴤳󴤴󴤵󴤶",
+            "󴤷󴤸󴤹󴤺",
+            "󴤻󴤼󴤽󴤾",
+            "󴤿󴥀󴥁󴥂",
+            "󴥃󴥄󴥅󴥆",
+            "󴥇󴥈󴥉󴥊",
+            "󴥋󴥌󴥍󴥎",
+            "󴥏󴥐󴥑󴥒",
+            "󴥓󴥔󴥕󴥖",
+            "󴥗󴥘󴥙󴥚",
+            "󴥛󴥜󴥝󴥞"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 106,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴥟󴥠󴥡",
+            "󴥢󴥣󴥤",
+            "󴥥󴥦󴥧",
+            "󴥨󴥩󴥪",
+            "󴥫󴥬󴥭",
+            "󴥮󴥯󴥰",
+            "󴥱󴥲󴥳",
+            "󴥴󴥵󴥶",
+            "󴥷󴥸󴥹",
+            "󴥺󴥻󴥼",
+            "󴥽󴥾󴥿",
+            "󴦀󴦁󴦂"
+          ]
+        }
+      }
+    },
     "/wiki/war/pvp-regions/attack-gui.png": {
       "sha1": "8bf6d4369a3aca885714afa0ef0876cacec751f0",
       "variants": {
@@ -8319,6 +8878,133 @@
           ]
         }
       }
+    },
+    "/wiki/war/score-occupation-peace/peace-draft.png": {
+      "sha1": "3e767082a626376aa8835b020061998cdc9f4e88",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 173,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴝔󴝕󴝖󴝗",
+            "󴝘󴝙󴝚󴝛",
+            "󴝜󴝝󴝞󴝟",
+            "󴝠󴝡󴝢󴝣",
+            "󴝤󴝥󴝦󴝧",
+            "󴝨󴝩󴝪󴝫",
+            "󴝬󴝭󴝮󴝯",
+            "󴝰󴝱󴝲󴝳",
+            "󴝴󴝵󴝶󴝷",
+            "󴝸󴝹󴝺󴝻",
+            "󴝼󴝽󴝾󴝿",
+            "󴞀󴞁󴞂󴞃",
+            "󴞄󴞅󴞆󴞇",
+            "󴞈󴞉󴞊󴞋",
+            "󴞌󴞍󴞎󴞏",
+            "󴞐󴞑󴞒󴞓",
+            "󴞔󴞕󴞖󴞗",
+            "󴞘󴞙󴞚󴞛",
+            "󴞜󴞝󴞞󴞟",
+            "󴞠󴞡󴞢󴞣"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 121,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴞤󴞥󴞦",
+            "󴞧󴞨󴞩",
+            "󴞪󴞫󴞬",
+            "󴞭󴞮󴞯",
+            "󴞰󴞱󴞲",
+            "󴞳󴞴󴞵",
+            "󴞶󴞷󴞸",
+            "󴞹󴞺󴞻",
+            "󴞼󴞽󴞾",
+            "󴞿󴟀󴟁",
+            "󴟂󴟃󴟄",
+            "󴟅󴟆󴟇",
+            "󴟈󴟉󴟊",
+            "󴟋󴟌󴟍"
+          ]
+        }
+      }
+    },
+    "/wiki/war/score-occupation-peace/peace-offer.png": {
+      "sha1": "d158b2d52186c07f6c33ad31261d8d35672ef6d1",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 220,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴩌󴩍󴩎󴩏",
+            "󴩐󴩑󴩒󴩓",
+            "󴩔󴩕󴩖󴩗",
+            "󴩘󴩙󴩚󴩛",
+            "󴩜󴩝󴩞󴩟",
+            "󴩠󴩡󴩢󴩣",
+            "󴩤󴩥󴩦󴩧",
+            "󴩨󴩩󴩪󴩫",
+            "󴩬󴩭󴩮󴩯",
+            "󴩰󴩱󴩲󴩳",
+            "󴩴󴩵󴩶󴩷",
+            "󴩸󴩹󴩺󴩻",
+            "󴩼󴩽󴩾󴩿",
+            "󴪀󴪁󴪂󴪃",
+            "󴪄󴪅󴪆󴪇",
+            "󴪈󴪉󴪊󴪋",
+            "󴪌󴪍󴪎󴪏",
+            "󴪐󴪑󴪒󴪓",
+            "󴪔󴪕󴪖󴪗",
+            "󴪘󴪙󴪚󴪛",
+            "󴪜󴪝󴪞󴪟",
+            "󴪠󴪡󴪢󴪣",
+            "󴪤󴪥󴪦󴪧",
+            "󴪨󴪩󴪪󴪫",
+            "󴪬󴪭󴪮󴪯"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 154,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴪰󴪱󴪲",
+            "󴪳󴪴󴪵",
+            "󴪶󴪷󴪸",
+            "󴪹󴪺󴪻",
+            "󴪼󴪽󴪾",
+            "󴪿󴫀󴫁",
+            "󴫂󴫃󴫄",
+            "󴫅󴫆󴫇",
+            "󴫈󴫉󴫊",
+            "󴫋󴫌󴫍",
+            "󴫎󴫏󴫐",
+            "󴫑󴫒󴫓",
+            "󴫔󴫕󴫖",
+            "󴫗󴫘󴫙",
+            "󴫚󴫛󴫜",
+            "󴫝󴫞󴫟",
+            "󴫠󴫡󴫢",
+            "󴫣󴫤󴫥"
+          ]
+        }
+      }
     }
   },
   "icons": {
@@ -8437,6 +9123,11 @@
       "char": "􀀖",
       "advance": 9
     },
+    "M5 21V4m0 0h12l-2.5 4L17 12H5": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀞",
+      "advance": 9
+    },
     "M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4": {
       "font": "sovereignwiki:icons",
       "char": "􀀗",
@@ -8450,6 +9141,11 @@
     "M6 4h12a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2ZM4 11h16M8 18l-2 3M16 18l2 3M8.5 14.5h.01M15.5 14.5h.01": {
       "font": "sovereignwiki:icons",
       "char": "􀀙",
+      "advance": 9
+    },
+    "M7 12l3 3 7-7M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀟",
       "advance": 9
     },
     "M7 3h7l5 5v13H7V3Zm7 0v5h5": {
