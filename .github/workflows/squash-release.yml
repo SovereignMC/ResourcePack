@@ -62,18 +62,6 @@ jobs:
           pip install --quiet pillow
           python3 tools/verify/glyphs.py
 
-      # The PlaneChase canvas output (tools/generate/canvas) is ~17k slab models plus item
-      # definitions up to 26 MB, already minified by the generator. PackSquash gains nothing on
-      # them, and with them in the tree it ran the runner out of memory (one OOM, one 47-minute
-      # hang). Move them out of the pack directory and add them to the zip after PackSquash.
-      - name: Set aside generated canvas files
-        shell: bash
-        run: |
-          mkdir -p /tmp/canvas/assets/planechase/items /tmp/canvas/assets/planechase/models
-          mv assets/planechase/items/canvas_*.json /tmp/canvas/assets/planechase/items/
-          mv assets/planechase/models/c /tmp/canvas/assets/planechase/models/
-          echo "Set aside $(find /tmp/canvas -type f | wc -l) canvas files"
-
       - name: Run PackSquash
         uses: ComunidadAylas/PackSquash-action@v4
         with:
@@ -86,12 +74,6 @@ jobs:
             # bone matrices), read with texelFetch. Palette quantization or alpha
             # "optimizations" scramble it and the gun disappears in first person.
             ['assets/weapons/textures/item/objmc/*.png']
-            color_quantization_target = 'none'
-            skip_alpha_optimizations = true
-
-            # PlaneChase head canvas palette: header, shape table and element rows are shader
-            # data read with texelFetch (tools/generate/canvas). Keep every texel exact.
-            ['assets/planechase/textures/block/canvas_palette.png']
             color_quantization_target = 'none'
             skip_alpha_optimizations = true
 
@@ -114,9 +96,6 @@ jobs:
             # 1.21.9+ menu blur to 1.21.7-1.21.8. Copy every overlay file as-is.
             ['format_*/**']
             force_include = true
-
-      - name: Add canvas files to the zip
-        run: python3 tools/release/append_files.py /tmp/pack.zip /tmp/canvas
 
       # Again on the zip players download: PackSquash rewrites JSON and PNGs.
       - name: Verify fonts load in game (built zip)
