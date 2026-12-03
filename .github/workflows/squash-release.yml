@@ -91,6 +91,12 @@ jobs:
             color_quantization_target = 'none'
             skip_alpha_optimizations = true
 
+            # PlaneChase pilot HUD glyphs: every text and symbol cell pins its advance with
+            # an alpha-1 texel, and the translucent panel rects must keep alpha 160 exactly.
+            ['assets/planechase/textures/font/hud/*.png']
+            color_quantization_target = 'none'
+            skip_alpha_optimizations = true
+
             # Version overlays (pack.mcmeta "overlays"): PackSquash only knows the root
             # assets/ tree and silently drops overlay directories, which shipped the
             # 1.21.9+ menu blur to 1.21.7-1.21.8. Copy every overlay file as-is.
