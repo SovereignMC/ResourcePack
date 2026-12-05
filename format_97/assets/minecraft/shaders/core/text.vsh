@@ -17,7 +17,7 @@
 
 #include <minecraft:dynamictransforms.glsl>
 #include <minecraft:projection.glsl>
-#ifdef BOUNDARY_WALL
+#if defined(BOUNDARY_WALL) || defined(IS_GUI)
 #include <minecraft:globals.glsl>
 #endif
 
@@ -84,6 +84,48 @@ bool wallVertex(vec4 color, vec3 position, int corner, float gameTime,
 
 #endif
 
+#ifdef IS_GUI
+vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 outColor) {
+    outColor = color;
+    int r = int(floor(color.r * 255.0 + 0.5));
+    int g = int(floor(color.g * 255.0 + 0.5));
+    int b = int(floor(color.b * 255.0 + 0.5));
+    if ((g & 15) != 11 || (b & 15) != 6) {
+        return clipPos;
+    }
+    bool side = (r & 1) != 0;
+    bool bottom = (r & 2) != 0;
+    float size = float(((r >> 2) & 3) + 1);
+    float W = 2.0 / abs(projMat[0][0]);
+    float H = 2.0 / abs(projMat[1][1]);
+    float hw = W * 0.5;
+    float gui = max(1.0, floor(screenSize.x / W + 0.5));
+    float k = size / gui;
+    float shift = floor(hw + 0.01) - 240.0;
+    float x = (clipPos.x / clipPos.w - projMat[3][0]) / projMat[0][0];
+    float y = (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1];
+    float nx;
+    float ny;
+    if (!side) {
+        nx = hw + k * (x - hw);
+    } else if (x >= hw) {
+        nx = W - k * (W - (x + shift));
+    } else {
+        nx = k * (x - shift);
+    }
+    if (!bottom) {
+        ny = k * y;
+    } else {
+        ny = H - k * (H - y);
+    }
+    outColor = vec4(vec3(float((r & 240) | 8), float((g & 240) | 8), float((b & 240) | 8)) / 255.0, color.a);
+    return vec4((projMat[0][0] * nx + projMat[3][0]) * clipPos.w,
+                (projMat[1][1] * ny + projMat[3][1]) * clipPos.w,
+                clipPos.z, clipPos.w);
+}
+
+#endif
+
 void main() {
 #ifdef BOUNDARY_WALL
     vec3 wallPos;
@@ -97,6 +139,8 @@ void main() {
     sphericalVertexDistance = fog_spherical_distance(Position);
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
     vertexColor = Color * sample_lightmap(Sampler2, UV2);
+#elif defined(IS_GUI)
+    gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
 #else
     vertexColor = Color;
 #endif

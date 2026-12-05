@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Check the fixed-size pinned HUD text maths (contract: SovereignTinsel/docs/HUD_PIN.md).
+
+`pin()` mirrors the GLSL function `hudPin` in tools/generate/boundaries/boundary_shaders.py
+(`HUD_VS`) line for line; keep the two visibly identical. Run: python3 -I tools/verify/hud_pin_math.py
+"""
+import math
+
+
+def gl_round(v):
+    return math.floor(v + 0.5)
+
+
+def pin(x, y, color, W, H, screen_w):
+    """x, y: vertex in GUI px from the left / top edge. color: (r, g, b) bytes.
+    W, H: GUI size in px. screen_w: framebuffer width. Returns (x, y, (r, g, b))."""
+    r, g, b = color
+    if (g & 15) != 11 or (b & 15) != 6:
+        return x, y, color
+    side = (r & 1) != 0
+    bottom = (r & 2) != 0
+    size = float(((r >> 2) & 3) + 1)
+    hw = W * 0.5
+    gui = max(1.0, math.floor(screen_w / W + 0.5))
+    k = size / gui
+    shift = math.floor(hw + 0.01) - 240.0
+    if not side:
+        nx = hw + k * (x - hw)
+    elif x >= hw:
+        nx = W - k * (W - (x + shift))
+    else:
+        nx = k * (x - shift)
+    if not bottom:
+        ny = k * y
+    else:
+        ny = H - k * (H - y)
+    out = ((r & 240) | 8, (g & 240) | 8, (b & 240) | 8)
+    return nx, ny, out
+
+
+def tag(size, side=False, bottom=False, base=(0x40, 0x80, 0x30)):
+    """The colour a server sends: channel c as (c & 0xF0) | nibble."""
+    r = (base[0] & 240) | (1 if side else 0) | (2 if bottom else 0) | ((size - 1) << 2)
+    return r, (base[1] & 240) | 0x0B, (base[2] & 240) | 0x06
+
+
+def gui(scale, fb_w, fb_h):
+    """Vanilla GUI size for a framebuffer and scale (ceil division)."""
+    return math.ceil(fb_w / scale), math.ceil(fb_h / scale)
+
+
+def close(a, b):
+    return abs(a - b) < 1e-9
+
+
+def main():
+    # untagged colours are untouched
+    assert pin(12.0, 7.0, (0x55, 0xAA, 0xFF), 480, 270, 960) == (12.0, 7.0, (0x55, 0xAA, 0xFF))
+
+    # GUI scale 2, size 2: k = 1, a 960x540 framebuffer is exactly the 480-px canvas, nothing moves
+    W, H = gui(2, 960, 540)
+    for side, bottom, x in ((False, False, 300.0), (True, False, 30.0), (True, False, 450.0), (False, True, 100.0)):
+        nx, ny, _ = pin(x, 40.0, tag(2, side, bottom), W, H, 960)
+        assert close(nx, x), (side, bottom, nx)
+        assert close(ny, 40.0 if not bottom else 40.0), (side, bottom, ny)
+
+    # displayed colour: (c & 0xF0) | 0x08 per channel
+    assert pin(1.0, 1.0, tag(2, base=(0x47, 0x93, 0xD1)), W, H, 960)[2] == (0x48, 0x98, 0xD8)
+
+    # GUI scale 4, size 2 (k = 0.5): centre/top glyph halves its distance from the centre and the top
+    W, H = gui(4, 1920, 1080)
+    hw = W / 2
+    nx, ny, _ = pin(hw + 100.0, 60.0, tag(2), W, H, 1920)
+    assert close(nx, hw + 50.0) and close(ny, 30.0), (nx, ny)
+    nx, ny, _ = pin(hw - 100.0, 60.0, tag(2), W, H, 1920)
+    assert close(nx, hw - 50.0), nx
+
+    # side/right glyph 10 px from the virtual right edge, on a 1000-px-wide GUI (scale 2 and 4)
+    for scale in (2, 4):
+        W, H = gui(scale, 1000 * scale, 600 * scale)
+        assert W == 1000
+        shift = math.floor(W / 2 + 0.01) - 240
+        k = 2.0 / scale
+        x = 470.0 + shift                       # virtual x 470 = 10 px from the virtual right edge
+        nx, _, _ = pin(x, 50.0, tag(2, side=True), W, H, W * scale)
+        assert close(W - nx, 10.0 * k), (scale, W - nx)
+        # and a left glyph 10 px from the virtual left edge stays 10 k from the real left edge
+        nx, _, _ = pin(10.0 + shift, 50.0, tag(2, side=True), W, H, W * scale)
+        assert close(nx, 10.0 * k), (scale, nx)
+
+    # bottom glyph keeps k * distance from the bottom
+    for scale, size in ((4, 2), (1, 3), (3, 1)):
+        W, H = gui(scale, 1920, 1080)
+        k = size / scale
+        _, ny, _ = pin(100.0, H - 25.0, tag(size, bottom=True), W, H, 1920)
+        assert close(H - ny, 25.0 * k), (scale, size, H - ny)
+
+    # the GUI scale is at least 1 and k never exceeds size
+    nx, _, _ = pin(100.0, 10.0, tag(4), 3000, 2000, 1000)
+    assert close(nx, 1500 + 4.0 * (100.0 - 1500)), nx
+    print("hud_pin_math: ok")
+
+
+if __name__ == "__main__":
+    main()

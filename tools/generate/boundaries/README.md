@@ -31,3 +31,20 @@ read in the vertex shader and passed as a flat varying.
 `glslangValidator` for 1.21 - 26.2, `glslc --target-env=vulkan1.2 -fauto-bind-uniforms` for 26.3
 (plain, grayscale, see-through, GUI and the three OIT stages). A version without includes is
 skipped unless `--strict`.
+
+## Pinned HUD text (GUI text vertex shader)
+
+The same script writes the fixed-size, edge-pinned HUD text logic (`HUD_VS`, function `hudPin`).
+Contract: `SovereignTinsel/docs/HUD_PIN.md` (colour tag, 480-px virtual canvas, maths); the maths is
+mirrored in `tools/verify/hud_pin_math.py` (`python3 -I tools/verify/hud_pin_math.py`). Only the
+vertex shader changes: a tagged glyph is moved in clip space and drawn with colour
+`(c & 0xF0) | 0x08`; untagged text and all world text render as vanilla.
+
+| Client | Output | GUI detection |
+|---|---|---|
+| 1.21.8 - 1.21.11 | `assets/minecraft/shaders/core/rendertype_text.vsh` (base) | `abs(ProjMat[2][3]) < 1e-5` (GUI and world text share the shader) |
+| 26.1 - 26.1.2 | `format_84/.../rendertype_text.vsh` | same |
+| 26.2 | `format_88/.../text.vsh` | `IS_GUI` define (vanilla's GUI text pipelines) |
+| 26.3 | `format_97/.../text.vsh` (shared with the wall shader) | `IS_GUI` define |
+
+`ScreenSize` comes from `globals.glsl` (the Globals UBO) in every version.

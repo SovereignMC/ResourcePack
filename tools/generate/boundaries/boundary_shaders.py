@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Write the SovereignBoundaries wall shader for every supported client version.
+"""Write the SovereignBoundaries wall shader and the pinned-HUD-text shader for every supported client.
 
-SovereignBoundaries draws region walls as client-only ``text_display`` entities whose
+Two independent features live here, each one GLSL source shared by all client versions.
+
+1. Boundary walls. SovereignBoundaries draws region walls as client-only ``text_display`` entities whose
 background colour has alpha byte 5. The pack overrides the text-background shader: such a
 quad is stretched, coloured and animated as a wall, every other quad renders as vanilla.
 The contract (colour encoding, corner order, styles, palette) is ``SovereignBoundaries/DESIGN.md``.
 
-All versions share the GLSL below (``WALL_VS`` / ``WALL_FS``); only the vanilla shell around
-it differs per client. Edit the GLSL here and rerun:
+2. Fixed-size pinned HUD text. The GUI text vertex shader moves a glyph whose colour carries a
+tag (bits in the R/G/B channels), so HUD panels keep a fixed size in framebuffer pixels whatever
+the GUI scale and stay anchored to a screen edge. World text is never touched. The contract
+(tag, layout space, maths) is ``SovereignTinsel/docs/HUD_PIN.md``; the same maths is mirrored in
+``tools/verify/hud_pin_math.py``. Keep the three in step.
+
+All versions share the GLSL below (``WALL_VS`` / ``WALL_FS`` / ``HUD_VS``); only the vanilla shell
+around it differs per client. Edit the GLSL here and rerun:
 
     python3 -I tools/generate/boundaries/boundary_shaders.py            # write
     python3 -I tools/generate/boundaries/boundary_shaders.py --check    # write nothing, compile
@@ -18,6 +26,13 @@ Targets (see README.md for the reasoning behind each):
     format_84/.../core/rendertype_text_background.{vsh,fsh}               26.1 - 26.1.2   (sample_lightmap)
     format_88/.../core/text_background.{vsh,fsh}                          26.2            (IS_SEE_THROUGH)
     format_97/.../core/text.{vsh,fsh}                                     26.3            (shared with all text)
+
+Walls patch the files above (vertex + fragment). HUD pinning patches the GUI text vertex shader:
+
+    assets/minecraft/shaders/core/rendertype_text.vsh                     1.21.8 - 1.21.11 (GUI = orthographic ProjMat)
+    format_84/.../core/rendertype_text.vsh                                26.1 - 26.1.2   (GUI = orthographic ProjMat)
+    format_88/.../core/text.vsh                                           26.2            (#ifdef IS_GUI)
+    format_97/.../core/text.vsh                                           26.3            (#ifdef IS_GUI; the file above)
 """
 from __future__ import annotations
 
@@ -159,6 +174,56 @@ vec4 wallColor(vec4 local, vec4 params, float code) {
 """
 
 # --------------------------------------------------------------------------------------------
+# Shared HUD pin GLSL (contract: SovereignTinsel/docs/HUD_PIN.md)
+# --------------------------------------------------------------------------------------------
+
+# Call only for the GUI's orthographic projection. `clipPos` is the vanilla clip position
+# (ProjMat * ModelViewMat * Position), `color` the vertex colour before any lightmap multiply.
+# Returns the clip position to use and writes the colour to draw with. An untagged vertex is
+# returned unchanged. The inverse/forward steps use ProjMat's own scale and offset, so the
+# GUI's pixel grid (x from the left edge, y from the top edge) needs no sign assumptions.
+HUD_VS = """\
+vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 outColor) {
+    outColor = color;
+    int r = int(floor(color.r * 255.0 + 0.5));
+    int g = int(floor(color.g * 255.0 + 0.5));
+    int b = int(floor(color.b * 255.0 + 0.5));
+    if ((g & 15) != 11 || (b & 15) != 6) {
+        return clipPos;
+    }
+    bool side = (r & 1) != 0;
+    bool bottom = (r & 2) != 0;
+    float size = float(((r >> 2) & 3) + 1);
+    float W = 2.0 / abs(projMat[0][0]);
+    float H = 2.0 / abs(projMat[1][1]);
+    float hw = W * 0.5;
+    float gui = max(1.0, floor(screenSize.x / W + 0.5));
+    float k = size / gui;
+    float shift = floor(hw + 0.01) - 240.0;
+    float x = (clipPos.x / clipPos.w - projMat[3][0]) / projMat[0][0];
+    float y = (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1];
+    float nx;
+    float ny;
+    if (!side) {
+        nx = hw + k * (x - hw);
+    } else if (x >= hw) {
+        nx = W - k * (W - (x + shift));
+    } else {
+        nx = k * (x - shift);
+    }
+    if (!bottom) {
+        ny = k * y;
+    } else {
+        ny = H - k * (H - y);
+    }
+    outColor = vec4(vec3(float((r & 240) | 8), float((g & 240) | 8), float((b & 240) | 8)) / 255.0, color.a);
+    return vec4((projMat[0][0] * nx + projMat[3][0]) * clipPos.w,
+                (projMat[1][1] * ny + projMat[3][1]) * clipPos.w,
+                clipPos.z, clipPos.w);
+}
+"""
+
+# --------------------------------------------------------------------------------------------
 # Per-version shells
 # --------------------------------------------------------------------------------------------
 
@@ -167,6 +232,104 @@ HEADER = """\
 // GENERATED by tools/generate/boundaries/boundary_shaders.py: edit the generator, not this file.
 // A text_display background whose alpha byte is 5 is a boundary wall (contract:
 // SovereignBoundaries/DESIGN.md); every other quad renders exactly like vanilla.
+"""
+
+HUD_HEADER = """\
+// SovereignMC pinned HUD text, port of vanilla {vanilla} ({version}).
+// GENERATED by tools/generate/boundaries/boundary_shaders.py: edit the generator, not this file.
+// GUI text whose colour carries the HUD tag is drawn at a fixed size and pinned to a screen
+// edge (contract: SovereignTinsel/docs/HUD_PIN.md); all other text renders exactly like vanilla.
+"""
+
+# GUI text vertex shader, 1.21.8 - 26.1.2: GUI and world text share core/rendertype_text, so the
+# GUI is recognised by its orthographic projection (ProjMat[2][3] is 0 there, -1 in the world).
+# Placeholders: @HEADER@ @VERSION@ @LIGHT_INC@ @LIGHT@ @HUD_VS@
+HUD_CLASSIC_VSH = """\
+#version @VERSION@
+
+@HEADER@
+#moj_import <minecraft:fog.glsl>
+#moj_import <minecraft:dynamictransforms.glsl>
+#moj_import <minecraft:projection.glsl>
+@LIGHT_INC@#moj_import <minecraft:globals.glsl>
+
+in vec3 Position;
+in vec4 Color;
+in vec2 UV0;
+in ivec2 UV2;
+
+uniform sampler2D Sampler2;
+
+out float sphericalVertexDistance;
+out float cylindricalVertexDistance;
+out vec4 vertexColor;
+out vec2 texCoord0;
+
+@HUD_VS@
+void main() {
+    gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
+    vec4 hudColor = Color;
+    if (abs(ProjMat[2][3]) < 1e-5) {
+        gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, hudColor);
+    }
+
+    sphericalVertexDistance = fog_spherical_distance(Position);
+    cylindricalVertexDistance = fog_cylindrical_distance(Position);
+    vertexColor = hudColor * @LIGHT@;
+    texCoord0 = UV0;
+}
+"""
+
+# 26.2: core/text is vanilla's, compiled with IS_GUI for the GUI pipelines.
+HUD_V262_VSH = """\
+#version 330
+
+@HEADER@
+#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
+#moj_import <minecraft:fog.glsl>
+#moj_import <minecraft:sample_lightmap.glsl>
+#endif
+
+#moj_import <minecraft:dynamictransforms.glsl>
+#moj_import <minecraft:projection.glsl>
+#ifdef IS_GUI
+#moj_import <minecraft:globals.glsl>
+#endif
+
+in vec3 Position;
+in vec4 Color;
+in vec2 UV0;
+#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
+in ivec2 UV2;
+#endif
+
+#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
+uniform sampler2D Sampler2;
+out float sphericalVertexDistance;
+out float cylindricalVertexDistance;
+#endif
+
+out vec4 vertexColor;
+out vec2 texCoord0;
+
+#ifdef IS_GUI
+@HUD_VS@
+#endif
+
+void main() {
+    gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
+
+#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
+    sphericalVertexDistance = fog_spherical_distance(Position);
+    cylindricalVertexDistance = fog_cylindrical_distance(Position);
+    vertexColor = Color * sample_lightmap(Sampler2, UV2);
+#elif defined(IS_GUI)
+    gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+#else
+    vertexColor = Color;
+#endif
+    texCoord0 = UV0;
+}
 """
 
 # 1.21.8 - 1.21.11 (base) and 26.1 - 26.1.2: one vertex shader, one fragment shader.
@@ -371,7 +534,7 @@ V263_VSH = """\
 
 #include <minecraft:dynamictransforms.glsl>
 #include <minecraft:projection.glsl>
-#ifdef BOUNDARY_WALL
+#if defined(BOUNDARY_WALL) || defined(IS_GUI)
 #include <minecraft:globals.glsl>
 #endif
 
@@ -404,6 +567,10 @@ layout(location = 6) flat out float wallCode;
 @WALL_VS@
 #endif
 
+#ifdef IS_GUI
+@HUD_VS@
+#endif
+
 void main() {
 #ifdef BOUNDARY_WALL
     vec3 wallPos;
@@ -417,6 +584,8 @@ void main() {
     sphericalVertexDistance = fog_spherical_distance(Position);
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
     vertexColor = Color * sample_lightmap(Sampler2, UV2);
+#elif defined(IS_GUI)
+    gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
 #else
     vertexColor = Color;
 #endif
@@ -552,8 +721,21 @@ def targets() -> dict[str, dict]:
                           vsh=lambda h: fill(V262_VSH, HEADER=h, WALL_VS=WALL_VS),
                           fsh=lambda h: fill(V262_FSH, HEADER=h, WALL_FS=WALL_FS))
     t["format_97"] = dict(dir="format_97", name="text", title="26.3", vanilla="text",
-                          vsh=lambda h: fill(V263_VSH, HEADER=h, WALL_VS=WALL_VS),
+                          vsh=lambda h: fill(V263_VSH, HEADER=h, WALL_VS=WALL_VS, HUD_VS=HUD_VS),
                           fsh=lambda h: fill(V263_FSH, HEADER=h, WALL_FS=WALL_FS))
+    # pinned HUD text: GUI text vertex shaders (no fragment change; 26.3 is the file above)
+    def hud_classic(version: str, light_inc: str, light: str):
+        return lambda h: fill(HUD_CLASSIC_VSH, VERSION=version, HEADER=h, LIGHT_INC=light_inc, LIGHT=light, HUD_VS=HUD_VS)
+
+    for key, d, ver, vsh in (
+        ("hud_base", ".", "1.21.8 - 1.21.11", hud_classic("150", "", LIGHT_150)),
+        ("hud_format_84", "format_84", "26.1 - 26.1.2",
+         hud_classic("330", "#moj_import <minecraft:sample_lightmap.glsl>\n", LIGHT_261)),
+    ):
+        t[key] = dict(dir=d, name="rendertype_text", title=ver, vanilla="rendertype_text", vsh=vsh, fsh=None,
+                      header=HUD_HEADER)
+    t["hud_format_88"] = dict(dir="format_88", name="text", title="26.2", vanilla="text", fsh=None, header=HUD_HEADER,
+                              vsh=lambda h: fill(HUD_V262_VSH, HEADER=h, HUD_VS=HUD_VS))
     return t
 
 
@@ -563,8 +745,8 @@ def out_dir(root: Path, tgt: dict) -> Path:
 
 
 def render(tgt: dict) -> tuple[str, str]:
-    h = HEADER.format(vanilla=tgt["vanilla"], version=tgt["title"])
-    return tgt["vsh"](h), tgt["fsh"](h)
+    h = tgt.get("header", HEADER).format(vanilla=tgt["vanilla"], version=tgt["title"])
+    return tgt["vsh"](h), (tgt["fsh"](h) if tgt["fsh"] else None)
 
 
 # --------------------------------------------------------------------------------------------
@@ -585,12 +767,18 @@ TARGET_CLIENTS = {
     "format_84": ["26.1.2"],
     "format_88": ["26.2"],
     "format_97": ["26.3"],
+    "hud_base": ["1.21.8", "1.21.11"],
+    "hud_format_84": ["26.1.2"],
+    "hud_format_88": ["26.2"],
 }
 # target key -> list of define sets (each a list of NAME or NAME=VALUE)
 VARIANTS = {
     "base": [[]],
     "format_84": [[]],
     "format_88": [[], ["IS_SEE_THROUGH"]],
+    "hud_base": [[]],
+    "hud_format_84": [[]],
+    "hud_format_88": [[], ["IS_SEE_THROUGH"], ["IS_GUI"], ["IS_GUI", "IS_GRAYSCALE"]],
 }
 _OIT = ["OIT", "OIT_COEFF_COUNT=8", "OIT_WAVELET_RANK=2", "OIT_COEFF_ATTACHMENT_COUNT=2"]
 _V263_BASES = [[], ["IS_GRAYSCALE"], ["IS_SEE_THROUGH"], ["IS_SEE_THROUGH", "IS_GRAYSCALE"], ["IS_GUI"], ["IS_GUI", "IS_GRAYSCALE"]]
@@ -665,6 +853,8 @@ def check(root: Path, overrides: dict[str, str], strict: bool, keep: Path | None
                     continue
                 for di, defs in enumerate(VARIANTS[key]):
                     for stage, text, ext in (("vert", vsh, "vsh"), ("frag", fsh, "fsh")):
+                        if text is None:
+                            continue
                         vulkan = key == "format_97"
                         src = expand(text, inc)
                         tag = f"{key}-{client}-v{di}.{ext}"
@@ -717,6 +907,9 @@ def main() -> None:
         out.mkdir(parents=True, exist_ok=True)
         vsh, fsh = render(tgt)
         (out / f"{tgt['name']}.vsh").write_text(vsh)
+        if fsh is None:
+            print(f"wrote {out.relative_to(args.root)}/{tgt['name']}.vsh")
+            continue
         (out / f"{tgt['name']}.fsh").write_text(fsh)
         print(f"wrote {out.relative_to(args.root)}/{tgt['name']}.{{vsh,fsh}}")
 
