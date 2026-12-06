@@ -9,8 +9,8 @@ and action bar text pinned to the bottom edge drawn upward).
 python3 tools/generate/planechase-hud/generate.py   # from the pack root; needs Python 3 and Pillow
 ```
 
-Deterministic and idempotent. Writes `assets/planechase/textures/font/hud/` (`text.png`, `symbols.png` and one PNG per
-rect glyph: `rect_<H>_<W>.png` solid, `rect_<H>_<W>_t.png` translucent, `rect_<H>_<W>_s.png` stripe; 386 PNGs) and
+Deterministic and idempotent. Writes `assets/planechase/textures/font/hud/` (`text.png`, `symbols.png`, their 2x `text_big.png` and `symbols_big.png`, and one PNG per
+rect glyph: `rect_<H>_<W>.png` solid, `rect_<H>_<W>_t.png` translucent, `rect_<H>_<W>_s.png` stripe; 388 PNGs) and
 `assets/planechase/font/hud/y010.json` .. `y258.json`, and removes stale `y*.json` / `u*.json` / textures there. Fonts
 are the same in every pack format, so no overlay is used. PlaneChase mirrors the contract below in
 `steer/hud/HudGlyphs.java`.
@@ -56,11 +56,14 @@ Rows:
 ## Texture layout (memory)
 
 The client decodes the image of every bitmap provider separately, once per provider per font file, so a provider's image
-size is paid 249 times here. The fonts therefore stay small (about 85 MiB decoded in total; `tools/verify/font_memory.py`
+size is paid 249 times here. The fonts therefore stay small (about 100 MiB decoded in total; `tools/verify/font_memory.py`
 enforces a pack-wide budget):
 
-- Text, big text, symbols and big symbols share `text.png` (128x32) and `symbols.png` (128x8); the big providers use
-  height 16 over the same file.
+- Text and symbols use `text.png` (128x32) and `symbols.png` (128x8) at height 8. Big text and big symbols use their
+  own pre-doubled sheets, `text_big.png` (256x64, 16 px cells, width pin at column 10) and `symbols_big.png` (288x16,
+  18 px cells, width pin at column 16), at height 16 and scale 1, so their advances are 12 and 18. Drawing the 8 px
+  sheets at height 16 would double only the ink, not the +1: 5 x 2 + 1 = 11 and 8 x 2 + 1 = 17, which left every big
+  glyph 1 px short of the contract and shifted PlaneChase's pinned layers.
 - One provider per rect glyph (kind, H, W), `chars` = that one code point, `height` = H.
 - Solid and translucent rects are single-colour, so they are drawn scaled: with s = gcd(W, H) the image is (W/s) x (H/s),
   fully white (alpha 255 / 160) and the provider height H gives scale s. The client sizes a glyph as ink width x scale and

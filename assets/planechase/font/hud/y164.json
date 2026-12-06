@@ -1,6 +1,6 @@
 {"providers":[
 {"type":"bitmap","file":"planechase:font/hud/text.png","ascent":-154,"height":8,"chars":[" !\"#$%&'()*+,-./","0123456789:;<=>?","@ABCDEFGHIJKLMNO","PQRSTUVWXYZ[\\]^_"]},
-{"type":"bitmap","file":"planechase:font/hud/text.png","ascent":-154,"height":16,"chars":["\ue600\ue601\ue602\ue603\ue604\ue605\ue606\ue607\ue608\ue609\ue60a\ue60b\ue60c\ue60d\ue60e\ue60f","\ue610\ue611\ue612\ue613\ue614\ue615\ue616\ue617\ue618\ue619\ue61a\ue61b\ue61c\ue61d\ue61e\ue61f","\ue620\ue621\ue622\ue623\ue624\ue625\ue626\ue627\ue628\ue629\ue62a\ue62b\ue62c\ue62d\ue62e\ue62f","\ue630\ue631\ue632\ue633\ue634\ue635\ue636\ue637\ue638\ue639\ue63a\ue63b\ue63c\ue63d\ue63e\ue63f"]},
+{"type":"bitmap","file":"planechase:font/hud/text_big.png","ascent":-154,"height":16,"chars":["\ue600\ue601\ue602\ue603\ue604\ue605\ue606\ue607\ue608\ue609\ue60a\ue60b\ue60c\ue60d\ue60e\ue60f","\ue610\ue611\ue612\ue613\ue614\ue615\ue616\ue617\ue618\ue619\ue61a\ue61b\ue61c\ue61d\ue61e\ue61f","\ue620\ue621\ue622\ue623\ue624\ue625\ue626\ue627\ue628\ue629\ue62a\ue62b\ue62c\ue62d\ue62e\ue62f","\ue630\ue631\ue632\ue633\ue634\ue635\ue636\ue637\ue638\ue639\ue63a\ue63b\ue63c\ue63d\ue63e\ue63f"]},
 {"type":"bitmap","file":"planechase:font/hud/rect_1_1.png","ascent":-154,"height":1,"chars":["\ue400"]},
 {"type":"bitmap","file":"planechase:font/hud/rect_1_2.png","ascent":-154,"height":1,"chars":["\ue401"]},
 {"type":"bitmap","file":"planechase:font/hud/rect_1_4.png","ascent":-154,"height":1,"chars":["\ue402"]},
@@ -386,5 +386,5 @@
 {"type":"bitmap","file":"planechase:font/hud/rect_64_64_s.png","ascent":-154,"height":64,"chars":["\ue5fe"]},
 {"type":"bitmap","file":"planechase:font/hud/rect_64_128_s.png","ascent":-154,"height":64,"chars":["\ue5ff"]},
 {"type":"bitmap","file":"planechase:font/hud/symbols.png","ascent":-154,"height":8,"chars":["\ue500\ue501\ue502\ue503\ue504\ue505\ue506\ue507\ue508\ue509\ue50a\ue50b\ue50c\ue50d\ue50e\ue50f"]},
-{"type":"bitmap","file":"planechase:font/hud/symbols.png","ascent":-154,"height":16,"chars":["\ue510\ue511\ue512\ue513\ue514\ue515\ue516\ue517\ue518\ue519\ue51a\ue51b\ue51c\ue51d\ue51e\ue51f"]}
+{"type":"bitmap","file":"planechase:font/hud/symbols_big.png","ascent":-154,"height":16,"chars":["\ue510\ue511\ue512\ue513\ue514\ue515\ue516\ue517\ue518\ue519\ue51a\ue51b\ue51c\ue51d\ue51e\ue51f"]}
 ]}

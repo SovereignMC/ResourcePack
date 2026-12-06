@@ -123,26 +123,36 @@ def write_png(path, img):
     img.save(path, optimize=False, compress_level=9)
 
 
-def text_png(cell=TEXT_CELL):
-    img = Image.new("RGBA", (128, 4 * cell), (0, 0, 0, 0))
+def text_png(cell=TEXT_CELL, scale=1):
+    """Text sheet, 16 x 4 cells. At scale 2 every glyph pixel is drawn 2x2 and the alpha-1 width pin sits at column
+    10, so the big glyphs load at provider height 16 with a client scale of 1 and an advance of 11 + 1 = 12 (drawing
+    the 8 px sheet at height 16 instead doubles only the ink: 5 x 2 + 1 = 11)."""
+    img = Image.new("RGBA", (128 * scale, 4 * cell * scale), (0, 0, 0, 0))
     for i in range(64):
         rows = GLYPHS[chr(0x20 + i)]
-        cx, cy = (i % 16) * 8, (i // 16) * cell
-        paint(img, rows, cx, cy)
-        img.putpixel((cx + 4, cy + 7), (255, 255, 255, 1))
+        cx, cy = (i % 16) * 8 * scale, (i // 16) * cell * scale
+        paint(img, scaled(rows, scale), cx, cy)
+        img.putpixel((cx + 5 * scale, cy + 8 * scale - 1) if scale > 1 else (cx + 4, cy + 7), (255, 255, 255, 1))
     return img
 
 
-def symbols_png(cell=SYMBOL_CELL):
-    img = Image.new("RGBA", (128, cell), (0, 0, 0, 0))
+def symbols_png(cell=SYMBOL_CELL, scale=1):
+    """Symbol strip, 16 cells. At scale 2 the cells are 18 px wide with the width pin at column 16, so the big symbols
+    load at height 16 with a client scale of 1 and an advance of 17 + 1 = 18."""
+    width = 8 if scale == 1 else 18
+    img = Image.new("RGBA", (16 * width, cell * scale), (0, 0, 0, 0))
     for i, rows in enumerate(SYMBOLS):
-        cx = i * 8
+        cx = i * width
         if rows is None:
-            img.putpixel((cx, 3), (255, 255, 255, 255))
-        else:
-            paint(img, rows, cx, 0)
-        img.putpixel((cx + 7, 7), (255, 255, 255, 1))
+            rows = ["", "", "", "#"]
+        paint(img, scaled(rows, scale), cx, 0)
+        img.putpixel((cx + 8 * scale - 1 + (scale > 1), 8 * scale - 1), (255, 255, 255, 1))
     return img
+
+
+def scaled(rows, scale):
+    return [row.replace("#", "#" * scale).replace(".", "." * scale).replace(" ", " " * scale)
+            for row in rows for _ in range(scale)]
 
 
 def rect_png(w, h, alpha):
@@ -170,7 +180,7 @@ def font_json(y):
     big_rows = ["".join(chr(BIG_BASE + r * 16 + c) for c in range(16)) for r in range(4)]
     providers = [
         provider("planechase:font/hud/text.png", 8, a, text_rows),
-        provider("planechase:font/hud/text.png", 16, a, big_rows),
+        provider("planechase:font/hud/text_big.png", 16, a, big_rows),
     ]
     for suffix, base in (("", SOLID_BASE), ("_t", TRANSLUCENT_BASE), ("_s", STRIPE_BASE)):
         for hi, h in enumerate(HEIGHTS):
@@ -179,7 +189,7 @@ def font_json(y):
     sym = "".join(chr(SYMBOL_BASE + i) for i in range(16))
     providers.append(provider("planechase:font/hud/symbols.png", 8, a, [sym]))
     big_sym = "".join(chr(BIG_SYMBOL_BASE + i) for i in range(16))
-    providers.append(provider("planechase:font/hud/symbols.png", 16, a, [big_sym]))
+    providers.append(provider("planechase:font/hud/symbols_big.png", 16, a, [big_sym]))
     lines = [json.dumps(p, ensure_ascii=True, separators=(",", ":")) for p in providers]
     return '{"providers":[\n' + ",\n".join(lines) + "\n]}\n"
 
@@ -187,7 +197,9 @@ def font_json(y):
 def main():
     write_png(TEX / "text.png", text_png())
     write_png(TEX / "symbols.png", symbols_png())
-    textures = {"text.png", "symbols.png"}
+    write_png(TEX / "text_big.png", text_png(scale=BIG_SCALE))
+    write_png(TEX / "symbols_big.png", symbols_png(scale=BIG_SCALE))
+    textures = {"text.png", "symbols.png", "text_big.png", "symbols_big.png"}
     for h in HEIGHTS:
         for w in WIDTHS:
             for sfx, img in (("", rect_png(w, h, 255)), ("_t", rect_png(w, h, TRANSLUCENT_ALPHA)), ("_s", stripe_png(w, h))):
