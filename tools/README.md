@@ -45,10 +45,13 @@ Node built-ins.
 ```bash
 tools/verify/pack.sh
 python3 tools/verify/argentum_refs.py
+python3 -I tools/verify/hud_tag_colours.py <plugin-or-config-dir>...
 ```
 
 `pack.sh` is the CI check and needs bash + jq. `argentum_refs.py` mirrors its Argentum
-checks without jq and adds texture-tile audits.
+checks without jq and adds texture-tile audits. `hud_tag_colours.py` scans server code and
+configs (not this pack) for hard-coded text colours whose text or shadow colour carries the
+HUD pin tag of `rendertype_text.vsh`; `--self-test` runs its tests.
 
 ## Render
 

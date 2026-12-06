@@ -125,7 +125,17 @@ tools/verify/pack.sh                     # bash + jq; this is what CI runs
 python3 tools/verify/argentum_refs.py    # python3 + Pillow; extra Argentum checks
 python3 tools/verify/glyphs.py           # python3 + Pillow; every font loads in game
 python3 tools/verify/font_memory.py      # python3 only; decoded font memory within budget
+python3 -I tools/verify/hud_tag_colours.py <dir>...  # python3 only; server text colours vs the HUD pin tag
 ```
+
+`tools/verify/hud_tag_colours.py` is for plugin and config trees, not this pack. The GUI text shader
+moves any glyph whose colour has `(G & 0x0F) == 0x0B && (B & 0x0C) == 0x04` (read from
+`rendertype_text.vsh`; contract SovereignTinsel `docs/HUD_PIN.md`), and the shadow (`floor(c / 4)`
+per channel) is checked too, so about 1 in 32 arbitrary colours are unsafe. It reports `#RRGGBB`,
+`&#RRGGBB`, `<#RRGGBB>`, `&x&R&R&G&G&B&B` / `§x...`, six-digit `0xRRGGBB`, rgb triples and every
+letter of literal MiniMessage gradients (placeholders only warn), prints the nearest safe colour and
+exits 1 on a hit. Lines with `hud-tag-ok` are skipped (deliberate pin encoders). `--self-test` runs
+its tests.
 
 `tools/verify/pack.sh` exits 1 on:
 
