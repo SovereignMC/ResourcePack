@@ -24,7 +24,7 @@ jobs:
         run: python3 tools/verify/glyphs.py
 
   font-memory:
-    name: Verify font memory budget
+    name: Verify font memory and provider budgets
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

@@ -155,19 +155,61 @@ def scaled(rows, scale):
             for row in rows for _ in range(scale)]
 
 
-def rect_png(w, h, alpha):
-    """Single-colour rect, drawn scaled: (w/s) x (h/s) fully filled with s = gcd(w, h); the provider height h
-    makes the client scale it back up by s (advance = w / s * s + 1, ink w x h)."""
-    s = math.gcd(w, h)
-    return Image.new("RGBA", (w // s, h // s), (255, 255, 255, alpha))
+NARROW = [w for w in WIDTHS if w <= 8]
+WIDE = [w for w in WIDTHS if w > 8]
+KINDS = (("solid", SOLID_BASE), ("translucent", TRANSLUCENT_BASE), ("stripe", STRIPE_BASE))
 
 
-def stripe_png(w, h):
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+def fill(img, ox, oy, w, h, kind):
+    """Paints one rect glyph's ink at (ox, oy), w x h image pixels, left-aligned in its cell."""
     for x in range(w):
         for y in range(h):
-            img.putpixel((x, y), STRIPE_ON if ((x + y) // 2) % 2 == 0 else STRIPE_OFF)
-    return img
+            if kind == "solid":
+                c = (255, 255, 255, 255)
+            elif kind == "translucent":
+                c = (255, 255, 255, TRANSLUCENT_ALPHA)
+            else:
+                c = STRIPE_ON if ((x + y) // 2) % 2 == 0 else STRIPE_OFF
+            img.putpixel((ox + x, oy + y), c)
+
+
+def rect_sheets(h):
+    """The three rect sheets of one height h, as (texture name, image, provider height, chars row).
+
+    A bitmap provider costs the client a fixed chunk of Java heap (its own code point map) whatever its size, and
+    every provider is loaded once per y row (249 times), so the rects share as few providers as possible: one per
+    height and group instead of one per glyph. The client takes a glyph's advance from its ink width in the cell
+    times the provider scale (provider height / cell height), plus 1, so left-aligned ink in a wider cell keeps the
+    contract's W + 1.
+
+    - n: widths 1..8 of all three kinds, 8 x h cells at scale 1.
+    - w: widths 16..128, solid then translucent, single colour so drawn scaled: with g = gcd(h, 16) the cells are
+      (128/g) x (h/g) and the provider height h gives scale g (every wide W is a multiple of 16, so W/g is whole).
+    - s: stripe widths 16..128, 128 x h cells at scale 1 (the bands must stay 1:1).
+    """
+    hi = HEIGHTS.index(h)
+    narrow = [(kind, base, w) for kind, base in KINDS for w in NARROW]
+    img = Image.new("RGBA", (8 * len(narrow), h), (0, 0, 0, 0))
+    for i, (kind, _, w) in enumerate(narrow):
+        fill(img, i * 8, 0, w, h, kind)
+    sheets = [(f"rect_{h}_n.png", img, h, "".join(chr(base + hi * 8 + WIDTHS.index(w)) for _, base, w in narrow))]
+
+    g = math.gcd(h, 16)
+    wide = [(kind, base, w) for kind, base in KINDS[:2] for w in WIDE]
+    cw, ch = 128 // g, h // g
+    img = Image.new("RGBA", (cw * len(wide), ch), (0, 0, 0, 0))
+    for i, (kind, _, w) in enumerate(wide):
+        fill(img, i * cw, 0, w // g, ch, kind)
+    sheets.append((f"rect_{h}_w.png", img, h, "".join(chr(base + hi * 8 + WIDTHS.index(w)) for _, base, w in wide)))
+
+    img = Image.new("RGBA", (128 * len(WIDE), h), (0, 0, 0, 0))
+    for i, w in enumerate(WIDE):
+        fill(img, i * 128, 0, w, h, "stripe")
+    sheets.append((f"rect_{h}_s.png", img, h, "".join(chr(STRIPE_BASE + hi * 8 + WIDTHS.index(w)) for w in WIDE)))
+    return sheets
+
+
+SHEETS = {h: rect_sheets(h) for h in HEIGHTS}
 
 
 def provider(file, height, ascent, chars):
@@ -182,10 +224,9 @@ def font_json(y):
         provider("planechase:font/hud/text.png", 8, a, text_rows),
         provider("planechase:font/hud/text_big.png", 16, a, big_rows),
     ]
-    for suffix, base in (("", SOLID_BASE), ("_t", TRANSLUCENT_BASE), ("_s", STRIPE_BASE)):
-        for hi, h in enumerate(HEIGHTS):
-            for wi, w in enumerate(WIDTHS):
-                providers.append(provider(f"planechase:font/hud/rect_{h}_{w}{suffix}.png", h, a, [chr(base + hi * 8 + wi)]))
+    for h in HEIGHTS:
+        for name, _, height, chars in SHEETS[h]:
+            providers.append(provider(f"planechase:font/hud/{name}", height, a, [chars]))
     sym = "".join(chr(SYMBOL_BASE + i) for i in range(16))
     providers.append(provider("planechase:font/hud/symbols.png", 8, a, [sym]))
     big_sym = "".join(chr(BIG_SYMBOL_BASE + i) for i in range(16))
@@ -201,11 +242,9 @@ def main():
     write_png(TEX / "symbols_big.png", symbols_png(scale=BIG_SCALE))
     textures = {"text.png", "symbols.png", "text_big.png", "symbols_big.png"}
     for h in HEIGHTS:
-        for w in WIDTHS:
-            for sfx, img in (("", rect_png(w, h, 255)), ("_t", rect_png(w, h, TRANSLUCENT_ALPHA)), ("_s", stripe_png(w, h))):
-                name = f"rect_{h}_{w}{sfx}.png"
-                write_png(TEX / name, img)
-                textures.add(name)
+        for name, img, _, _ in SHEETS[h]:
+            write_png(TEX / name, img)
+            textures.add(name)
     FONT.mkdir(parents=True, exist_ok=True)
     wanted = set()
     for y in range(MIN_Y, MAX_Y + 1):

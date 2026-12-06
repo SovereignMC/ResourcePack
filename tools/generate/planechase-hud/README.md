@@ -9,15 +9,15 @@ and action bar text pinned to the bottom edge drawn upward).
 python3 tools/generate/planechase-hud/generate.py   # from the pack root; needs Python 3 and Pillow
 ```
 
-Deterministic and idempotent. Writes `assets/planechase/textures/font/hud/` (`text.png`, `symbols.png`, their 2x `text_big.png` and `symbols_big.png`, and one PNG per
-rect glyph: `rect_<H>_<W>.png` solid, `rect_<H>_<W>_t.png` translucent, `rect_<H>_<W>_s.png` stripe; 388 PNGs) and
+Deterministic and idempotent. Writes `assets/planechase/textures/font/hud/` (`text.png`, `symbols.png`, their 2x `text_big.png` and `symbols_big.png`, and three rect sheets
+per rect height: `rect_<H>_n.png`, `rect_<H>_w.png`, `rect_<H>_s.png`; 52 PNGs) and
 `assets/planechase/font/hud/y010.json` .. `y258.json`, and removes stale `y*.json` / `u*.json` / textures there. Fonts
 are the same in every pack format, so no overlay is used. PlaneChase mirrors the contract below in
 `steer/hud/HudGlyphs.java`.
 
 ## Contract (shared with the plugin, never change a codepoint or size)
 
-Every font (`y` row) has the same 388 providers and the same code points and advances; only the ascent differs.
+Every font (`y` row) has the same 52 providers and the same code points and advances; only the ascent differs.
 
 | Class | Code points | Meaning | Advance |
 |---|---|---|---|
@@ -55,21 +55,29 @@ Rows:
 
 ## Texture layout (memory)
 
-The client decodes the image of every bitmap provider separately, once per provider per font file, so a provider's image
-size is paid 249 times here. The fonts therefore stay small (about 100 MiB decoded in total; `tools/verify/font_memory.py`
-enforces a pack-wide budget):
+Every provider is loaded once per font file, so each one is paid 249 times here, twice over:
+
+- its image is decoded separately (native memory), so the sheets stay small: about 200 MiB decoded in total;
+- it costs a fixed chunk of Java heap (its own code point map, about 20 KiB) whatever its size, and that counts against
+  the player's `-Xmx`. One provider per rect glyph (388 per font, 96,678 in all) ran 2 GiB clients out of heap on join,
+  so the rects share providers: 52 per font, 12,948 in all.
+
+`tools/verify/font_memory.py` enforces pack-wide budgets for both (decoded MiB and provider count).
 
 - Text and symbols use `text.png` (128x32) and `symbols.png` (128x8) at height 8. Big text and big symbols use their
   own pre-doubled sheets, `text_big.png` (256x64, 16 px cells, width pin at column 10) and `symbols_big.png` (288x16,
   18 px cells, width pin at column 16), at height 16 and scale 1, so their advances are 12 and 18. Drawing the 8 px
   sheets at height 16 would double only the ink, not the +1: 5 x 2 + 1 = 11 and 8 x 2 + 1 = 17, which left every big
   glyph 1 px short of the contract and shifted PlaneChase's pinned layers.
-- One provider per rect glyph (kind, H, W), `chars` = that one code point, `height` = H.
-- Solid and translucent rects are single-colour, so they are drawn scaled: with s = gcd(W, H) the image is (W/s) x (H/s),
-  fully white (alpha 255 / 160) and the provider height H gives scale s. The client sizes a glyph as ink width x scale and
-  takes the advance as `(int)(0.5 + ink width * scale) + 1`, so the ink is W x H and the advance W + 1, exactly as with a
-  1:1 image.
-- Stripe rects need the bands at 1:1: the image is W x H.
+- Rects share three providers per height H (so 48 in all), each a row of left-aligned cells. The client takes a glyph's
+  advance from its ink width in the cell times the provider scale (provider height / cell height),
+  `(int)(0.5 + ink width * scale) + 1`, so ink W wide drawn at scale s gives W + 1 however wide the cell is:
+  - `rect_<H>_n.png`: widths 1, 2, 4, 8 of solid, translucent and stripe (12 cells), 8 x H cells at scale 1.
+  - `rect_<H>_w.png`: widths 16..128 of solid then translucent (8 cells). They are single-colour, so they are drawn
+    scaled: with g = gcd(H, 16) the cells are (128/g) x (H/g), the ink (W/g) x (H/g), and provider height H gives
+    scale g (every wide W is a multiple of 16).
+  - `rect_<H>_s.png`: stripe widths 16..128 (4 cells), 128 x H cells at scale 1, since the bands must stay 1:1. The
+    band pattern starts at the cell's own (0, 0), as before.
 - The squash release keeps `textures/font/hud/*.png` lossless (glob in `squash-release.yml`).
 
 ## Above the action bar line (no upward rows)
