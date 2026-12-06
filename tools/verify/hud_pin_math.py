@@ -15,11 +15,12 @@ def pin(x, y, color, W, H, screen_w):
     """x, y: vertex in GUI px from the left / top edge. color: (r, g, b) bytes.
     W, H: GUI size in px. screen_w: framebuffer width. Returns (x, y, (r, g, b))."""
     r, g, b = color
-    if (g & 15) != 11 or (b & 15) != 6:
+    if (g & 15) != 11 or (b & 12) != 4:
         return x, y, color
     side = (r & 1) != 0
     bottom = (r & 2) != 0
     size = float(((r >> 2) & 3) + 1)
+    lift = (b & 3) ^ 2
     hw = W * 0.5
     gui = max(1.0, math.floor(screen_w / W + 0.5))
     k = size / gui
@@ -30,6 +31,7 @@ def pin(x, y, color, W, H, screen_w):
         nx = W - k * (W - (x + shift))
     else:
         nx = k * (x - shift)
+    y -= 128.0 * lift
     if not bottom:
         ny = k * y
     else:
@@ -38,10 +40,10 @@ def pin(x, y, color, W, H, screen_w):
     return nx, ny, out
 
 
-def tag(size, side=False, bottom=False, base=(0x40, 0x80, 0x30)):
+def tag(size, side=False, bottom=False, lift=0, base=(0x40, 0x80, 0x30)):
     """The colour a server sends: channel c as (c & 0xF0) | nibble."""
     r = (base[0] & 240) | (1 if side else 0) | (2 if bottom else 0) | ((size - 1) << 2)
-    return r, (base[1] & 240) | 0x0B, (base[2] & 240) | 0x06
+    return r, (base[1] & 240) | 0x0B, (base[2] & 240) | 0x04 | (lift ^ 2)
 
 
 def gui(scale, fb_w, fb_h):
@@ -98,6 +100,26 @@ def main():
     # the GUI scale is at least 1 and k never exceeds size
     nx, _, _ = pin(100.0, 10.0, tag(4), 3000, 2000, 1000)
     assert close(nx, 1500 + 4.0 * (100.0 - 1500)), nx
+
+    # lift 0 is version 1's nibble (B & 15 == 6) and moves nothing extra
+    assert tag(2)[2] & 15 == 6
+    W, H = gui(4, 1920, 1080)
+    for side, bottom in ((False, False), (False, True), (True, False), (True, True)):
+        for size in (1, 2, 4):
+            k = size / 4
+            for x in (30.0, W / 2 + 70.0):
+                _, y0, _ = pin(x, 300.0, tag(size, side, bottom), W, H, 1920)
+                _, y0b, _ = pin(x, 300.0, tag(size, side, bottom, lift=0), W, H, 1920)
+                assert y0 == y0b
+                for lift in (1, 2, 3):
+                    t = tag(size, side, bottom, lift)
+                    assert t[2] & 3 == lift ^ 2
+                    nx, y1, col = pin(x, 300.0, t, W, H, 1920)
+                    nx0, _, _ = pin(x, 300.0, tag(size, side, bottom), W, H, 1920)
+                    assert close(nx, nx0) and close(y0 - y1, 128.0 * lift * k), (side, bottom, size, lift, y0 - y1)
+                    assert col[2] & 15 == 8
+    # tags that are not tags: B & 12 != 4 stays untouched
+    assert pin(5.0, 5.0, (0x40, 0x8B, 0x38), 480, 270, 960)[:2] == (5.0, 5.0)
     print("hud_pin_math: ok")
 
 

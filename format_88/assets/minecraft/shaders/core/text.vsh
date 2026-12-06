@@ -38,12 +38,13 @@ vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 ou
     int r = int(floor(color.r * 255.0 + 0.5));
     int g = int(floor(color.g * 255.0 + 0.5));
     int b = int(floor(color.b * 255.0 + 0.5));
-    if ((g & 15) != 11 || (b & 15) != 6) {
+    if ((g & 15) != 11 || (b & 12) != 4) {
         return clipPos;
     }
     bool side = (r & 1) != 0;
     bool bottom = (r & 2) != 0;
     float size = float(((r >> 2) & 3) + 1);
+    int lift = (b & 3) ^ 2;
     float W = 2.0 / abs(projMat[0][0]);
     float H = 2.0 / abs(projMat[1][1]);
     float hw = W * 0.5;
@@ -54,6 +55,7 @@ vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 ou
     float y = (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1];
     float nx;
     float ny;
+    y -= 128.0 * float(lift);
     if (!side) {
         nx = hw + k * (x - hw);
     } else if (x >= hw) {

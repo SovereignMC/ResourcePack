@@ -9,15 +9,15 @@ and action bar text pinned to the bottom edge drawn upward).
 python3 tools/generate/planechase-hud/generate.py   # from the pack root; needs Python 3 and Pillow
 ```
 
-Deterministic and idempotent. Writes `assets/planechase/textures/font/hud/` (`text.png`, `symbols.png`,
-`rect_<H>.png`, `rect_<H>_t.png`, `rect_<H>_s.png`, plus the padded `u_text.png`, `u_symbols.png`, `u_rect_<H>.png`,
-`u_rect_<H>_t.png`, `u_rect_<H>_s.png`; 100 PNGs) and `assets/planechase/font/hud/y010.json` .. `y250.json` and
-`u001.json` .. `u249.json`, and removes stale `y*.json` / `u*.json` / textures there. Fonts are the same in every pack
-format, so no overlay is used. PlaneChase mirrors the contract below in `steer/hud/HudGlyphs.java`.
+Deterministic and idempotent. Writes `assets/planechase/textures/font/hud/` (`text.png`, `symbols.png` and one PNG per
+rect glyph: `rect_<H>_<W>.png` solid, `rect_<H>_<W>_t.png` translucent, `rect_<H>_<W>_s.png` stripe; 386 PNGs) and
+`assets/planechase/font/hud/y010.json` .. `y258.json`, and removes stale `y*.json` / `u*.json` / textures there. Fonts
+are the same in every pack format, so no overlay is used. PlaneChase mirrors the contract below in
+`steer/hud/HudGlyphs.java`.
 
 ## Contract (shared with the plugin, never change a codepoint or size)
 
-Every font (`y` and `u` rows) has the same 52 providers and the same code points and advances; only the ascent differs.
+Every font (`y` row) has the same 388 providers and the same code points and advances; only the ascent differs.
 
 | Class | Code points | Meaning | Advance |
 |---|---|---|---|
@@ -47,24 +47,35 @@ Symbol indices (add to U+E500, or U+E510 for the big set):
 
 Rows:
 
-- `planechase:hud/y<NNN>`, Y = 10..250: every provider has ascent = 10 - Y (glyph top at screen row Y). Provider heights
+- `planechase:hud/y<NNN>`, Y = 10..258: every provider has ascent = 10 - Y (glyph top at screen row Y). Provider heights
   are the natural ones: text, symbols 8, big text and big symbols 16, rects their own H.
-- `planechase:hud/u<NNN>`, N = 1..249: ascent = N + 7 (8..256) on every provider. A glyph whose top pixel in `y010` is at
-  the text line's draw y + 7 has its top at draw y - N in `uNNN`, that is `y010` moved up by N + 7.
 - Alpha-1 width pin: the text cell has a pixel at column 4, row 7 and the symbol cell at column 7, row 7 with alpha 1, so
   the advance does not depend on the glyph ink. Rects need none (their ink is the whole W x H).
 - Horizontal moves use `sovereignmc:spaces` (0xD0000 + px).
 
-## Upward rows (`planechase:hud/u001` .. `u249`)
+## Texture layout (memory)
 
-For the action bar HUD pinned to the bottom edge (SovereignTinsel `HUD_PIN.md`; the shader only moves glyphs, the
-vertical placement still comes from font ascent). Each `uNNN` has exactly the characters and advances of the `yNNN`
-fonts and draws every glyph where `y010` does, moved up by N + 7 px.
+The client decodes the image of every bitmap provider separately, once per provider per font file, so a provider's image
+size is paid 249 times here. The fonts therefore stay small (about 85 MiB decoded in total; `tools/verify/font_memory.py`
+enforces a pack-wide budget):
 
-- Minecraft rejects ascent > height and the font atlas is 256x256 (`tools/verify/glyphs.py` fails larger cells), so the
-  largest possible row is N = 249 (ascent 256). The `u_*` textures give every glyph cell 256 rows (`UP_CELL`): the glyph
-  stays in the top rows, the rest is transparent padding below it.
-- Provider height keeps the scale 1:1: text, rects and symbols use 256; big text and big symbols (same texture, 2x) use 512.
-- All 249 rows share the 50 padded textures; only the ascent differs. Padding never changes advances. `textures/font/hud/*.png`
-  stays lossless in the release squash, no config change.
-- `y010..y250` textures are pixel-identical to before; the y fonts only gained the stripe and big symbol providers.
+- Text, big text, symbols and big symbols share `text.png` (128x32) and `symbols.png` (128x8); the big providers use
+  height 16 over the same file.
+- One provider per rect glyph (kind, H, W), `chars` = that one code point, `height` = H.
+- Solid and translucent rects are single-colour, so they are drawn scaled: with s = gcd(W, H) the image is (W/s) x (H/s),
+  fully white (alpha 255 / 160) and the provider height H gives scale s. The client sizes a glyph as ink width x scale and
+  takes the advance as `(int)(0.5 + ink width * scale) + 1`, so the ink is W x H and the advance W + 1, exactly as with a
+  1:1 image.
+- Stripe rects need the bands at 1:1: the image is W x H.
+- The squash release keeps `textures/font/hud/*.png` lossless (glob in `squash-release.yml`).
+
+## Above the action bar line (no upward rows)
+
+There are no `u` rows any more. Minecraft rejects ascent > height, so a raised glyph needed a cell padded to its full
+height (up to 256 rows, 2x for big text) and 249 such fonts decoded to about 12 GiB, which crashed clients.
+
+Placement above the line is done by the PlaneChase pinned layers with a Tinsel shader lift (SovereignTinsel
+`HUD_PIN.md`, version 2): a layer part above the line is drawn with `y` rows and sent with lift 2, which the GUI text
+vertex shader (`tools/generate/boundaries/boundary_shaders.py`) applies as 256 layout px upward before pinning. For a glyph
+whose top, relative to the action bar line, is t <= -1 (above it), use row Y = t + 259 (t = -1 gives Y = 258, the largest
+row); the lift supplies the remaining 256 px. Parts at or below the line use lift 0 and the normal rows.

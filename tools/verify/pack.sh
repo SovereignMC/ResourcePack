@@ -226,5 +226,8 @@ if [[ ${#fails[@]} -gt 0 ]]; then
     done
     exit 1
 fi
+if command -v python3 >/dev/null 2>&1; then
+    python3 -I tools/verify/font_memory.py || exit 1
+fi
 echo 'verify-pack: OK'
 exit 0

@@ -22,3 +22,14 @@ jobs:
       - run: pip install --quiet pillow
       - name: Run verify-glyphs
         run: python3 tools/verify/glyphs.py
+
+  font-memory:
+    name: Verify font memory budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run verify-font-memory
+        run: python3 tools/verify/font_memory.py

@@ -38,7 +38,8 @@ The same script writes the fixed-size, edge-pinned HUD text logic (`HUD_VS`, fun
 Contract: `SovereignTinsel/docs/HUD_PIN.md` (colour tag, 480-px virtual canvas, maths); the maths is
 mirrored in `tools/verify/hud_pin_math.py` (`python3 -I tools/verify/hud_pin_math.py`). Only the
 vertex shader changes: a tagged glyph is moved in clip space and drawn with colour
-`(c & 0xF0) | 0x08`; untagged text and all world text render as vanilla.
+`(c & 0xF0) | 0x08`; untagged text and all world text render as vanilla. Tag test (version 2): `(g & 15) == 11 && (b & 12) == 4`;
+`(b & 3) ^ 2` is the lift, 0..3 steps of 128 layout px raised before the pinning scale (lift 0 is the old tag).
 
 | Client | Output | GUI detection |
 |---|---|---|
