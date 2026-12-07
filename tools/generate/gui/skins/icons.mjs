@@ -17,16 +17,25 @@ function flipH(g){return g.map(r=>r.slice().reverse());}
 function grey(g){return g.map(r=>r.map(c=>{if(!c||c===COL.k)return c;const v=parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.59+parseInt(c.slice(5,7),16)*.11;const t=Math.round(70+v*.35).toString(16).padStart(2,'0');return '#'+t+t+t;}));}
 
 const ART={
- back(){const g=grid();
-   // Steel keycap (same body as page next/prev) with a dark-amber return arrow: top stroke, clockwise arc on the right, arrowhead pointing left at the bottom.
-   rect(g,1,2,14,13,'#c9ccd1');rect(g,1,2,12,2,'#eef1f4');rect(g,1,3,1,11,'#eef1f4');
-   rect(g,13,3,13,12,'#8a9099');rect(g,2,12,13,12,'#8a9099');rect(g,14,3,14,13,'#4c525b');rect(g,2,13,14,13,'#4c525b');
-   for(const [x,y] of [[1,2],[14,2],[1,13],[14,13]])P(g,x,y,null);P(g,13,2,'#c9ccd1');P(g,1,12,'#c9ccd1');
-   const A='#a8661a';
-   // return arrow: top stroke runs right, a 2 px arc turns clockwise down the right side, bottom stroke runs left into the arrowhead
-   for(const [y,x0,x1] of [[3,6,10],[4,6,11],[5,10,12],[6,11,12],[7,11,12],[8,10,12],[9,5,11],[10,5,10]])rect(g,x0,y,x1,y,A);
-   rect(g,3,9,3,10,A);rect(g,4,8,4,11,A);
-   return outline(g);},
+ back(){
+   // Slimefun Resourcepack gui/back.png (MIT, (c) 2019 TheBusyBiscuit; see LICENSE-SLIMEFUN), pixel layout kept and
+   // recoloured: steel button (light top-left bevel, mid face, dark bottom-right) and an amber open arrow shaded per
+   // stroke (upper arm lit on its outer edge, lower arm shadowed, shaft lit on top and dark underneath).
+   const SF=['wwwwwwwwwwwwwwwc','wffffffffffffffs','wfffffkkfffffffs','wffffkkffffffffs','wfffkkfffffffffs','wffkkffffffffffs','wfkkfffffffffffs','wfkkkkkkkkkkkkfs','wfkkkkkkkkkkkkfs','wfkkfffffffffffs','wffkkffffffffffs','wfffkkfffffffffs','wffffkkffffffffs','wfffffkkfffffffs','wffffffffffffffs','csssssssssssssss'];
+   const STEEL={w:'#eef1f4',f:'#b4b8bd',s:'#5d636a',c:'#8a9099'};
+   const g=grid(), isK=(x,y)=>y>=0&&y<16&&x>=0&&x<16&&SF[y][x]==='k';
+   for(let y=0;y<16;y++)for(let x=0;x<16;x++){const ch=SF[y][x];
+     if(ch!=='k'){P(g,x,y,STEEL[ch]);continue;}
+     const LIT='#f0b04a',MID='#c47a24',SHD='#8a5214',right=isK(x-1,y)&&!isK(x+1,y);
+     let col=MID;
+     if(y<=6)col=right?LIT:MID;            // upper arm: lit on its upper-right edge
+     else if(y>=9)col=right?SHD:MID;       // lower arm: shadow on its lower-right edge
+     else if(x>3)col=y===7?LIT:SHD;        // shaft: lit top row, dark bottom row; tip stays mid
+     P(g,x,y,col);}
+   // soft inner shading on the face: a 1 px lighter band under the top bevel, darker above the bottom one
+   for(let x=1;x<15;x++){if(SF[1][x]==='f')P(g,x,1,'#c9ccd1');if(SF[14][x]==='f')P(g,x,14,'#a3a8ae');}
+   for(let y=2;y<14;y++){if(SF[y][1]==='f')P(g,1,y,'#c9ccd1');if(SF[y][14]==='f')P(g,14,y,'#a3a8ae');}
+   return g;},
  home(){const g=grid();tri(g,[[8,1],[15,8],[1,8]],COL.l);rect(g,3,8,12,14,COL.w);rect(g,7,10,9,14,COL.amber);rect(g,4,9,5,10,COL.g);rect(g,10,9,11,10,COL.g);rect(g,11,2,12,5,COL.d);rect(g,3,14,12,14,COL.l);return outline(g);},
  close(){const g=grid();rect(g,2,2,13,13,COL.d);rect(g,2,2,13,2,COL.g);line(g,4,4,10,10,COL.red,2);line(g,10,4,4,10,COL.red,2);return outline(g);},
  next(){const g=grid();
