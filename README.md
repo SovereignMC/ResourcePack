@@ -53,7 +53,8 @@ licensed under [CC BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/).
 
 ### Slimefun4 Resource Pack
 
-Textures used by Argentum and other assets are taken from the
+Textures used by Argentum, the structures guide back button (recoloured) and other assets
+are taken from the
 [Slimefun Resourcepack](https://github.com/Slimefun/Resourcepack) by
 [TheBusyBiscuit](https://github.com/TheBusyBiscuit),
 [Slimefun](https://github.com/Slimefun) team and their relevant contributors, licensed
