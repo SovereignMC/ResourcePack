@@ -20,7 +20,13 @@ const ART={
  back(){const g=grid();tri(g,[[1,6],[6,1.5],[6,10.5]],COL.amber);rect(g,6,4,12,7,COL.amber);rect(g,10,4,13,12,COL.amber);rect(g,5,10,13,13,COL.amber);rect(g,6,4,12,4,'#f6c77a');rect(g,5,13,13,13,COL.amberD);rect(g,13,5,13,13,COL.amberD);return outline(g);},
  home(){const g=grid();tri(g,[[8,1],[15,8],[1,8]],COL.l);rect(g,3,8,12,14,COL.w);rect(g,7,10,9,14,COL.amber);rect(g,4,9,5,10,COL.g);rect(g,10,9,11,10,COL.g);rect(g,11,2,12,5,COL.d);rect(g,3,14,12,14,COL.l);return outline(g);},
  close(){const g=grid();rect(g,2,2,13,13,COL.d);rect(g,2,2,13,2,COL.g);line(g,4,4,10,10,COL.red,2);line(g,10,4,4,10,COL.red,2);return outline(g);},
- next(){const g=grid();rect(g,1,2,14,13,COL.d);rect(g,1,2,14,2,COL.g);tri(g,[[5,4],[12,8],[5,12]],COL.amber);rect(g,5,4,6,4,'#f6c77a');return outline(g);},
+ next(){const g=grid();
+   // Steel push-button keycap: light face, top/left highlight, extruded lip bottom+right, dark-amber double chevron.
+   rect(g,1,2,14,13,'#c9ccd1');rect(g,1,2,12,2,'#eef1f4');rect(g,1,3,1,11,'#eef1f4');
+   rect(g,13,3,13,12,'#8a9099');rect(g,2,12,13,12,'#8a9099');rect(g,14,3,14,13,'#4c525b');rect(g,2,13,14,13,'#4c525b');
+   for(const [x,y] of [[1,2],[14,2],[1,13],[14,13]])P(g,x,y,null);P(g,13,2,'#c9ccd1');P(g,1,12,'#c9ccd1');
+   for(const x0 of [3,7])for(let y=4;y<=10;y++){const x=x0+3-Math.abs(y-7);rect(g,x,y,x+1,y,'#a8661a');}
+   return outline(g);},
  prev(){return flipH(ART.next());},
  search(){const g=grid();disc(g,6.5,6.5,5.5,COL.w);disc(g,6.5,6.5,3.5,COL.cyan);rect(g,4,4,5,5,'#bdf3ff');line(g,10,10,13,13,COL.g,2);line(g,11,10,14,13,COL.d,1);return outline(g);},
  page(){const g=grid();rect(g,3,1,12,14,COL.w);rect(g,5,4,10,4,COL.g);rect(g,5,7,10,7,COL.g);rect(g,5,10,8,10,COL.g);rect(g,11,1,12,2,COL.l);return outline(g);},
@@ -36,16 +42,13 @@ const ART={
  deregister(){const g=grid();rect(g,3,4,12,14,COL.l);rect(g,2,2,13,3,COL.g);rect(g,6,1,9,1,COL.g);for(const x of [5,8,11])rect(g,x,6,x,12,COL.g);line(g,2,13,13,2,COL.red,2);return outline(g);},
  tag(){const g=grid();tri(g,[[1,8],[5,3],[5,13]],COL.gold);rect(g,5,3,14,13,COL.gold);rect(g,5,3,14,3,'#f5dc8f');disc(g,4.5,8,1.2,COL.k);rect(g,7,7,12,7,COL.goldD);rect(g,7,10,11,10,COL.goldD);return outline(g);},
  tier(n){const T=TIERS[n];const g=grid();
-   rect(g,2,1,13,9,T.f);tri(g,[[2,9],[14,9],[8,15.5]],T.f);
-   if(n>=1){rect(g,2,1,13,1,T.h);rect(g,2,1,2,9,T.h);}
-   rect(g,13,2,13,9,T.d);
-   if(n===0){for(const y of [3,6,9])rect(g,3,y,12,y,T.d);}
-   if(n===2){for(const [x,y] of [[3,10],[12,4],[11,11],[3,5]])P(g,x,y,T.pat);}
-   if(n>=2){P(g,3,2,T.d);P(g,12,2,T.d);}
-   if(n>=3){P(g,3,9,T.d);P(g,12,9,T.d);}
-   if(n===5){for(let y=2;y<=9;y++){P(g,3,y,T.trim);P(g,12,y,T.trim);}rect(g,3,2,12,2,T.trim);line(g,3,10,7,14,T.trim,1);line(g,12,10,8,14,T.trim,1);P(g,4,3,'#ffffff');P(g,11,3,'#ffffff');}
-   if(n>=4){P(g,7,13,T.gem);P(g,8,13,T.gem);P(g,7,12,T.gem);P(g,8,12,T.gem);}
-   glyph(g,String(n),5,2,T.num,2);return outline(g);},
+   // Riveted steel nameplate x1..14/y1..14 (outline adds the 1px #16181b edge); only band/numeral/pips vary.
+   rect(g,2,2,13,13,'#a9aeb4');rect(g,2,5,2,12,COL.l);rect(g,13,5,13,12,'#7c828a');rect(g,2,13,13,13,'#7c828a');
+   rect(g,2,2,13,2,T.h);rect(g,2,3,13,3,T.f);rect(g,2,4,13,4,T.d);
+   for(const [x,y] of [[3,3],[12,3]])P(g,x,y,T.r||'#2c3036');for(const x of [2,13])P(g,x,13,COL.l);
+   const D=DIGITS[n];for(let j=0;j<6;j++)for(let i=0;i<6;i++)if(D[j][i]==='#')P(g,5+i,6+j,COL.k);
+   for(let i=0;i<5;i++){const on=i<n;P(g,3+i*2,13,on?'#e0a12a':'#4c525b');P(g,4+i*2,13,on?'#a8701a':'#363b42');}
+   return outline(g);},
  viewTree(){const g=grid();rect(g,6,1,9,4,COL.w);rect(g,1,11,4,14,COL.w);rect(g,11,11,14,14,COL.w);rect(g,7,5,8,8,COL.l);rect(g,2,8,13,8,COL.l);rect(g,2,8,3,10,COL.l);rect(g,12,8,13,10,COL.l);rect(g,6,1,9,1,COL.amber);return outline(g);},
  viewList(){const g=grid();for(const y of [2,7,12]){rect(g,1,y,3,y+2,COL.amber);rect(g,6,y,14,y+2,COL.w);}return outline(g);},
  viewUsed(){const g=grid();rect(g,7,6,14,14,COL.brown);rect(g,7,6,14,6,'#c99257');rect(g,1,2,7,4,COL.w);tri(g,[[6,0],[10,3],[6,7]],COL.w);return outline(g);},
@@ -60,20 +63,69 @@ const ART={
  families(){const g=grid();rect(g,2,1,13,14,COL.red);rect(g,2,1,4,14,COL.redD);rect(g,5,3,11,5,COL.w);rect(g,6,12,13,13,COL.l);return outline(g);},
  ticket(){const g=grid();rect(g,1,4,14,11,COL.green);rect(g,1,4,14,4,'#9ce8b0');for(let y=5;y<11;y+=2)P(g,10,y,COL.greenD);glyph(g,'+',3,5,COL.w,1);return outline(g);},
  producer(){const g=grid();rect(g,1,6,14,14,COL.g);tri(g,[[1,6],[5,2],[5,6]],COL.l);tri(g,[[5,6],[9,2],[9,6]],COL.l);rect(g,11,1,13,6,COL.d);rect(g,4,10,6,14,COL.amber);rect(g,9,9,12,11,'#22262c');return outline(g);},
- chStart(){const g=grid();rect(g,3,1,4,15,COL.d);tri(g,[[5,1],[14,4.5],[5,8]],COL.red);return outline(g);},
- chStructures(){const g=grid();rect(g,2,7,13,14,COL.l);tri(g,[[2,7],[7.5,2],[13,7]],COL.g);rect(g,6,10,9,14,COL.d);rect(g,3,9,4,10,COL.cyan);rect(g,11,9,12,10,COL.cyan);rect(g,12,2,13,6,COL.d);return outline(g);},
- chItems(){const g=grid();tri(g,[[1,13],[4,9],[10,9]],COL.gold);rect(g,4,9,10,13,COL.gold);tri(g,[[10,9],[14,13],[10,13]],COL.goldD);rect(g,4,9,10,9,'#f5dc8f');tri(g,[[4,7],[7,3],[12,3]],COL.l);rect(g,7,3,12,7,COL.l);rect(g,7,3,12,3,COL.w);return outline(g);},
- chMilitary(){const g=grid();rect(g,5,5,10,14,COL.gold);tri(g,[[5,5],[7.5,0.5],[10,5]],COL.brown);rect(g,5,12,10,14,COL.goldD);rect(g,5,5,10,5,'#f5dc8f');return outline(g);},
- chMachines(){const g=grid();disc(g,8,8,6.8,COL.g);for(const [x,y] of [[7,0],[7,14],[0,7],[14,7],[2,2],[12,2],[2,12],[12,12]])rect(g,x,y,x+1,y+1,COL.g);disc(g,8,8,3,COL.d);disc(g,8,8,1.4,COL.amber);return outline(g);},
+ chStart(){const g=grid();
+   // Big green START push-button: domed mushroom cap in a dark collar on a riveted steel base with a hazard stripe.
+   rect(g,1,11,14,14,'#a9aeb4');rect(g,1,11,14,11,'#c9ccd1');rect(g,14,12,14,14,'#7c828a');rect(g,1,14,14,14,'#7c828a');
+   for(let x=1;x<=14;x++)for(const y of [12,13])P(g,x,y,((x+y)%4<2)?'#e0a12a':'#262a30');
+   rect(g,3,9,12,10,'#4c525b');rect(g,3,9,12,9,'#8a9099');
+   for(let y=2;y<=8;y++)for(let x=0;x<16;x++){const dx=x+.5-8,dy=y+.5-9;if(dx*dx/(6*6)+dy*dy/(6.6*6.6)<=1)P(g,x,y,'#4fcf72');}
+   for(let y=2;y<=8;y++)for(let x=0;x<16;x++){const dx=x+.5-8,dy=y+.5-9;const d=dx*dx/36+dy*dy/43.56;if(g[y][x]==='#4fcf72'&&(dx>2.5&&d>.45||y===8))P(g,x,y,'#23843f');}
+   for(const [x,y] of [[5,3],[4,4],[3,5],[3,6]])P(g,x,y,'#9ce8b0');
+   for(const [y,w] of [[3,2],[4,3],[5,4],[6,3],[7,2]])rect(g,7,y,6+w,y,'#ffffff');
+   return outline(g);},
+ chStructures(){const g=grid();
+   // Factory hall: sawtooth roof with cyan north-light glazing, smokestack, lit amber windows and a roller door.
+   rect(g,11,1,13,7,'#4c525b');rect(g,11,1,13,1,'#8a9099');rect(g,12,2,12,7,'#7c828a');rect(g,11,3,13,3,'#e0a12a');
+   for(const x0 of [1,4,7]){tri(g,[[x0,7.5],[x0+3,3.5],[x0+3,7.5]],'#8a9099');rect(g,x0+2,4,x0+2,7,COL.cyan);}
+   rect(g,1,7,14,14,'#a9aeb4');rect(g,1,7,14,7,'#c9ccd1');rect(g,1,14,14,14,'#7c828a');rect(g,14,8,14,14,'#7c828a');
+   for(const x of [2,5])rect(g,x,9,x+1,10,'#e8a13a');P(g,2,9,'#f6c77a');P(g,5,9,'#f6c77a');
+   rect(g,8,9,13,14,'#4c525b');for(const y of [10,12])rect(g,8,y,13,y,'#262a30');rect(g,8,9,13,9,'#8a9099');
+   rect(g,2,12,6,12,'#7c828a');
+   return outline(g);},
+ chItems(){const g=grid();
+   // Materials: a stack of bar stock (iron and copper below, gold on top) with a cut cyan crystal leaning on it.
+   const ingot=(x,y,top,face,lo,edge)=>{rect(g,x+1,y,x+6,y,edge);rect(g,x+1,y+1,x+6,y+1,top);rect(g,x,y+2,x+7,y+3,face);rect(g,x,y+4,x+7,y+4,lo);P(g,x+1,y+2,edge);};
+   ingot(0,10,'#d8dadc','#a9aeb4','#6b737c','#f4f6f8');
+   ingot(8,10,'#e08a4a','#b8652c','#7a3e16','#f6b07a');
+   ingot(4,5,'#f0cf68','#d4a83a','#8a6a1a','#fff0b0');
+   rect(g,13,3,14,3,'#bdf3ff');rect(g,12,4,15,4,'#7fe0f0');P(g,13,4,'#e6fbff');rect(g,12,5,15,6,'#46c6dd');P(g,12,5,'#bdf3ff');rect(g,12,7,15,8,'#2a9fb5');rect(g,13,9,14,9,'#1f7f93');
+   return outline(g);},
+ chMilitary(){const g=grid();
+   // Field cannon in profile: tapered iron barrel up-right on a wooden trail carriage, one spoked wheel, shot stack.
+   line(g,0,14,6,11,'#6e3f16',2);line(g,0,14,6,11,'#a8662a');
+   tri(g,[[1,7.5],[14,1.5],[14,5.5]],'#4c525b');tri(g,[[1,7.5],[14,5.5],[2,11.5]],'#4c525b');
+   line(g,2,8,13,3,'#8a9099');line(g,2,7,12,2,'#8a9099');
+   rect(g,13,1,13,5,'#8a9099');P(g,13,5,'#4c525b');P(g,14,2,'#4c525b');rect(g,14,3,14,4,'#16181b');P(g,14,5,'#4c525b');P(g,1,8,'#4c525b');P(g,0,9,'#4c525b');P(g,0,10,'#4c525b');
+   const cx=7,cy=11;ring(g,cx,cy,4.2,1.3,'#6e3f16');disc(g,cx,cy,3,null);
+   rect(g,4,10,9,10,'#a8662a');rect(g,6,8,6,13,'#a8662a');line(g,4,8,8,12,'#a8662a');line(g,8,8,4,12,'#a8662a');P(g,6,10,'#16181b');
+   for(const [x,y] of [[12,13],[14,13],[13,11]]){rect(g,x,y,x+1,y+1,'#4c525b');P(g,x,y,'#8a9099');}
+   return outline(g);},
+ chMachines(){const g=grid();
+   // Steel machine block with a pipe on top, vent slits, and a toothed amber gear over its front corner.
+   rect(g,1,3,10,12,'#8a9099');rect(g,1,3,10,4,'#c9ccd1');rect(g,10,5,10,12,'#4c525b');rect(g,1,12,10,12,'#4c525b');
+   rect(g,3,6,7,6,'#4c525b');rect(g,3,8,7,8,'#4c525b');rect(g,4,0,5,2,'#4c525b');rect(g,3,0,6,0,'#c9ccd1');
+   const cx=11,cy=11;disc(g,cx,cy,3.3,'#e8a13a');
+   for(const [x,y] of [[10,7],[11,7],[10,14],[11,14],[7,10],[7,11],[14,10],[14,11],[8,8],[13,8],[8,13],[13,13]])P(g,x,y,'#e8a13a');
+   P(g,9,8,'#f6c77a');P(g,8,9,'#f6c77a');P(g,13,12,'#a8661a');P(g,12,13,'#a8661a');
+   rect(g,10,10,11,11,'#16181b');P(g,10,9,'#a8661a');P(g,11,9,'#a8661a');P(g,9,10,'#a8661a');P(g,9,11,'#a8661a');P(g,12,10,'#a8661a');P(g,12,11,'#a8661a');P(g,10,12,'#a8661a');P(g,11,12,'#a8661a');
+   return outline(g);},
  chReference(){const g=grid();rect(g,2,2,13,13,COL.blue);rect(g,2,2,4,13,COL.blueD);rect(g,5,13,13,14,COL.w);rect(g,6,4,11,6,COL.w);return outline(g);},
 };
 const TIERS=[
- {f:'#9a6a3c',h:'#c08a52',d:'#6b4520',num:'#2a1a0c'},
- {f:'#8f949b',h:'#c4c9cf',d:'#5c6168',num:'#24272b'},
- {f:'#c87a43',h:'#eaa577',d:'#8a4a22',num:'#2a1408',pat:'#4fae8f'},
- {f:'#d7dde3',h:'#ffffff',d:'#8d969f',num:'#2b3036'},
- {f:'#e6c25a',h:'#fbe39a',d:'#9a7a24',num:'#3a2a00',gem:'#e2554a'},
- {f:'#57d9e6',h:'#c8f8fc',d:'#1f8a99',num:'#0b2a30',gem:'#a571e0',trim:'#e6c25a'}];
+ {f:'#8a9099',h:'#a9afb7',d:'#666c74'},
+ {f:'#c8763a',h:'#dc9a64',d:'#93522a'},
+ {f:'#d8dadc',h:'#f0f1f2',d:'#a3a7ab'},
+ {f:'#e6c25a',h:'#f3dc8e',d:'#ad8c34'},
+ {f:'#46c6dd',h:'#8ae0ee',d:'#2a8fa3'},
+ {f:'#5b4a5e',h:'#8a73a0',d:'#3c3040',r:'#b9a6cc'}];
+// 6x6 bold numerals (2px stems), centred at x5..10 on the plate body.
+const DIGITS=[
+ ['.####.','##..##','##..##','##..##','##..##','.####.'],
+ ['..##..','.###..','..##..','..##..','..##..','.####.'],
+ ['.####.','##..##','...##.','..##..','.##...','######'],
+ ['#####.','....##','.####.','....##','....##','#####.'],
+ ['##..##','##..##','##..##','######','....##','....##'],
+ ['######','##....','#####.','....##','....##','#####.']];
 
 // id -> art call + states. Single-state icons have `art` only; multi-state icons list `states`
 // (state index = custom_model_data). Mirrors GROUPS in the proposal.

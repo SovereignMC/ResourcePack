@@ -75,12 +75,22 @@ class Canvas {
 
 function drawGrid(ctx, g, x, y) { for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) if (g[r][c]) { ctx.fillStyle = g[r][c]; ctx.fillRect(x + c, y + r, 1, 1); } }
 
+let RIG_ACTIVE = false;
+const SEG7 = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg' };
+function seg7(c, ch, x, y, col) {
+  if (ch === '/') { for (let i = 0; i < 9; i++) R(c, x + 4 - Math.floor(i * 5 / 9), y + i, 1, 1, col); return; }
+  const on = SEG7[ch] || ''; const S7 = { a: [1, 0, 3, 1], g: [1, 4, 3, 1], d: [1, 8, 3, 1], f: [0, 1, 1, 3], b: [4, 1, 1, 3], e: [0, 5, 1, 3], c: [4, 5, 1, 3] };
+  for (const k of on) { const [a, b, w, h] = S7[k]; R(c, x + a, y + b, w, h, col); }
+}
+
 // ---------- palettes ----------
 const ACC = { extraction: '#d99a2b', processing: '#d0693a', power: '#33b6cf', military: '#8f9d3c', crafting: '#b9874b', arcane: '#9b5bd6', admin: '#d4b048', guide: '#a0442c' };
 const SKINS = {
   steel: { base: '#b4b8bd', hi: '#eceef0', lo: '#676c73', rim: '#141619', ink: '#3a3f46', bay: '#2a2e34', bayHi: '#474d55', bayLo: '#111316', sock: '#3a3f47', sockHi: '#5d646e', sockLo: '#15171b', dim: '#30343a', lcd: '#0c1712', lcdOn: '#55e394', lcdOff: '#173022', plate: '#c8cbcf', plateHi: '#f2f3f5', plateLo: '#7d838b', bayInk: '#8e98a5', hatch: '#3c4249', title: '#3b3f45' },
   guide: { base: '#e2d2a6', hi: '#f6ecce', lo: '#a3884f', rim: '#2a170a', ink: '#5b3b1d', bay: '#cdb683', bayHi: '#e6d6aa', bayLo: '#977c49', sock: '#bba26c', sockHi: '#ddc995', sockLo: '#7f6537', dim: '#c6af7c', lcd: '#3a2918', lcdOn: '#f2c463', lcdOff: '#58402a', plate: '#d6c28d', plateHi: '#f1e5bf', plateLo: '#9b814d', bayInk: '#6f5228', hatch: '#b59c66', title: '#4a2f14', leather: '#6b3a20', leatherHi: '#8a5230', leatherLo: '#3f1f0f' },
 };
+SKINS.guide_ind = Object.assign({}, SKINS.steel, { base: '#a9aeb4', hi: '#e3e6e9', lo: '#5d636a', bay: '#262a30', bayHi: '#41474f', bayLo: '#0f1114', sock: '#353a42', sockHi: '#575e68', sockLo: '#121418', lcd: '#1a1206', lcdOn: '#f2b33a', lcdOff: '#3a2a10', plate: '#c3c7cc', plateHi: '#eef0f2', plateLo: '#767c84', bayInk: '#c9a25a', hatch: '#3a3f46', ink: '#2e3238' });
+ACC.guide_ind = '#e0a12a';
 SKINS.admin = Object.assign({}, SKINS.steel, { base: '#b3b8c2', bay: '#232a3a', bayHi: '#3b4560', bayLo: '#0e121b', sock: '#323b52', sockHi: '#56617f', sockLo: '#121725', dim: '#2a3245', bayInk: '#8f9bb8', hatch: '#344058', plate: '#c6cbd5' });
 const RIM = { c: '#33b6cf', f: '#e08a2e', k: '#8a5a2b' };
 const PIN = ["..rrr...", ".rrwrr..", ".rrrrr..", "..rrr...", "...d....", "...d....", "...d....", "........"];
@@ -112,6 +122,11 @@ function chassis(ctx, W, H, S, acc, seed, skinKey) {
   R(ctx, 3, 0, W - 6, 1, S.rim); R(ctx, 3, H - 1, W - 6, 1, S.rim); R(ctx, 0, 3, 1, H - 6, S.rim); R(ctx, W - 1, 3, 1, H - 6, S.rim);
   R(ctx, 1, 1, 2, 2, S.rim); R(ctx, W - 3, 1, 2, 2, S.rim); R(ctx, 1, H - 3, 2, 2, S.rim); R(ctx, W - 3, H - 3, 2, 2, S.rim);
   R(ctx, 3, 1, W - 6, 2, S.hi); R(ctx, 1, 3, 2, H - 6, S.hi); R(ctx, 3, H - 3, W - 6, 2, S.lo); R(ctx, W - 3, 3, 2, H - 6, S.lo);
+  if (skinKey === 'guide_ind') {
+    for (const [bx, by] of (RIG_ACTIVE ? [] : [[3, H - 8], [W - 8, H - 8]])) { R(ctx, bx, by, 5, 5, S.lo); R(ctx, bx, by, 4, 4, S.plate); R(ctx, bx + 1, by + 1, 2, 2, S.plateLo); R(ctx, bx + 1, by + 1, 1, 1, S.plateHi); }
+    if (!RIG_ACTIVE) { const hx = W - 48; for (let j = 0; j < 7; j++) for (let i = 0; i < 38; i++) R(ctx, hx + i, 4 + j, 1, 1, (((i + j) >> 2) & 1) ? '#1d1f22' : ACC.guide_ind);
+    R(ctx, hx - 1, 3, 40, 1, '#1d1f22'); R(ctx, hx - 1, 11, 40, 1, '#1d1f22'); R(ctx, hx - 1, 3, 1, 9, '#1d1f22'); R(ctx, hx + 38, 3, 1, 9, '#1d1f22'); }
+  }
   if (skinKey === 'guide') {
     R(ctx, 3, 3, W - 6, 2, S.leather); R(ctx, 3, H - 5, W - 6, 2, S.leather); R(ctx, 3, 3, 2, H - 6, S.leather); R(ctx, W - 5, 3, 2, H - 6, S.leather);
     for (let x = 6; x < W - 6; x += 3) { R(ctx, x, 4, 1, 1, S.leatherHi); R(ctx, x, H - 4, 1, 1, S.leatherHi); }
@@ -151,6 +166,11 @@ function drawDecor(ctx, v, S, acc, skinKey, topH) {
     else if (d.t === 'gap') { const t = d.text; const x = Math.round(8 + d.c * 18 + 8 - tw(t) / 2); txt(ctx, t, x, topH + 2, S.ink); }
     else if (d.t === 'bolt') { const x = cx(d.c), y = cy(d.r); bevel(ctx, x + 1, y + 1, 16, 16, S.plate, S.plateHi, S.plateLo); rivets(ctx, x + 1, y + 1, 16, 16, S); ctx.fillStyle = S.plateLo; for (let i = 0; i < 10; i++) ctx.fillRect(x + 4 + i, y + 4 + i, 1, 1); }
     else if (d.t === 'label') { const [x, y, w] = cellRect(d.c0, d.r, d.c1, d.r); txt(ctx, d.text, x + Math.floor((w - tw(d.text)) / 2), y + 7, (skinKey === 'guide' || d.tone === 'ink') ? S.ink : S.bayInk); }
+    else if (d.t === 'emblem' && skinKey === 'guide_ind') {
+      const [x, y, w, h] = cellRect(d.c0, d.r0, d.c1, d.r1);
+      R(ctx, x, y, w, h, S.rim); bevel(ctx, x + 1, y + 1, w - 2, h - 2, S.plate, S.plateHi, S.lo); inset(ctx, x + 2, y + 2, w - 4, h - 4, S.bay, S.bayHi, S.bayLo);
+      for (const [rx, ry] of [[x + 2, y + 2], [x + w - 4, y + 2], [x + 2, y + h - 4], [x + w - 4, y + h - 4]]) { R(ctx, rx, ry, 2, 2, IND.pipeLo); R(ctx, rx, ry, 1, 1, IND.pipeHi); }
+    }
     else if (d.t === 'emblem') {
       const [x, y, w, h] = cellRect(d.c0, d.r0, d.c1, d.r1);
       R(ctx, x, y, w, h, S.leather);
@@ -171,6 +191,60 @@ function drawDecor(ctx, v, S, acc, skinKey, topH) {
         txt(ctx, t.label, x + ((w - tw(t.label)) / 2 | 0), y + 25, S.ink);
         R(ctx, x + 3, y + h - 3, w - 6, 1, ACC.guide);
       });
+    }
+    else if (d.t === 'chapters_ind') {
+      const lamp = ['#46c6dd', '#e0a12a', '#4f86e8', '#e2554a', '#d0693a', '#c9ccd1'];
+      spec.chapter_tiles.tiles.forEach((t, i) => {
+        const c0 = (i % 3) * 3, r0 = 1 + ((i / 3) | 0) * 2, x = cx(c0) + 1, y = cy(r0) + 1, w = 52, h = 34;
+        R(ctx, x - 1, y - 1, w + 2, h + 2, S.rim);
+        bevel(ctx, x, y, w, h, S.plate, S.plateHi, S.plateLo);
+        rivets(ctx, x, y, w, h, S);
+        inset(ctx, x + 15, y + 3, 22, 20, S.bay, S.bayHi, S.bayLo);
+        drawGrid(ctx, artOf(CHAPTER_ART[t.icon]), x + 18, y + 5);
+        R(ctx, x + 40, y + 4, 6, 6, S.rim); R(ctx, x + 41, y + 5, 4, 4, lamp[i]); R(ctx, x + 41, y + 5, 2, 1, '#ffffff');
+        R(ctx, x + 2, y + 24, w - 4, 8, '#1d1f22'); txt(ctx, t.label, x + ((w - tw(t.label)) / 2 | 0), y + 26, lamp[i] === '#c9ccd1' ? '#e3e6e9' : lamp[i]);
+      });
+    }
+    else if (d.t === 'plaque') {
+      const x = cx(d.c0) + 1, y = cy(d.r) + 2, w = (d.c1 - d.c0 + 1) * 18 - 3, h = 14;
+      R(ctx, x - 1, y - 1, w + 2, h + 2, S.lo); bevel(ctx, x, y, w, h, S.plate, S.plateHi, S.lo);
+      for (const [rx, ry] of [[x + 1, y + 1], [x + w - 3, y + 1], [x + 1, y + h - 3], [x + w - 3, y + h - 3]]) { R(ctx, rx, ry, 2, 2, IND.pipeLo); R(ctx, rx, ry, 1, 1, IND.pipeHi); }
+      const t = d.text, total = tw(t) + (d.arrow === false ? 0 : 5), tx = x + Math.floor((w - total) / 2), ty = y + Math.floor((h - 5) / 2);
+      txt(ctx, t, tx, ty + 1, S.plateHi); txt(ctx, t, tx, ty, S.ink);
+      if (d.arrow !== false) { const ax = tx + tw(t) + 3; for (const [a, b] of [[0, 0], [0, 1], [1, 1], [0, 2]]) { R(ctx, ax + a, ty + 1 + b + 1, 1, 1, S.plateHi); } for (const [a, b] of [[0, 0], [0, 1], [1, 1], [0, 2]]) R(ctx, ax + a, ty + 1 + b, 1, 1, shade(acc, -50)); }
+    }
+    else if (d.t === 'tray') {
+      const x = cx(d.c) - 2, y = cy(d.r) - 2, w = d.span * 18 + 4, h = 22;
+      R(ctx, x, y, w, h, '#16181b'); R(ctx, x, y, w, 1, acc); R(ctx, x, y + 1, w, 1, shade(acc, -60)); R(ctx, x, y + h - 1, w, 1, S.hi); R(ctx, x + w - 1, y, 1, h, S.hi);
+    }
+    else if (d.t === 'vent') {
+      const x = cx(d.c) + 1, y = cy(d.r) + 1, w = d.span * 18 - 2;
+      inset(ctx, x, y, w, 16, shade(S.base, -12), S.lo, S.hi);
+      for (let i = 0; i < 4; i++) { R(ctx, x + 3, y + 3 + i * 3, w - 6, 1, IND.pipeLo); R(ctx, x + 3, y + 4 + i * 3, w - 6, 1, shade(S.base, 14)); }
+    }
+    else if (d.t === 'pagelcd') {
+      const x = cx(d.c0) + 1, y = cy(d.r) + 2, w = (d.c1 - d.c0 + 1) * 18 - 2, h = 14;
+      R(ctx, x - 1, y - 1, w + 2, h + 2, '#16181b'); inset(ctx, x, y, w, h, S.lcd, S.bayHi, S.bayLo);
+      for (let yy = y + 1; yy < y + h - 1; yy += 2) R(ctx, x + 1, yy, w - 2, 1, shade(S.lcd, 6));
+      const ghost = d.ghost || '88/88', adv = 7, gw = ghost.length * adv - 2, x0 = x + Math.floor((w - gw) / 2);
+      for (let i = 0; i < ghost.length; i++) seg7(ctx, ghost[i], x0 + i * adv, y + 2, S.lcdOff);
+    }
+    else if (d.t === 'console') {
+      const x = cx(d.c0) - 3, y = cy(d.r) - 3, w = (d.c1 - d.c0 + 1) * 18 + 6, h = 24;
+      R(ctx, x, y, w, h, '#0f1114'); R(ctx, x + 1, y + 1, w - 2, h - 2, '#1d2025');
+      R(ctx, x + 1, y + 1, w - 2, 1, acc); R(ctx, x + 1, y + 2, w - 2, 1, shade(acc, -70));
+      // riveted steel ledge under the console, with an amber tab beneath the readout
+      R(ctx, x, y + h, w, 4, '#0f1114'); R(ctx, x + 1, y + h, w - 2, 3, S.plate); R(ctx, x + 1, y + h, w - 2, 1, S.plateHi); R(ctx, x + 1, y + h + 2, w - 2, 1, S.plateLo);
+      for (let cc = d.c0; cc <= d.c1; cc++) { const bx = cx(cc) + 8; R(ctx, bx, y + h + 1, 2, 1, S.plateLo); R(ctx, bx, y + h + 1, 1, 1, '#3a3f46'); }
+      if (d.tab !== undefined) { const tx = cx(d.tab[0]) + 2, tw2 = (d.tab[1] - d.tab[0] + 1) * 18 - 4; R(ctx, tx, y + h, tw2, 3, shade(acc, -60)); R(ctx, tx + 1, y + h, tw2 - 2, 2, acc); R(ctx, tx + 1, y + h, tw2 - 2, 1, '#ffd27a'); }
+      for (const [rx, ry] of [[x + 2, y + h - 4], [x + w - 4, y + h - 4]]) { R(ctx, rx, ry, 2, 2, '#3a3f46'); R(ctx, rx, ry, 1, 1, '#6b737c'); }
+      for (const [a, b, dir] of (d.throats || [])) {
+        const tx = cx(a) + 1, tw2 = (b - a + 1) * 18 - 2, ty = cy(d.r) + 4;
+        R(ctx, tx, ty, tw2, 10, '#14161a'); R(ctx, tx, ty, tw2, 1, '#0a0b0d'); R(ctx, tx, ty + 9, tw2, 1, '#2a2e34');
+        const n = Math.max(2, Math.floor((tw2 - 4) / 5)), sx0 = tx + Math.floor((tw2 - (n * 5 - 2)) / 2);
+        for (let i = 0; i < n; i++) { const xx = sx0 + i * 5, col = i === (dir < 0 ? 0 : n - 1) ? acc : shade(acc, -95);
+          for (let j = 0; j < 3; j++) { R(ctx, dir < 0 ? xx + 2 - j : xx + j, ty + 2 + j, 1, 1, col); R(ctx, dir < 0 ? xx + 2 - j : xx + j, ty + 7 - j, 1, 1, col); } }
+      }
     }
     else if (d.t === 'arrow') { const x = cx(d.c), y = cy(d.r); const len = d.long ? 28 : 14; ctx.fillStyle = S.ink; ctx.fillRect(x + 2, y + 8, len - 4, 2); for (let i = 0; i < 5; i++) ctx.fillRect(x + len - 6 + i, y + 4 + i, 1, 10 - 2 * i); }
     else if (d.t === 'result') { const x = cx(d.c) - 4, y = cy(d.r) - 4; inset(ctx, x, y, 26, 26, S.sock, S.sockHi, S.sockLo); R(ctx, x - 1, y - 1, 28, 1, acc); R(ctx, x - 1, y + 26, 28, 1, acc); R(ctx, x - 1, y - 1, 1, 28, acc); R(ctx, x + 26, y - 1, 1, 28, acc); }
@@ -334,6 +408,90 @@ function industrialCrate(v, win) {
 }
 function ctx_chev(c, x, y, col) { for (let j = 0; j < 4; j++) { R(c, x + j, y + j, 1, 2, col); R(c, x + 6 - j, y + j, 1, 2, col); } }
 
+
+// ---------- guide rig (PlaneChase-style bleed in the guide's steel palette) ----------
+const RIGC = { out: '#141619', metal: '#5d636b', hi: '#a3aab2', mid: '#7b828b', dk: '#2b2f35', dial: '#e9e4d6', smoke: '#a9adb2', smokeHi: '#ced1d4', smokeLo: '#7d8186' };
+function rigPipe(c, pts) {
+  const seg = pts.slice(1).map((p, i) => [pts[i], p]);
+  for (const [[x0, y0], [x1, y1]] of seg) R(c, Math.min(x0, x1) - 3, Math.min(y0, y1) - 3, Math.abs(x1 - x0) + 6, Math.abs(y1 - y0) + 6, RIGC.out);
+  for (const [[x0, y0], [x1, y1]] of seg) { const sh = [RIGC.hi, RIGC.mid, RIGC.metal, RIGC.dk]; sh.forEach((col, i) => { if (x0 === x1) R(c, x0 - 2 + i, Math.min(y0, y1) - 2, 1, Math.abs(y1 - y0) + 4, col); else R(c, Math.min(x0, x1) - 2, y0 - 2 + i, Math.abs(x1 - x0) + 4, 1, col); }); }
+  for (const [x, y] of pts.slice(1, -1)) { R(c, x - 2, y - 2, 4, 4, RIGC.metal); R(c, x - 2, y - 2, 1, 1, RIGC.hi); R(c, x + 1, y + 1, 1, 1, RIGC.dk); }
+}
+function rigFlange(c, x, y) { R(c, x - 2, y - 5, 5, 10, RIGC.out); R(c, x - 1, y - 4, 3, 8, RIGC.mid); R(c, x - 1, y - 4, 1, 8, RIGC.hi); R(c, x, y - 3, 1, 1, RIGC.dk); R(c, x, y + 2, 1, 1, RIGC.dk); }
+function rigCollar(c, cxp, y) { R(c, cxp - 4, y - 1, 8, 3, RIGC.out); R(c, cxp - 3, y, 6, 1, RIGC.hi); }
+function rigRivet(c, x, y) { R(c, x, y, 1, 1, RIGC.hi); R(c, x + 1, y, 1, 1, RIGC.metal); R(c, x, y + 1, 1, 1, RIGC.metal); R(c, x + 1, y + 1, 1, 1, RIGC.dk); }
+function rigBracket(c, x, y, fx, fy) {
+  for (let py = 0; py < 11; py++) for (let px = 0; px < 11; px++) { if (!(px < 4 || py < 4)) continue; const gx = x + (fx ? 10 - px : px), gy = y + (fy ? 10 - py : py); const edge = px === 0 || py === 0 || (px === 3 && py >= 3) || (py === 3 && px >= 3) || px === 10 || py === 10; R(c, gx, gy, 1, 1, edge ? RIGC.out : ((px === 1 || py === 1) ? RIGC.hi : RIGC.metal)); }
+  rigRivet(c, x + (fx ? 8 : 1), y + (fy ? 8 : 1));
+}
+function rigDisc(c, cxp, cyp, r, col) { for (let py = cyp - r - 1; py <= cyp + r + 1; py++) for (let px = cxp - r - 1; px <= cxp + r + 1; px++) if ((px - cxp) ** 2 + (py - cyp) ** 2 <= r * r + r * 0.6) R(c, px, py, 1, 1, col); }
+function cDisc(c, cxf, cyf, r, col) { for (let py = Math.floor(cyf - r - 1); py <= cyf + r + 1; py++) for (let px = Math.floor(cxf - r - 1); px <= cxf + r + 1; px++) if ((px + 0.5 - cxf) ** 2 + (py + 0.5 - cyf) ** 2 <= r * r) R(c, px, py, 1, 1, col); }
+function cRay(c, cxf, cyf, ang, len, col) { const a = (ang - 90) * Math.PI / 180; for (let t = 0; t <= len; t += 0.5) R(c, Math.floor(cxf + Math.cos(a) * t), Math.floor(cyf + Math.sin(a) * t), 1, 1, col); }
+function gaugeRound(c, cxf, cyf, r, ang) { // steel bezel, cream dial, tick ring, red needle
+  cDisc(c, cxf, cyf, r + 1, RIGC.out); cDisc(c, cxf, cyf, r, RIGC.mid); cDisc(c, cxf, cyf, r - 1.2, RIGC.dial);
+  for (let t = -120; t <= 120; t += 40) { const a = (t - 90) * Math.PI / 180; R(c, Math.floor(cxf + Math.cos(a) * (r - 2.2)), Math.floor(cyf + Math.sin(a) * (r - 2.2)), 1, 1, RIGC.dk); }
+  cRay(c, cxf, cyf, ang, r - 2.4, '#c0392b'); R(c, Math.floor(cxf - 0.5), Math.floor(cyf - 0.5), 2, 2, RIGC.out); R(c, Math.floor(cxf - r + 1), Math.floor(cyf - 2), 1, 1, RIGC.hi);
+}
+function gaugeZones(c, cxf, cyf, r, ang) { // annulus-based: dark outline, steel bezel, gapless green/amber/red arc, white needle, steel hub
+  const ring = (r0, r1, colOf) => { for (let py = Math.floor(cyf - r1 - 1); py <= cyf + r1 + 1; py++) for (let px = Math.floor(cxf - r1 - 1); px <= cxf + r1 + 1; px++) { const dx = px + 0.5 - cxf, dy = py + 0.5 - cyf, d = Math.hypot(dx, dy); if (d > r0 && d <= r1) { const col = colOf(Math.atan2(dx, -dy) * 180 / Math.PI, dy); if (col) R(c, px, py, 1, 1, col); } } };
+  ring(-1, r + 1, () => RIGC.out);
+  ring(r - 1, r, (t, dy) => dy < 0 ? RIGC.hi : RIGC.mid);
+  ring(-1, r - 1, () => '#1d2025');
+  ring(r - 2.6, r - 1.4, t => t < -120 || t > 120 ? null : t < 20 ? '#4fcf72' : t < 75 ? '#e0a12a' : '#e2554a');
+  const a = (ang - 90) * Math.PI / 180; for (let t = 0.5; t <= r - 2.8; t += 0.25) R(c, Math.floor(cxf + Math.cos(a) * t), Math.floor(cyf + Math.sin(a) * t), 1, 1, '#eef1f4');
+  R(c, Math.floor(cxf) - 1, Math.floor(cyf) - 1, 2, 2, RIGC.hi); R(c, Math.floor(cxf) - 1, Math.floor(cyf) - 1, 1, 1, '#ffffff');
+}
+function rigGateValve(c, px, py) {
+  // body straddles the vertical pipe (axis between px-1 and px); bolted flanges above/below; stem out left to a red T-handle
+  R(c, px - 6, py - 5, 12, 11, RIGC.out); R(c, px - 5, py - 4, 10, 9, RIGC.mid); R(c, px - 5, py - 4, 10, 1, RIGC.hi); R(c, px - 5, py - 4, 1, 9, RIGC.hi); R(c, px + 4, py - 3, 1, 8, RIGC.dk); R(c, px - 4, py + 4, 9, 1, RIGC.dk);
+  for (const [a, b] of [[-4, -3], [3, -3], [-4, 3], [3, 3]]) R(c, px + a, py + b, 1, 1, RIGC.dk);
+  for (const yy of [py - 7, py + 6]) { R(c, px - 5, yy - 1, 10, 3, RIGC.out); R(c, px - 4, yy, 8, 1, RIGC.hi); }
+  R(c, px - 10, py - 1, 4, 3, RIGC.out); R(c, px - 9, py, 3, 1, RIGC.hi);
+  R(c, px - 13, py - 7, 4, 15, RIGC.out); R(c, px - 12, py - 6, 2, 13, '#c43b34'); R(c, px - 12, py - 6, 1, 13, '#e87a72'); R(c, px - 11, py + 5, 1, 2, '#7e221e'); R(c, px - 12, py - 1, 2, 3, '#7e221e');
+}
+function guideRig(v, win) {
+  const S = SKINS[v.skin], acc = ACC[v.accent], [L, T, Rr, B] = v.bleed, W = win.w + L + Rr, H = win.h + T + B, topH = 17 + v.rows * 18;
+  // LED strip, top-right inside the window
+  const leds = v.leds ?? 4, n = 6, lx = 170 - n * 5;
+  R(win, lx - 2, 4, n * 5 + 3, 7, RIGC.out); R(win, lx - 1, 5, n * 5 + 1, 5, RIGC.dk);
+  for (let i = 0; i < n; i++) { R(win, lx + i * 5, 6, 4, 3, i < leds ? acc : shade(acc, -110)); if (i < leds) R(win, lx + i * 5, 6, 1, 1, '#ffe3a1'); }
+  // inventory chute: hazard + chevrons right of the vanilla "Inventory" label
+  if (!(v.decor || []).some(d => d.t === 'console')) { const iy = topH + 2; R(win, 103, iy, 20, 9, RIGC.out); hazard(win, 104, iy + 1, 18, 7);
+  for (let i = 0; i < 3; i++) for (let d = 0; d < 3; d++) { R(win, 128 + i * 7 + d, iy + 2 + d, 1, 1, acc); R(win, 132 + i * 7 - d, iy + 2 + d, 1, 1, acc); } }
+  const out = new Canvas(W, H);
+  // skids
+  for (const fx of [4, 150]) { R(out, L + fx, T + win.h, 22, 5, RIGC.out); R(out, L + fx + 1, T + win.h, 20, 4, RIGC.dk); for (let i = 0; i < 3; i++) R(out, L + fx + 4 + i * 5, T + win.h + 1, 1, 1, RIGC.hi); }
+  // Guide rig plumbing (window coords). Left riser: bottom elbow into the wall, gate valve, tee into the wall, up to a
+  // round dial capping the standpipe. Right: exhaust stack, and a zoned dial on a stub low on the wall.
+  // Round parts are centred on the pipe axis (a 4px pipe at x spans x-2..x+1, axis at x).
+  const X = x => L + x, Y = y => T + y;
+  const px0 = -10, tee = 58, bot = win.h - 14, gTop = 14;
+  rigPipe(out, [[X(-3), Y(bot)], [X(px0), Y(bot)], [X(px0), Y(gTop + 6)]]); rigFlange(out, X(-1), Y(bot));
+  rigPipe(out, [[X(px0), Y(tee)], [X(-3), Y(tee)]]); rigFlange(out, X(-1), Y(tee));
+  R(out, X(px0) - 4, Y(tee) - 4, 8, 8, RIGC.out); R(out, X(px0) - 3, Y(tee) - 3, 6, 6, RIGC.mid); R(out, X(px0) - 3, Y(tee) - 3, 6, 1, RIGC.hi);
+  rigCollar(out, X(px0), Y(110)); rigCollar(out, X(px0), Y(190)); rigCollar(out, X(px0), Y(34));
+  rigGateValve(out, X(px0), Y(152));
+  gaugeRound(out, X(px0), Y(gTop), 7, v.needle ?? 50);
+  const rxp = 189, ewall = 150, etop = -4;
+  rigPipe(out, [[X(178), Y(ewall)], [X(rxp), Y(ewall)], [X(rxp), Y(etop)]]); rigFlange(out, X(176), Y(ewall));
+  R(out, X(rxp) - 5, Y(etop) - 4, 10, 5, RIGC.out); R(out, X(rxp) - 4, Y(etop) - 3, 8, 1, RIGC.hi); R(out, X(rxp) - 4, Y(etop) - 2, 8, 2, RIGC.metal);
+  rigCollar(out, X(rxp), Y(40)); rigCollar(out, X(rxp), Y(100));
+  const puffs = [[rxp - 1, etop - 8, 3], [rxp - 4, etop - 14, 4], [rxp + 1, etop - 19, 3]];
+  for (const [a, b, r] of puffs) rigDisc(out, X(a), Y(b), r + 1, RIGC.smokeLo);
+  for (const [a, b, r] of puffs) rigDisc(out, X(a), Y(b), r, RIGC.smoke);
+  for (const [a, b, r] of puffs) rigDisc(out, X(a) - 1, Y(b) - 1, Math.max(r - 2, 1), RIGC.smokeHi);
+  const zy = 196; rigFlange(out, X(176), Y(zy)); gaugeZones(out, X(192), Y(zy), 7, 35);
+  rigPipe(out, [[X(178), Y(zy)], [X(184), Y(zy)]]);
+  // name plaque with hazard wings
+  const name = v.plaque || 'GUIDE', tabW = tw(name) + 18, tabX = L + Math.floor((win.w - tabW) / 2);
+  const pt = T - 16; R(out, tabX - 27, pt + 1, tabW + 54, 14, RIGC.out); hazard(out, tabX - 26, pt + 2, 24, 12); hazard(out, tabX + tabW + 2, pt + 2, 24, 12);
+  R(out, tabX - 1, pt, tabW + 2, 17, RIGC.out); bevel(out, tabX, pt + 1, tabW, 15, S.plate, S.plateHi, S.lo); rigRivet(out, tabX + 2, pt + 3); rigRivet(out, tabX + tabW - 4, pt + 3);
+  txt(out, name, tabX + 9, pt + 7, S.plateHi); txt(out, name, tabX + 9, pt + 6, S.ink);
+  blit(out, win, L, T);
+  for (const [bx, by, fx, fy] of [[-4, -4, false, false], [169, -4, true, false], [-4, win.h - 7, false, true], [169, win.h - 7, true, true]]) rigBracket(out, L + bx, T + by, fx, fy);
+  return out;
+}
+
 // ---------- overlays ----------
 function solid(w, h, col) { const c = new Canvas(w, h); R(c, 0, 0, w, h, col); return c; }
 function digit(ch, col) { const c = new Canvas(3, 10); c.fillStyle = col; const g = F[ch]; for (let j = 0; j < 15; j++) if (g[j] === '1') c.fillRect(j % 3, ((j / 3) | 0) * 2, 1, 2); return c; }
@@ -354,10 +512,12 @@ fs.mkdirSync(path.dirname(fontFile), { recursive: true });
 
 for (const v of spec.skins) {
   const seed = cp(v.codepoint);
+  RIG_ACTIVE = v.style === 'guide_rig';
   const ctx = v.kind === 'anvil' ? renderAnvil(v, seed) : renderChest(v, seed);
   if (ctx.w !== v.size[0] || ctx.h !== v.size[1]) throw new Error('size mismatch ' + v.id);
-  if (v.bleed && v.style !== 'industrial_crate') throw new Error('bleed needs style industrial_crate: ' + v.id);
-  const out = v.style === 'industrial_crate' ? industrialCrate(v, ctx) : ctx;
+  if (v.bleed && v.style !== 'industrial_crate' && v.style !== 'guide_rig') throw new Error('bleed needs style industrial_crate: ' + v.id);
+  if (v.bleed && (176 + v.bleed[0] + v.bleed[2] > 256 || v.size[1] + v.bleed[1] + v.bleed[3] > 256)) throw new Error('glyph over the 256x256 font atlas cell: ' + v.id);
+  const out = v.style === 'industrial_crate' ? industrialCrate(v, ctx) : v.style === 'guide_rig' ? guideRig(v, ctx) : ctx;
   emit(v.id, out, seed, 13 + (v.bleed ? v.bleed[1] : 0), out.h);
 }
 const ov = Object.fromEntries(spec.overlays.map(o => [o.id, o]));
@@ -366,6 +526,16 @@ emit('ov_seg_on', solid(3, 6, steelOn), cp(ov.seg_on.codepoint), ov.seg_on.ascen
 emit('ov_lamp_on', solid(4, 4, steelOn), cp(ov.lamp_on.codepoint), ov.lamp_on.ascent, 4);
 emit('ov_lamp_off', solid(4, 4, ov.lamp_off.colour), cp(ov.lamp_off.codepoint), ov.lamp_off.ascent, 4);
 const DIG = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '/', '%'], DIGN = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'slash', 'percent'];
+// industrial guide: 5x9 seven-segment page digits (0-9, '/'), a 1px blank spacer (advance 1) so each digit
+// advances 7, and the lit-tab frame drawn over the active chapter tab
+{
+  const o = ov.digits_seg7_guide, base = cp(o.codepoints.split('..')[0]);
+  ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '/'].forEach((ch, i) => { const c = new Canvas(5, 9); seg7(c, ch, 0, 0, SKINS.guide_ind.lcdOn); emit(`ov_seg7_${DIGN[i]}_guide`, c, base + i, o.ascent, 9); });
+  emit('ov_seg7_gap_guide', new Canvas(1, 1), cp(ov.seg7_gap.codepoint), ov.seg7_gap.ascent, 1);
+  const t = ov.tab_lit, f = new Canvas(18, 19), A = ACC.guide_ind;
+  R(f, 0, 1, 18, 1, A); R(f, 0, 18, 18, 1, A); R(f, 0, 1, 1, 18, A); R(f, 17, 1, 1, 18, A); R(f, 6, 0, 6, 1, '#ffe3a1');
+  emit('ov_tab_lit_guide', f, cp(t.codepoint), t.ascent, 19);
+}
 const bases = { row5: 0xE6D0, row3: 0xE6E0, row0: 0xE6F0, row5_guide: 0xE720 };
 for (const set of ['row5', 'row3', 'row0', 'row5_guide']) {
   const o = ov['digits_' + set];
