@@ -17,7 +17,15 @@ function flipH(g){return g.map(r=>r.slice().reverse());}
 function grey(g){return g.map(r=>r.map(c=>{if(!c||c===COL.k)return c;const v=parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.59+parseInt(c.slice(5,7),16)*.11;const t=Math.round(70+v*.35).toString(16).padStart(2,'0');return '#'+t+t+t;}));}
 
 const ART={
- back(){const g=grid();tri(g,[[1,6],[6,1.5],[6,10.5]],COL.amber);rect(g,6,4,12,7,COL.amber);rect(g,10,4,13,12,COL.amber);rect(g,5,10,13,13,COL.amber);rect(g,6,4,12,4,'#f6c77a');rect(g,5,13,13,13,COL.amberD);rect(g,13,5,13,13,COL.amberD);return outline(g);},
+ back(){const g=grid();
+   // Steel keycap (same body as page next/prev) with a dark-amber return arrow: a U-turn running right then back left to an arrowhead.
+   rect(g,1,2,14,13,'#c9ccd1');rect(g,1,2,12,2,'#eef1f4');rect(g,1,3,1,11,'#eef1f4');
+   rect(g,13,3,13,12,'#8a9099');rect(g,2,12,13,12,'#8a9099');rect(g,14,3,14,13,'#4c525b');rect(g,2,13,14,13,'#4c525b');
+   for(const [x,y] of [[1,2],[14,2],[1,13],[14,13]])P(g,x,y,null);P(g,13,2,'#c9ccd1');P(g,1,12,'#c9ccd1');
+   const A='#a8661a';
+   rect(g,6,4,10,5,A);rect(g,11,5,11,7,A);P(g,10,6,A);P(g,10,7,A);rect(g,5,8,11,9,A);P(g,11,8,'#c9ccd1');
+   rect(g,4,6,4,11,A);rect(g,3,7,3,10,A);rect(g,2,8,2,9,A);
+   return outline(g);},
  home(){const g=grid();tri(g,[[8,1],[15,8],[1,8]],COL.l);rect(g,3,8,12,14,COL.w);rect(g,7,10,9,14,COL.amber);rect(g,4,9,5,10,COL.g);rect(g,10,9,11,10,COL.g);rect(g,11,2,12,5,COL.d);rect(g,3,14,12,14,COL.l);return outline(g);},
  close(){const g=grid();rect(g,2,2,13,13,COL.d);rect(g,2,2,13,2,COL.g);line(g,4,4,10,10,COL.red,2);line(g,10,4,4,10,COL.red,2);return outline(g);},
  next(){const g=grid();

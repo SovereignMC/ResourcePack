@@ -230,13 +230,14 @@ function drawDecor(ctx, v, S, acc, skinKey, topH) {
       for (let i = 0; i < ghost.length; i++) seg7(ctx, ghost[i], x0 + i * adv, y + 2, S.lcdOff);
     }
     else if (d.t === 'console') {
-      const x = cx(d.c0) - 3, y = cy(d.r) - 3, w = (d.c1 - d.c0 + 1) * 18 + 6, h = 24;
+      const x = cx(d.c0) - 3, y = cy(d.r) - 3, w = (d.c1 - d.c0 + 1) * 18 + 6, h = 21;
       R(ctx, x, y, w, h, '#0f1114'); R(ctx, x + 1, y + 1, w - 2, h - 2, '#1d2025');
       R(ctx, x + 1, y + 1, w - 2, 1, acc); R(ctx, x + 1, y + 2, w - 2, 1, shade(acc, -70));
       // riveted steel ledge under the console, with an amber tab beneath the readout
-      R(ctx, x, y + h, w, 4, '#0f1114'); R(ctx, x + 1, y + h, w - 2, 3, S.plate); R(ctx, x + 1, y + h, w - 2, 1, S.plateHi); R(ctx, x + 1, y + h + 2, w - 2, 1, S.plateLo);
+      // 3 px ledge ending one row above the vanilla "Inventory" label (window y = topH + 3)
+      R(ctx, x, y + h, w, 3, '#0f1114'); R(ctx, x + 1, y + h + 1, w - 2, 1, S.plateHi); R(ctx, x + 1, y + h + 2, w - 2, 1, S.plateLo);
       for (let cc = d.c0; cc <= d.c1; cc++) { const bx = cx(cc) + 8; R(ctx, bx, y + h + 1, 2, 1, S.plateLo); R(ctx, bx, y + h + 1, 1, 1, '#3a3f46'); }
-      if (d.tab !== undefined) { const tx = cx(d.tab[0]) + 2, tw2 = (d.tab[1] - d.tab[0] + 1) * 18 - 4; R(ctx, tx, y + h, tw2, 3, shade(acc, -60)); R(ctx, tx + 1, y + h, tw2 - 2, 2, acc); R(ctx, tx + 1, y + h, tw2 - 2, 1, '#ffd27a'); }
+      if (d.tab !== undefined) { const tx = cx(d.tab[0]) + 2, tw2 = (d.tab[1] - d.tab[0] + 1) * 18 - 4; R(ctx, tx, y + h, tw2, 3, shade(acc, -60)); R(ctx, tx + 1, y + h + 1, tw2 - 2, 2, acc); R(ctx, tx + 1, y + h + 1, tw2 - 2, 1, '#ffd27a'); }
       for (const [rx, ry] of [[x + 2, y + h - 4], [x + w - 4, y + h - 4]]) { R(ctx, rx, ry, 2, 2, '#3a3f46'); R(ctx, rx, ry, 1, 1, '#6b737c'); }
       for (const [a, b, dir] of (d.throats || [])) {
         const tx = cx(a) + 1, tw2 = (b - a + 1) * 18 - 2, ty = cy(d.r) + 4;
@@ -310,7 +311,7 @@ function renderAnvil(v, seed) {
   const skinKey = v.skin, S = SKINS[skinKey], acc = ACC[v.accent];
   const W = 176, H = 166; const ctx = new Canvas(W, H);
   chassis(ctx, W, H, S, acc, seed, skinKey); R(ctx, 7, 14, 162, 1, acc); R(ctx, 7, 15, 162, 1, shade(acc, -50));
-  const badge = skinKey === 'guide' ? 'INDEX' : 'TOWN';
+  const badge = (skinKey === 'guide' || skinKey === 'guide_ind') ? 'INDEX' : 'TOWN';
   bevel(ctx, 10, 18, 42, 22, S.plate, S.plateHi, S.plateLo); txt(ctx, badge, 10 + (42 - tw(badge)) / 2 | 0, 22, S.ink);
   R(ctx, 14, 30, 34, 6, acc); R(ctx, 15, 31, 32, 4, shade(acc, -40));
   inset(ctx, 57, 18, 114, 20, S.bay, S.bayHi, S.bayLo); R(ctx, 58, 37, 112, 1, acc);
@@ -455,9 +456,8 @@ function guideRig(v, win) {
   const leds = v.leds ?? 4, n = 6, lx = 170 - n * 5;
   R(win, lx - 2, 4, n * 5 + 3, 7, RIGC.out); R(win, lx - 1, 5, n * 5 + 1, 5, RIGC.dk);
   for (let i = 0; i < n; i++) { R(win, lx + i * 5, 6, 4, 3, i < leds ? acc : shade(acc, -110)); if (i < leds) R(win, lx + i * 5, 6, 1, 1, '#ffe3a1'); }
-  // inventory chute: hazard + chevrons right of the vanilla "Inventory" label
-  if (!(v.decor || []).some(d => d.t === 'console')) { const iy = topH + 2; R(win, 103, iy, 20, 9, RIGC.out); hazard(win, 104, iy + 1, 18, 7);
-  for (let i = 0; i < 3; i++) for (let d = 0; d < 3; d++) { R(win, 128 + i * 7 + d, iy + 2 + d, 1, 1, acc); R(win, 132 + i * 7 - d, iy + 2 + d, 1, 1, acc); } }
+  // the strip between the container and the inventory stays empty (matches the home screen)
+
   const out = new Canvas(W, H);
   // skids
   for (const fx of [4, 150]) { R(out, L + fx, T + win.h, 22, 5, RIGC.out); R(out, L + fx + 1, T + win.h, 20, 4, RIGC.dk); for (let i = 0; i < 3; i++) R(out, L + fx + 4 + i * 5, T + win.h + 1, 1, 1, RIGC.hi); }

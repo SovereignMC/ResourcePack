@@ -2639,17 +2639,35 @@
    "id": "guide_machine",
    "codepoint": "U+E632",
    "kind": "chest",
-   "skin": "guide",
-   "accent": "guide",
+   "skin": "guide_ind",
+   "accent": "guide_ind",
    "used_by": "BasicMachineDetailGui (header/frame marker panes removed)",
    "decor": [
+    {
+     "t": "tray",
+     "c": 1,
+     "r": 0,
+     "span": 1
+    },
+    {
+     "t": "tray",
+     "c": 4,
+     "r": 0,
+     "span": 1
+    },
+    {
+     "t": "tray",
+     "c": 7,
+     "r": 0,
+     "span": 1
+    },
     {
      "t": "plate",
      "c0": 2,
      "r0": 0,
      "c1": 3,
      "r1": 0,
-     "pattern": "ribbon"
+     "pattern": "vent"
     },
     {
      "t": "plate",
@@ -2657,7 +2675,7 @@
      "r0": 0,
      "c1": 6,
      "r1": 0,
-     "pattern": "ribbon"
+     "pattern": "vent"
     },
     {
      "t": "bay",
@@ -2672,16 +2690,14 @@
      "c0": 5,
      "r0": 1,
      "c1": 7,
-     "r1": 3,
-     "sheet": true
+     "r1": 3
     },
     {
      "t": "bay",
      "c0": 1,
      "r0": 4,
      "c1": 7,
-     "r1": 4,
-     "sheet": true
+     "r1": 4
     },
     {
      "t": "rail",
@@ -2736,23 +2752,49 @@
    "size": [
     176,
     222
-   ]
+   ],
+   "style": "guide_rig",
+   "bleed": [
+    24,
+    26,
+    24,
+    8
+   ],
+   "plaque": "MACHINE"
   },
   {
    "id": "guide_blueprint",
    "codepoint": "U+E633",
    "kind": "chest",
-   "skin": "guide",
-   "accent": "guide",
+   "skin": "guide_ind",
+   "accent": "guide_ind",
    "used_by": "MultiblockVisualizerGui",
    "decor": [
+    {
+     "t": "tray",
+     "c": 1,
+     "r": 0,
+     "span": 1
+    },
+    {
+     "t": "tray",
+     "c": 4,
+     "r": 0,
+     "span": 1
+    },
+    {
+     "t": "tray",
+     "c": 6,
+     "r": 0,
+     "span": 3
+    },
     {
      "t": "plate",
      "c0": 2,
      "r0": 0,
      "c1": 3,
      "r1": 0,
-     "pattern": "ribbon"
+     "pattern": "vent"
     },
     {
      "t": "lcd",
@@ -2795,31 +2837,50 @@
    "size": [
     176,
     222
-   ]
+   ],
+   "style": "guide_rig",
+   "bleed": [
+    24,
+    26,
+    24,
+    8
+   ],
+   "plaque": "SCHEMATIC"
   },
   {
    "id": "guide_crafting",
    "codepoint": "U+E634",
    "kind": "chest",
-   "skin": "guide",
-   "accent": "guide",
+   "skin": "guide_ind",
+   "accent": "guide_ind",
    "used_by": "VanillaRecipeGui",
    "decor": [
+    {
+     "t": "tray",
+     "c": 1,
+     "r": 0,
+     "span": 1
+    },
+    {
+     "t": "tray",
+     "c": 4,
+     "r": 0,
+     "span": 1
+    },
     {
      "t": "plate",
      "c0": 2,
      "r0": 0,
      "c1": 3,
      "r1": 0,
-     "pattern": "ribbon"
+     "pattern": "vent"
     },
     {
      "t": "bay",
      "c0": 1,
      "r0": 1,
      "c1": 3,
-     "r1": 3,
-     "sheet": true
+     "r1": 3
     },
     {
      "t": "arrow",
@@ -2843,14 +2904,22 @@
    "size": [
     176,
     204
-   ]
+   ],
+   "style": "guide_rig",
+   "bleed": [
+    24,
+    26,
+    24,
+    8
+   ],
+   "plaque": "WORKBENCH"
   },
   {
    "id": "guide_recipe_step",
    "codepoint": "U+E635",
    "kind": "chest",
-   "skin": "guide",
-   "accent": "guide",
+   "skin": "guide_ind",
+   "accent": "guide_ind",
    "used_by": "RecipeViewRenderer RECIPE_STEP_LAYOUT",
    "decor": [
     {
@@ -2858,16 +2927,14 @@
      "c0": 0,
      "r0": 0,
      "c1": 2,
-     "r1": 4,
-     "sheet": true
+     "r1": 4
     },
     {
      "t": "bay",
      "c0": 6,
      "r0": 0,
      "c1": 8,
-     "r1": 4,
-     "sheet": true
+     "r1": 4
     }
    ],
    "rows": 5,
@@ -2881,31 +2948,50 @@
    "size": [
     176,
     204
-   ]
+   ],
+   "style": "guide_rig",
+   "bleed": [
+    24,
+    26,
+    24,
+    8
+   ],
+   "plaque": "PROCESS"
   },
   {
    "id": "guide_vanilla_step",
    "codepoint": "U+E636",
    "kind": "chest",
-   "skin": "guide",
-   "accent": "guide",
+   "skin": "guide_ind",
+   "accent": "guide_ind",
    "used_by": "RecipeViewRenderer VANILLA_STEP_LAYOUT",
    "decor": [
+    {
+     "t": "tray",
+     "c": 1,
+     "r": 0,
+     "span": 1
+    },
+    {
+     "t": "tray",
+     "c": 4,
+     "r": 0,
+     "span": 1
+    },
     {
      "t": "plate",
      "c0": 2,
      "r0": 0,
      "c1": 3,
      "r1": 0,
-     "pattern": "ribbon"
+     "pattern": "vent"
     },
     {
      "t": "bay",
      "c0": 1,
      "r0": 1,
      "c1": 3,
-     "r1": 3,
-     "sheet": true
+     "r1": 3
     }
    ],
    "rows": 5,
@@ -2919,16 +3005,42 @@
    "size": [
     176,
     204
-   ]
+   ],
+   "style": "guide_rig",
+   "bleed": [
+    24,
+    26,
+    24,
+    8
+   ],
+   "plaque": "CRAFTING"
   },
   {
    "id": "guide_brewer",
    "codepoint": "U+E637",
    "kind": "chest",
-   "skin": "guide",
-   "accent": "guide",
+   "skin": "guide_ind",
+   "accent": "guide_ind",
    "used_by": "ArgentumBrewerMockGui (W/L/R/a-d marker panes removed)",
    "decor": [
+    {
+     "t": "tray",
+     "c": 1,
+     "r": 0,
+     "span": 2
+    },
+    {
+     "t": "tray",
+     "c": 4,
+     "r": 0,
+     "span": 1
+    },
+    {
+     "t": "tray",
+     "c": 6,
+     "r": 0,
+     "span": 2
+    },
     {
      "t": "plate",
      "c0": 0,
@@ -2948,57 +3060,63 @@
      "c0": 1,
      "c1": 1,
      "r": 1,
-     "text": "BTL"
+     "text": "BTL",
+     "tone": "ink"
     },
     {
      "t": "label",
      "c0": 2,
      "c1": 2,
      "r": 1,
-     "text": "ICE"
+     "text": "ICE",
+     "tone": "ink"
     },
     {
      "t": "label",
      "c0": 3,
      "c1": 3,
      "r": 1,
-     "text": "FUEL"
+     "text": "FUEL",
+     "tone": "ink"
     },
     {
      "t": "label",
      "c0": 4,
      "c1": 4,
      "r": 1,
-     "text": "1"
+     "text": "1",
+     "tone": "ink"
     },
     {
      "t": "label",
      "c0": 5,
      "c1": 5,
      "r": 1,
-     "text": "2"
+     "text": "2",
+     "tone": "ink"
     },
     {
      "t": "label",
      "c0": 6,
      "c1": 6,
      "r": 1,
-     "text": "3"
+     "text": "3",
+     "tone": "ink"
     },
     {
      "t": "label",
      "c0": 7,
      "c1": 7,
      "r": 1,
-     "text": "4"
+     "text": "4",
+     "tone": "ink"
     },
     {
      "t": "bay",
      "c0": 1,
      "r0": 2,
      "c1": 7,
-     "r1": 2,
-     "sheet": true
+     "r1": 2
     },
     {
      "t": "plate",
@@ -3013,8 +3131,7 @@
      "c0": 0,
      "r0": 4,
      "c1": 8,
-     "r1": 4,
-     "sheet": true
+     "r1": 4
     }
    ],
    "rows": 5,
@@ -3028,7 +3145,15 @@
    "size": [
     176,
     204
-   ]
+   ],
+   "style": "guide_rig",
+   "bleed": [
+    24,
+    26,
+    24,
+    8
+   ],
+   "plaque": "BREWER"
   },
   {
    "id": "anvil_admin",
@@ -3047,8 +3172,8 @@
    "id": "anvil_guide",
    "codepoint": "U+E639",
    "kind": "anvil",
-   "skin": "guide",
-   "accent": "guide",
+   "skin": "guide_ind",
+   "accent": "guide_ind",
    "used_by": "GuideAnvilSearchMenu",
    "decor": [],
    "size": [
