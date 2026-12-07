@@ -92,7 +92,7 @@ zip is built by CI (see below).
 | `tools/verify/` | Pack and Argentum integrity checks. |
 | `tools/render/` | Offline Minecraft text renderer and its metric reference. |
 | `tools/migrate/` | One-shot Argentum texture migration. |
-| `tools/art/` | Source screenshots (`menu/`) and Blockbench models (`projectiles/`) used by generators. |
+| `tools/art/` | Source screenshots (`menu/`), Blockbench models (`projectiles/`) and untinted item bases (`items/electrode_base.png`) used by generators. |
 | `tools/wiki-art/` | In-game wiki art generator and allocations. |
 | `ignored/` | Local Argentum preview sheets; gitignored. |
 | `.github/workflows/` | Verification, release and Discord notification jobs. |
@@ -485,7 +485,7 @@ the full command list.
 | `python3 tools/generate/effects/explosion_textures.py --src <frames>` | `minecraft:textures/particle/explosion_0..15.png` |
 | `python3 tools/generate/argentum/metallurgy_art.py` | Titanium/quantum alloy/carbon fibre icons, items and models |
 | `python3 tools/generate/argentum/component_art.py` | Component icons, cordite charge, items and models |
-| `python3 tools/generate/argentum/consumable_art.py` | Reinforced/quantum consumable icons, items and models |
+| `python3 tools/generate/argentum/consumable_art.py` | Reinforced (t3-t4, teal) / quantum (t5, purple) consumable icons tinted from their t1-t2 base, items and models |
 | `python3 tools/generate/argentum/machine_art.py` | Machine block tiles, item definitions and block models |
 | `python3 tools/generate/structures/previews.py` | `sovereignmc:structure_preview` strips, font and manifest (also see `tools/generate/structures/README.md` for `render.py` / `states.py`) |
 
