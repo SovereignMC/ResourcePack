@@ -18,12 +18,14 @@ function grey(g){return g.map(r=>r.map(c=>{if(!c||c===COL.k)return c;const v=par
 
 const ART={
  back(){const g=grid();
-   // Steel keycap (same body as page next/prev) with a bold dark-amber left arrow, centred on the face.
+   // Steel keycap (same body as page next/prev) with a dark-amber return arrow: top stroke, clockwise arc on the right, arrowhead pointing left at the bottom.
    rect(g,1,2,14,13,'#c9ccd1');rect(g,1,2,12,2,'#eef1f4');rect(g,1,3,1,11,'#eef1f4');
    rect(g,13,3,13,12,'#8a9099');rect(g,2,12,13,12,'#8a9099');rect(g,14,3,14,13,'#4c525b');rect(g,2,13,14,13,'#4c525b');
    for(const [x,y] of [[1,2],[14,2],[1,13],[14,13]])P(g,x,y,null);P(g,13,2,'#c9ccd1');P(g,1,12,'#c9ccd1');
    const A='#a8661a';
-   P(g,3,7,A);rect(g,4,6,4,8,A);rect(g,5,5,5,9,A);rect(g,6,4,6,10,A);rect(g,7,6,12,8,A);
+   // return arrow: top stroke runs right, a 2 px arc turns clockwise down the right side, bottom stroke runs left into the arrowhead
+   for(const [y,x0,x1] of [[3,6,10],[4,6,11],[5,10,12],[6,11,12],[7,11,12],[8,10,12],[9,5,11],[10,5,10]])rect(g,x0,y,x1,y,A);
+   rect(g,3,9,3,10,A);rect(g,4,8,4,11,A);
    return outline(g);},
  home(){const g=grid();tri(g,[[8,1],[15,8],[1,8]],COL.l);rect(g,3,8,12,14,COL.w);rect(g,7,10,9,14,COL.amber);rect(g,4,9,5,10,COL.g);rect(g,10,9,11,10,COL.g);rect(g,11,2,12,5,COL.d);rect(g,3,14,12,14,COL.l);return outline(g);},
  close(){const g=grid();rect(g,2,2,13,13,COL.d);rect(g,2,2,13,2,COL.g);line(g,4,4,10,10,COL.red,2);line(g,10,4,4,10,COL.red,2);return outline(g);},
