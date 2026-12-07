@@ -5,17 +5,14 @@ Writes (relative to --pack-dir):
     assets/argentum/textures/item/components/advanced_magnet.png        16x16
     assets/argentum/textures/item/components/aluminium_casing.png       16x16
     assets/argentum/textures/item/components/reinforced_gear.png        16x16
-    assets/argentum/textures/item/components/pure_copper_electrode.png  16x16
     assets/argentum/textures/item/consumables/cordite_charge.png        16x16
     assets/argentum/items/advanced_magnet.json
     assets/argentum/items/aluminium_casing.json
     assets/argentum/items/reinforced_gear.json
-    assets/argentum/items/pure_copper_electrode.json
     assets/argentum/items/cordite_charge.json
     assets/argentum/models/item/advanced_magnet.json
     assets/argentum/models/item/aluminium_casing.json
     assets/argentum/models/item/reinforced_gear.json
-    assets/argentum/models/item/pure_copper_electrode.json
     assets/argentum/models/item/cordite_charge.json
 
 All tiles are 16x16 RGBA: transparent background, 1px black outline, light
@@ -244,25 +241,6 @@ def reinforced_gear() -> Image.Image:
     return img
 
 
-def pure_copper_electrode() -> Image.Image:
-    """4x12 vertical copper rod with a pale tip and a clean face."""
-    img, px = canvas()
-    mask = {(x, y) for y in range(2, 14) for x in range(6, 10)}
-    for x, y in mask:
-        if x == 6:
-            px[x, y] = COPPER["light"]
-        elif x == 9:
-            px[x, y] = COPPER["dark"]
-        else:
-            px[x, y] = COPPER["mid"]
-    for x in range(6, 10):
-        px[x, 2] = COPPER["highlight"]
-        px[x, 3] = COPPER["highlight"]
-    px[6, 4] = (0xFF, 0xFF, 0xFF, 255)
-    outline_around(px, mask)
-    return img
-
-
 def cordite_charge() -> Image.Image:
     """Stubby carbon cylinder with yellow bands and a red fuse cap."""
     img, px = canvas()
@@ -319,7 +297,6 @@ def main() -> None:
         "advanced_magnet": ("components", advanced_magnet()),
         "aluminium_casing": ("components", aluminium_casing()),
         "reinforced_gear": ("components", reinforced_gear()),
-        "pure_copper_electrode": ("components", pure_copper_electrode()),
         "cordite_charge": ("consumables", cordite_charge()),
     }
     for name, (category, image) in tiles.items():

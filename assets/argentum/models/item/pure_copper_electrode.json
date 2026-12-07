@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "argentum:item/components/pure_copper_electrode"
-  }
-}
