@@ -9,5 +9,10 @@
   "cockpit.terrain_pull_up": { "subtitle": "subtitles.planechase.cockpit.terrain", "sounds": [{ "name": "planechase:cockpit/terrain_pull_up" }] },
   "cockpit.too_low_terrain": { "subtitle": "subtitles.planechase.cockpit.too_low", "sounds": [{ "name": "planechase:cockpit/too_low_terrain" }] },
   "cockpit.altitude_alert": { "subtitle": "subtitles.planechase.cockpit.altitude", "sounds": [{ "name": "planechase:cockpit/altitude_alert" }] },
-  "cockpit.seatbelt": { "subtitle": "subtitles.planechase.cockpit.seatbelt", "sounds": [{ "name": "planechase:cockpit/seatbelt_chime" }] }
+  "cockpit.seatbelt": { "subtitle": "subtitles.planechase.cockpit.seatbelt", "sounds": [{ "name": "planechase:cockpit/seatbelt_chime" }] },
+  "ciws.fire": { "sounds": [{ "name": "planechase:ciws/ciws_fire" }] },
+  "ciws.spin_up": { "sounds": [{ "name": "planechase:ciws/ciws_spin_up" }] },
+  "ciws.spin_down": { "sounds": [{ "name": "planechase:ciws/ciws_spin_down" }] },
+  "ciws.rotate": { "sounds": [{ "name": "planechase:ciws/ciws_rotate" }] },
+  "ciws.overheat": { "sounds": [{ "name": "planechase:ciws/ciws_overheat" }] }
 }
