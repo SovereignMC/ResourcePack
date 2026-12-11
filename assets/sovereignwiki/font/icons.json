@@ -47,6 +47,15 @@
     },
     {
       "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/e1d78a6881be.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀠"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "sovereignwiki:font/wiki/icon/5b0554d81b99.png",
       "height": 8,
       "ascent": 7,
@@ -119,6 +128,42 @@
     },
     {
       "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/734fef38035d.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀡"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/381bec26cc4f.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀢"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/319df0044744.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/817946516c50.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀤"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "sovereignwiki:font/wiki/icon/e819206beae2.png",
       "height": 8,
       "ascent": 7,
@@ -128,11 +173,38 @@
     },
     {
       "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/55e7c446a64a.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/96a380a296ba.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀦"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "sovereignwiki:font/wiki/icon/5bf09309cd1a.png",
       "height": 8,
       "ascent": 7,
       "chars": [
         "􀀎"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/92923c7b9567.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀧"
       ]
     },
     {
@@ -151,6 +223,24 @@
       "ascent": 7,
       "chars": [
         "􀀐"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/fbb4bad9c39a.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀨"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/0daeced10ed4.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀩"
       ]
     },
     {
@@ -250,6 +340,15 @@
       "ascent": 7,
       "chars": [
         "􀀟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/2a6e9e523cde.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀪"
       ]
     },
     {

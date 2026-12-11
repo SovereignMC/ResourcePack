@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "generatedAt": "2026-12-02T23:22:51Z",
+  "generatedAt": "2026-12-11T00:05:34Z",
   "source": "https://wiki-content.sovereignmc.net/pages.json",
   "images": {
     "/wiki/documentation/chest-shops/shop-browser.png": {
@@ -7346,6 +7346,584 @@
         }
       }
     },
+    "/wiki/planechase/cannons/120mm-tank-cannon.png": {
+      "sha1": "4d92d335d53aec1950a317d52142786b601b99a0",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 239,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󱼭󱼮󱼯󱼰",
+            "󱼱󱼲󱼳󱼴",
+            "󱼵󱼶󱼷󱼸",
+            "󱼹󱼺󱼻󱼼",
+            "󱼽󱼾󱼿󱽀",
+            "󱽁󱽂󱽃󱽄",
+            "󱽅󱽆󱽇󱽈",
+            "󱽉󱽊󱽋󱽌",
+            "󱽍󱽎󱽏󱽐",
+            "󱽑󱽒󱽓󱽔",
+            "󱽕󱽖󱽗󱽘",
+            "󱽙󱽚󱽛󱽜",
+            "󱽝󱽞󱽟󱽠",
+            "󱽡󱽢󱽣󱽤",
+            "󱽥󱽦󱽧󱽨",
+            "󱽩󱽪󱽫󱽬",
+            "󱽭󱽮󱽯󱽰",
+            "󱽱󱽲󱽳󱽴",
+            "󱽵󱽶󱽷󱽸",
+            "󱽹󱽺󱽻󱽼",
+            "󱽽󱽾󱽿󱾀",
+            "󱾁󱾂󱾃󱾄",
+            "󱾅󱾆󱾇󱾈",
+            "󱾉󱾊󱾋󱾌",
+            "󱾍󱾎󱾏󱾐",
+            "󱾑󱾒󱾓󱾔",
+            "󱾕󱾖󱾗󱾘"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 167,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󱾙󱾚󱾛",
+            "󱾜󱾝󱾞",
+            "󱾟󱾠󱾡",
+            "󱾢󱾣󱾤",
+            "󱾥󱾦󱾧",
+            "󱾨󱾩󱾪",
+            "󱾫󱾬󱾭",
+            "󱾮󱾯󱾰",
+            "󱾱󱾲󱾳",
+            "󱾴󱾵󱾶",
+            "󱾷󱾸󱾹",
+            "󱾺󱾻󱾼",
+            "󱾽󱾾󱾿",
+            "󱿀󱿁󱿂",
+            "󱿃󱿄󱿅",
+            "󱿆󱿇󱿈",
+            "󱿉󱿊󱿋",
+            "󱿌󱿍󱿎",
+            "󱿏󱿐󱿑"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 128,
+          "height": 72,
+          "advance": 129,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴒬",
+            "󴒭",
+            "󴒮",
+            "󴒯",
+            "󴒰",
+            "󴒱",
+            "󴒲",
+            "󴒳"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 96,
+          "height": 54,
+          "advance": 97,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴒴",
+            "󴒵",
+            "󴒶",
+            "󴒷",
+            "󴒸",
+            "󴒹"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 36,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴒺",
+            "󴒻",
+            "󴒼",
+            "󴒽"
+          ]
+        }
+      }
+    },
+    "/wiki/planechase/cannons/30mm-autocannon.png": {
+      "sha1": "1e052bb7643495381ab4c2be2286f1e2359a9e47",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 219,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󱖟󱖠󱖡󱖢",
+            "󱖣󱖤󱖥󱖦",
+            "󱖧󱖨󱖩󱖪",
+            "󱖫󱖬󱖭󱖮",
+            "󱖯󱖰󱖱󱖲",
+            "󱖳󱖴󱖵󱖶",
+            "󱖷󱖸󱖹󱖺",
+            "󱖻󱖼󱖽󱖾",
+            "󱖿󱗀󱗁󱗂",
+            "󱗃󱗄󱗅󱗆",
+            "󱗇󱗈󱗉󱗊",
+            "󱗋󱗌󱗍󱗎",
+            "󱗏󱗐󱗑󱗒",
+            "󱗓󱗔󱗕󱗖",
+            "󱗗󱗘󱗙󱗚",
+            "󱗛󱗜󱗝󱗞",
+            "󱗟󱗠󱗡󱗢",
+            "󱗣󱗤󱗥󱗦",
+            "󱗧󱗨󱗩󱗪",
+            "󱗫󱗬󱗭󱗮",
+            "󱗯󱗰󱗱󱗲",
+            "󱗳󱗴󱗵󱗶",
+            "󱗷󱗸󱗹󱗺",
+            "󱗻󱗼󱗽󱗾",
+            "󱗿󱘀󱘁󱘂"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 153,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󱘃󱘄󱘅",
+            "󱘆󱘇󱘈",
+            "󱘉󱘊󱘋",
+            "󱘌󱘍󱘎",
+            "󱘏󱘐󱘑",
+            "󱘒󱘓󱘔",
+            "󱘕󱘖󱘗",
+            "󱘘󱘙󱘚",
+            "󱘛󱘜󱘝",
+            "󱘞󱘟󱘠",
+            "󱘡󱘢󱘣",
+            "󱘤󱘥󱘦",
+            "󱘧󱘨󱘩",
+            "󱘪󱘫󱘬",
+            "󱘭󱘮󱘯",
+            "󱘰󱘱󱘲",
+            "󱘳󱘴󱘵"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 128,
+          "height": 66,
+          "advance": 129,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴑐",
+            "󴑑",
+            "󴑒",
+            "󴑓",
+            "󴑔",
+            "󴑕",
+            "󴑖",
+            "󴑗"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 96,
+          "height": 49,
+          "advance": 97,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴑘",
+            "󴑙",
+            "󴑚",
+            "󴑛",
+            "󴑜",
+            "󴑝"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 33,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴑞",
+            "󴑟",
+            "󴑠",
+            "󴑡"
+          ]
+        }
+      }
+    },
+    "/wiki/planechase/cannons/anti-air.png": {
+      "sha1": "ef2a7e5b9652024b4c4ce2b86dd4536fe23d8c30",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 148,
+          "height": 125,
+          "advance": 149,
+          "chunks": 2,
+          "chunkGap": -1,
+          "rows": [
+            "󴵌󴵍",
+            "󴵎󴵏",
+            "󴵐󴵑",
+            "󴵒󴵓",
+            "󴵔󴵕",
+            "󴵖󴵗",
+            "󴵘󴵙",
+            "󴵚󴵛",
+            "󴵜󴵝",
+            "󴵞󴵟",
+            "󴵠󴵡",
+            "󴵢󴵣",
+            "󴵤󴵥",
+            "󴵦󴵧"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 148,
+          "height": 125,
+          "advance": 149,
+          "chunks": 2,
+          "chunkGap": -1,
+          "rows": [
+            "󴵨󴵩",
+            "󴵪󴵫",
+            "󴵬󴵭",
+            "󴵮󴵯",
+            "󴵰󴵱",
+            "󴵲󴵳",
+            "󴵴󴵵",
+            "󴵶󴵷",
+            "󴵸󴵹",
+            "󴵺󴵻",
+            "󴵼󴵽",
+            "󴵾󴵿",
+            "󴶀󴶁",
+            "󴶂󴶃"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 128,
+          "height": 108,
+          "advance": 129,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴶄",
+            "󴶅",
+            "󴶆",
+            "󴶇",
+            "󴶈",
+            "󴶉",
+            "󴶊",
+            "󴶋",
+            "󴶌",
+            "󴶍",
+            "󴶎",
+            "󴶏"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 96,
+          "height": 81,
+          "advance": 97,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴶐",
+            "󴶑",
+            "󴶒",
+            "󴶓",
+            "󴶔",
+            "󴶕",
+            "󴶖",
+            "󴶗",
+            "󴶘"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 54,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴶙",
+            "󴶚",
+            "󴶛",
+            "󴶜",
+            "󴶝",
+            "󴶞"
+          ]
+        }
+      }
+    },
+    "/wiki/planechase/cannons/dispenser-launcher.png": {
+      "sha1": "37d0614d82f0361135b38eec4004d18bec1e953d",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 120,
+          "height": 125,
+          "advance": 121,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴭤",
+            "󴭥",
+            "󴭦",
+            "󴭧",
+            "󴭨",
+            "󴭩",
+            "󴭪",
+            "󴭫",
+            "󴭬",
+            "󴭭",
+            "󴭮",
+            "󴭯",
+            "󴭰",
+            "󴭱"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 120,
+          "height": 125,
+          "advance": 121,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴭲",
+            "󴭳",
+            "󴭴",
+            "󴭵",
+            "󴭶",
+            "󴭷",
+            "󴭸",
+            "󴭹",
+            "󴭺",
+            "󴭻",
+            "󴭼",
+            "󴭽",
+            "󴭾",
+            "󴭿"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 120,
+          "height": 125,
+          "advance": 121,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴮀",
+            "󴮁",
+            "󴮂",
+            "󴮃",
+            "󴮄",
+            "󴮅",
+            "󴮆",
+            "󴮇",
+            "󴮈",
+            "󴮉",
+            "󴮊",
+            "󴮋",
+            "󴮌",
+            "󴮍"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 96,
+          "height": 100,
+          "advance": 97,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴮎",
+            "󴮏",
+            "󴮐",
+            "󴮑",
+            "󴮒",
+            "󴮓",
+            "󴮔",
+            "󴮕",
+            "󴮖",
+            "󴮗",
+            "󴮘",
+            "󴮙"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 67,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴮚",
+            "󴮛",
+            "󴮜",
+            "󴮝",
+            "󴮞",
+            "󴮟",
+            "󴮠",
+            "󴮡"
+          ]
+        }
+      }
+    },
+    "/wiki/planechase/cannons/dropper-launcher.png": {
+      "sha1": "45099ad8310f5473e613697aa11e113c3afd0a7c",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 120,
+          "height": 125,
+          "advance": 121,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴮢",
+            "󴮣",
+            "󴮤",
+            "󴮥",
+            "󴮦",
+            "󴮧",
+            "󴮨",
+            "󴮩",
+            "󴮪",
+            "󴮫",
+            "󴮬",
+            "󴮭",
+            "󴮮",
+            "󴮯"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 120,
+          "height": 125,
+          "advance": 121,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴮰",
+            "󴮱",
+            "󴮲",
+            "󴮳",
+            "󴮴",
+            "󴮵",
+            "󴮶",
+            "󴮷",
+            "󴮸",
+            "󴮹",
+            "󴮺",
+            "󴮻",
+            "󴮼",
+            "󴮽"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 120,
+          "height": 125,
+          "advance": 121,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴮾",
+            "󴮿",
+            "󴯀",
+            "󴯁",
+            "󴯂",
+            "󴯃",
+            "󴯄",
+            "󴯅",
+            "󴯆",
+            "󴯇",
+            "󴯈",
+            "󴯉",
+            "󴯊",
+            "󴯋"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 96,
+          "height": 100,
+          "advance": 97,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴯌",
+            "󴯍",
+            "󴯎",
+            "󴯏",
+            "󴯐",
+            "󴯑",
+            "󴯒",
+            "󴯓",
+            "󴯔",
+            "󴯕",
+            "󴯖",
+            "󴯗"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 67,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴯘",
+            "󴯙",
+            "󴯚",
+            "󴯛",
+            "󴯜",
+            "󴯝",
+            "󴯞",
+            "󴯟"
+          ]
+        }
+      }
+    },
     "/wiki/towny-structures/introduction/particle-town-structure.png": {
       "sha1": "1dbf5d81aa97a1717bad3423d32e51c01089e226",
       "variants": {
@@ -7481,6 +8059,1175 @@
             "󱝌󱝍󱝎",
             "󱝏󱝐󱝑",
             "󱝒󱝓󱝔"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-crucible.png": {
+      "sha1": "e5eeaef7ae0ec14247bfb5beb114f1218e7a5cf7",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 16,
+          "height": 16,
+          "advance": 17,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴠",
+            "󴴡"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 16,
+          "height": 16,
+          "advance": 17,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴢",
+            "󴴣"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-hades.png": {
+      "sha1": "d264db9b36b7f262a8862508cd94746264e9adce",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴳸",
+            "󴳹",
+            "󴳺",
+            "󴳻",
+            "󴳼",
+            "󴳽",
+            "󴳾",
+            "󴳿"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴀",
+            "󴴁",
+            "󴴂",
+            "󴴃",
+            "󴴄",
+            "󴴅",
+            "󴴆",
+            "󴴇"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴈",
+            "󴴉",
+            "󴴊",
+            "󴴋",
+            "󴴌",
+            "󴴍",
+            "󴴎",
+            "󴴏"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴐",
+            "󴴑",
+            "󴴒",
+            "󴴓",
+            "󴴔",
+            "󴴕",
+            "󴴖",
+            "󴴗"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴘",
+            "󴴙",
+            "󴴚",
+            "󴴛",
+            "󴴜",
+            "󴴝",
+            "󴴞",
+            "󴴟"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-hephaestus.png": {
+      "sha1": "ef440c47dcb837bcad1369fa0bb5b7a7fe880e6f",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴶟",
+            "󴶠",
+            "󴶡",
+            "󴶢",
+            "󴶣",
+            "󴶤",
+            "󴶥",
+            "󴶦"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴶧",
+            "󴶨",
+            "󴶩",
+            "󴶪",
+            "󴶫",
+            "󴶬",
+            "󴶭",
+            "󴶮"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴶯",
+            "󴶰",
+            "󴶱",
+            "󴶲",
+            "󴶳",
+            "󴶴",
+            "󴶵",
+            "󴶶"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴶷",
+            "󴶸",
+            "󴶹",
+            "󴶺",
+            "󴶻",
+            "󴶼",
+            "󴶽",
+            "󴶾"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴶿",
+            "󴷀",
+            "󴷁",
+            "󴷂",
+            "󴷃",
+            "󴷄",
+            "󴷅",
+            "󴷆"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-hermes.png": {
+      "sha1": "a52a1a34f85568f97587a13f908bb9e1b452f126",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴱘",
+            "󴱙",
+            "󴱚",
+            "󴱛",
+            "󴱜",
+            "󴱝",
+            "󴱞",
+            "󴱟"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴱠",
+            "󴱡",
+            "󴱢",
+            "󴱣",
+            "󴱤",
+            "󴱥",
+            "󴱦",
+            "󴱧"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴱨",
+            "󴱩",
+            "󴱪",
+            "󴱫",
+            "󴱬",
+            "󴱭",
+            "󴱮",
+            "󴱯"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴱰",
+            "󴱱",
+            "󴱲",
+            "󴱳",
+            "󴱴",
+            "󴱵",
+            "󴱶",
+            "󴱷"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴱸",
+            "󴱹",
+            "󴱺",
+            "󴱻",
+            "󴱼",
+            "󴱽",
+            "󴱾",
+            "󴱿"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-horus.png": {
+      "sha1": "cc3b973d42f065efc90133d943ca5aef24935c28",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴳐",
+            "󴳑",
+            "󴳒",
+            "󴳓",
+            "󴳔",
+            "󴳕",
+            "󴳖",
+            "󴳗"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴳘",
+            "󴳙",
+            "󴳚",
+            "󴳛",
+            "󴳜",
+            "󴳝",
+            "󴳞",
+            "󴳟"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴳠",
+            "󴳡",
+            "󴳢",
+            "󴳣",
+            "󴳤",
+            "󴳥",
+            "󴳦",
+            "󴳧"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴳨",
+            "󴳩",
+            "󴳪",
+            "󴳫",
+            "󴳬",
+            "󴳭",
+            "󴳮",
+            "󴳯"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴳰",
+            "󴳱",
+            "󴳲",
+            "󴳳",
+            "󴳴",
+            "󴳵",
+            "󴳶",
+            "󴳷"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-kronos.png": {
+      "sha1": "ec9aa5d25be7f37cde76a86192ce8609bc15d810",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴤",
+            "󴴥",
+            "󴴦",
+            "󴴧",
+            "󴴨",
+            "󴴩",
+            "󴴪",
+            "󴴫"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴬",
+            "󴴭",
+            "󴴮",
+            "󴴯",
+            "󴴰",
+            "󴴱",
+            "󴴲",
+            "󴴳"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴴",
+            "󴴵",
+            "󴴶",
+            "󴴷",
+            "󴴸",
+            "󴴹",
+            "󴴺",
+            "󴴻"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴴼",
+            "󴴽",
+            "󴴾",
+            "󴴿",
+            "󴵀",
+            "󴵁",
+            "󴵂",
+            "󴵃"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴵄",
+            "󴵅",
+            "󴵆",
+            "󴵇",
+            "󴵈",
+            "󴵉",
+            "󴵊",
+            "󴵋"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-neptune.png": {
+      "sha1": "6c4ccf9d377f6d223310f959a66996e9543fae1d",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴰈",
+            "󴰉",
+            "󴰊",
+            "󴰋",
+            "󴰌",
+            "󴰍",
+            "󴰎",
+            "󴰏"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴰐",
+            "󴰑",
+            "󴰒",
+            "󴰓",
+            "󴰔",
+            "󴰕",
+            "󴰖",
+            "󴰗"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴰘",
+            "󴰙",
+            "󴰚",
+            "󴰛",
+            "󴰜",
+            "󴰝",
+            "󴰞",
+            "󴰟"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴰠",
+            "󴰡",
+            "󴰢",
+            "󴰣",
+            "󴰤",
+            "󴰥",
+            "󴰦",
+            "󴰧"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴰨",
+            "󴰩",
+            "󴰪",
+            "󴰫",
+            "󴰬",
+            "󴰭",
+            "󴰮",
+            "󴰯"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-perseus.png": {
+      "sha1": "646dd52aa66cdc58673ee4fd9c6ca5beff9bbffb",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴯠",
+            "󴯡",
+            "󴯢",
+            "󴯣",
+            "󴯤",
+            "󴯥",
+            "󴯦",
+            "󴯧"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴯨",
+            "󴯩",
+            "󴯪",
+            "󴯫",
+            "󴯬",
+            "󴯭",
+            "󴯮",
+            "󴯯"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴯰",
+            "󴯱",
+            "󴯲",
+            "󴯳",
+            "󴯴",
+            "󴯵",
+            "󴯶",
+            "󴯷"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴯸",
+            "󴯹",
+            "󴯺",
+            "󴯻",
+            "󴯼",
+            "󴯽",
+            "󴯾",
+            "󴯿"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴰀",
+            "󴰁",
+            "󴰂",
+            "󴰃",
+            "󴰄",
+            "󴰅",
+            "󴰆",
+            "󴰇"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-pluto.png": {
+      "sha1": "274d6c8bfede6b802693df98e1dc1dd55fabb601",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴬼",
+            "󴬽",
+            "󴬾",
+            "󴬿",
+            "󴭀",
+            "󴭁",
+            "󴭂",
+            "󴭃"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴭄",
+            "󴭅",
+            "󴭆",
+            "󴭇",
+            "󴭈",
+            "󴭉",
+            "󴭊",
+            "󴭋"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴭌",
+            "󴭍",
+            "󴭎",
+            "󴭏",
+            "󴭐",
+            "󴭑",
+            "󴭒",
+            "󴭓"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴭔",
+            "󴭕",
+            "󴭖",
+            "󴭗",
+            "󴭘",
+            "󴭙",
+            "󴭚",
+            "󴭛"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴭜",
+            "󴭝",
+            "󴭞",
+            "󴭟",
+            "󴭠",
+            "󴭡",
+            "󴭢",
+            "󴭣"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-themis.png": {
+      "sha1": "fcd52ec63306e341741713c1d70a83989bdeb300",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴷇",
+            "󴷈",
+            "󴷉",
+            "󴷊",
+            "󴷋",
+            "󴷌",
+            "󴷍",
+            "󴷎"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴷏",
+            "󴷐",
+            "󴷑",
+            "󴷒",
+            "󴷓",
+            "󴷔",
+            "󴷕",
+            "󴷖"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴷗",
+            "󴷘",
+            "󴷙",
+            "󴷚",
+            "󴷛",
+            "󴷜",
+            "󴷝",
+            "󴷞"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴷟",
+            "󴷠",
+            "󴷡",
+            "󴷢",
+            "󴷣",
+            "󴷤",
+            "󴷥",
+            "󴷦"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴷧",
+            "󴷨",
+            "󴷩",
+            "󴷪",
+            "󴷫",
+            "󴷬",
+            "󴷭",
+            "󴷮"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-timber.png": {
+      "sha1": "b9fd6909e314a951a6cacf9605c6a2233f95d472",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴲀",
+            "󴲁",
+            "󴲂",
+            "󴲃",
+            "󴲄",
+            "󴲅",
+            "󴲆",
+            "󴲇"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴲈",
+            "󴲉",
+            "󴲊",
+            "󴲋",
+            "󴲌",
+            "󴲍",
+            "󴲎",
+            "󴲏"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴲐",
+            "󴲑",
+            "󴲒",
+            "󴲓",
+            "󴲔",
+            "󴲕",
+            "󴲖",
+            "󴲗"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴲘",
+            "󴲙",
+            "󴲚",
+            "󴲛",
+            "󴲜",
+            "󴲝",
+            "󴲞",
+            "󴲟"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴲠",
+            "󴲡",
+            "󴲢",
+            "󴲣",
+            "󴲤",
+            "󴲥",
+            "󴲦",
+            "󴲧"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-vulcan.png": {
+      "sha1": "be968499dbfc772afe9ae0e469955bfd7fbf8674",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 63,
+          "height": 64,
+          "advance": 64,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴲨",
+            "󴲩",
+            "󴲪",
+            "󴲫",
+            "󴲬",
+            "󴲭",
+            "󴲮",
+            "󴲯"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 63,
+          "height": 64,
+          "advance": 64,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴲰",
+            "󴲱",
+            "󴲲",
+            "󴲳",
+            "󴲴",
+            "󴲵",
+            "󴲶",
+            "󴲷"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 63,
+          "height": 64,
+          "advance": 64,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴲸",
+            "󴲹",
+            "󴲺",
+            "󴲻",
+            "󴲼",
+            "󴲽",
+            "󴲾",
+            "󴲿"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 63,
+          "height": 64,
+          "advance": 64,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴳀",
+            "󴳁",
+            "󴳂",
+            "󴳃",
+            "󴳄",
+            "󴳅",
+            "󴳆",
+            "󴳇"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 63,
+          "height": 64,
+          "advance": 64,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴳈",
+            "󴳉",
+            "󴳊",
+            "󴳋",
+            "󴳌",
+            "󴳍",
+            "󴳎",
+            "󴳏"
+          ]
+        }
+      }
+    },
+    "/wiki/towny-structures/sigils/sigil-of-zeus.png": {
+      "sha1": "a0d62f4d6d53ba4565e26cc3213654e3f378c8d2",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴰰",
+            "󴰱",
+            "󴰲",
+            "󴰳",
+            "󴰴",
+            "󴰵",
+            "󴰶",
+            "󴰷"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴰸",
+            "󴰹",
+            "󴰺",
+            "󴰻",
+            "󴰼",
+            "󴰽",
+            "󴰾",
+            "󴰿"
+          ]
+        },
+        "w128": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴱀",
+            "󴱁",
+            "󴱂",
+            "󴱃",
+            "󴱄",
+            "󴱅",
+            "󴱆",
+            "󴱇"
+          ]
+        },
+        "w96": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴱈",
+            "󴱉",
+            "󴱊",
+            "󴱋",
+            "󴱌",
+            "󴱍",
+            "󴱎",
+            "󴱏"
+          ]
+        },
+        "w64": {
+          "font": "sovereignwiki:images",
+          "width": 64,
+          "height": 64,
+          "advance": 65,
+          "chunks": 1,
+          "chunkGap": -1,
+          "rows": [
+            "󴱐",
+            "󴱑",
+            "󴱒",
+            "󴱓",
+            "󴱔",
+            "󴱕",
+            "󴱖",
+            "󴱗"
           ]
         }
       }
@@ -9033,6 +10780,11 @@
       "char": "􀀄",
       "advance": 9
     },
+    "M12 2l2 6 8 6v2l-8-2-1 5 3 2v1l-4-1-4 1v-1l3-2-1-5-8 2v-2l8-6 2-6Z": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀠",
+      "advance": 9
+    },
     "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5": {
       "font": "sovereignwiki:icons",
       "char": "􀀅",
@@ -9073,14 +10825,49 @@
       "char": "􀀌",
       "advance": 9
     },
+    "M2 17V9h8v8M10 17h8v-4h4v4M5 17h.01M15 17h.01M20 17h.01M13 11l6-6M16 5h3v3": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀡",
+      "advance": 9
+    },
+    "M2 6h12v11H2zM14 10h4l4 3v4h-8M6 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM18 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀢",
+      "advance": 9
+    },
+    "M21 14v-2l-7-3V4a2 2 0 0 0-4 0v5l-7 3v2l7-1.5V17l-2 1.5V20l4-.8 4 .8v-1.5L14 17v-4.5l7 1.5ZM3 22h18": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀣",
+      "advance": 9
+    },
+    "M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5l8 2.5Z": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀤",
+      "advance": 9
+    },
     "M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10": {
       "font": "sovereignwiki:icons",
       "char": "􀀍",
       "advance": 9
     },
+    "M3 15h18l-2 4H5l-2-4ZM5 15v-4l2-2h8l3 3v3M11 12h4M15 10l5-2M6 17h.01M10 17h.01M14 17h.01M18 17h.01": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀥",
+      "advance": 9
+    },
+    "M3 15h18l-2 4H5l-2-4ZM7 15v-4h8v4M15 12h6M6 17h.01M10 17h.01M14 17h.01M18 17h.01": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀦",
+      "advance": 9
+    },
     "M3 16l2 4h14l2-4H3ZM6 16V9h12v7M12 9V4l5 3-5 1": {
       "font": "sovereignwiki:icons",
       "char": "􀀎",
+      "advance": 9
+    },
+    "M3 16v-4l2-5h14l2 5v4H3ZM3 12h18M7 16v2M17 16v2M7 14h.01M17 14h.01": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀧",
       "advance": 9
     },
     "M3 17 17 3l4 4L7 21l-4-4ZM7 13l2 2M10 10l2 2M13 7l2 2": {
@@ -9091,6 +10878,16 @@
     "M3 8l4 4 5-7 5 7 4-4-2 11H5L3 8Z": {
       "font": "sovereignwiki:icons",
       "char": "􀀐",
+      "advance": 9
+    },
+    "M3 9h13l2-1.5h3v5h-3L16 11H3V9ZM6 11v4a3 3 0 1 0 6 0v-4M7 15h.01": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀨",
+      "advance": 9
+    },
+    "M4 20h16M6 20v-4h12v4M8 16v-4a4 4 0 0 1 8 0v4M12 8V5M12 5h9": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀩",
       "advance": 9
     },
     "M4 21V8l6-4 6 4v13M16 11h4v10M2 21h20M8 12h4M8 16h4": {
@@ -9146,6 +10943,11 @@
     "M7 12l3 3 7-7M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z": {
       "font": "sovereignwiki:icons",
       "char": "􀀟",
+      "advance": 9
+    },
+    "M7 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM5 10h14M9 17l-2 4M15 17l2 4M7 21h10M9 13.5h.01M15 13.5h.01": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀪",
       "advance": 9
     },
     "M7 3h7l5 5v13H7V3Zm7 0v5h5": {
