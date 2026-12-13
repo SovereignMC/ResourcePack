@@ -1,0 +1,14 @@
+{
+  "c17": {
+    "model": "sovereignmc:lobby_plane/c17",
+    "model_scale": 32
+  },
+  "f22": {
+    "model": "sovereignmc:lobby_plane/f22",
+    "model_scale": 16
+  },
+  "kf51": {
+    "model": "sovereignmc:lobby_plane/kf51",
+    "model_scale": 16
+  }
+}

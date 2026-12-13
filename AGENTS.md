@@ -89,6 +89,7 @@ zip is built by CI (see below).
 | `tools/generate/effects/` | Aim beam, aim marker (muzzle pointer, landing markers) and explosion particle generators. |
 | `tools/generate/gui/` | GUI skin generator, dialogue-panel generator and tablist art (`tablist.py`: TAB header wordmark/rule `sovereignmc:tab`, rank-tag font `sovereignmc:tab_small`) and `tab_servers.py` (per-server tablist icons `sovereignmc:tab_server`, U+E000-E004). |
 | `tools/generate/items/` | Flag holder texture generator. |
+| `tools/generate/lobby_planes/` | Lobby plane schematic -> single item model baker (`schems/*.schem`, `planes.json`, `tests/`). |
 | `tools/verify/` | Pack and Argentum integrity checks. |
 | `tools/render/` | Offline Minecraft text renderer and its metric reference. |
 | `tools/migrate/` | One-shot Argentum texture migration. |
@@ -488,9 +489,33 @@ the full command list.
 | `python3 tools/generate/argentum/consumable_art.py` | Reinforced (t3-t4, teal) / quantum (t5, purple) consumable icons tinted from their t1-t2 base, items and models |
 | `python3 tools/generate/argentum/machine_art.py` | Machine block tiles, item definitions and block models |
 | `python3 tools/generate/structures/previews.py` | `sovereignmc:structure_preview` strips, font and manifest (also see `tools/generate/structures/README.md` for `render.py` / `states.py`) |
+| `python3 tools/generate/lobby_planes/generate.py JAR_26_3 JAR_1_21_8 [--preview-dir DIR]` | `sovereignmc:lobby_plane/<id>` models and item definitions, `tools/generate/lobby_planes/planes.json` (see "Lobby plane models") |
 
 `tools/migrate/textures.ps1` is a one-shot, idempotent migration that moved Argentum
 textures into category folders. Do not run it for normal content work.
+
+## Lobby plane models
+
+`tools/generate/lobby_planes/` bakes each Sponge schematic in `schems/` into ONE item model so the
+lobby shows a plane as a single `item_display` instead of thousands of `block_display` entities.
+Outputs (generated, never hand-edited): `assets/sovereignmc/models/lobby_plane/<id>.json` and
+`assets/sovereignmc/items/lobby_plane/<id>.json`; item model id `sovereignmc:lobby_plane/<id>`
+(`kf51leopard.schem` -> `kf51`). `planes.json` lists each `model` and `model_scale` for the
+server's `planes.toml`.
+
+- Contract: schematic W x H x L, block (x,y,z) fills `[x,x+1]x[y,y+1]x[z,z+1]`, centre
+  C = (W/2, H/2, L/2). `model_scale` s is the smallest power of two with `max(W,H,L) * 8 / s <= 24`;
+  model coordinate = `8 + (p - C) * 16 / s` per axis (model (8,8,8) is C, the server renders with
+  scale s). Axes are the schematic's own; the server rotates the entity.
+- Blocks are baked from the client jars' blockstates and models (variants, multipart, rotations
+  matched by baked vertices, `uvlock`, element rotation); faces against a neighbouring full opaque
+  cube are culled; tint is dropped. Every texture must be `minecraft:block/...` and exist in every
+  jar passed on the command line (the first jar supplies geometry; pass 26.3 first, then 1.21.8);
+  the generator exits non-zero otherwise. Chests and signs use plank/obsidian stand-ins; other
+  block-entity blocks are skipped and listed. `iron_chain` (renamed from `chain` in 26.x) and hanging
+  signs are skipped for the same cross-version reason.
+- Tests: `python3 -m unittest discover -s tools/generate/lobby_planes/tests` (needs the two jars;
+  override paths with `LOBBY_PLANES_JARS=a.jar:b.jar`). Jars are never committed.
 
 ## Rendering text offline
 
