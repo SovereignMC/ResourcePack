@@ -90,6 +90,11 @@ jobs:
             color_quantization_target = 'none'
             skip_alpha_optimizations = true
 
+            # Practice gun picker previews: same pinned-advance tiles (tools/generate/guns/previews.py).
+            ['assets/sovereignmc/textures/font/gun_preview/*.png']
+            color_quantization_target = 'none'
+            skip_alpha_optimizations = true
+
             # Tablist header art: split glyphs are joined by pinning an alpha-1 texel in the
             # left cell's last column (it sets the advance), and the wordmark is 2x art that
             # quantization visibly bands. Keep them lossless.
