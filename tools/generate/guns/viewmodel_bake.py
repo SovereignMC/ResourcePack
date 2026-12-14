@@ -117,14 +117,14 @@ def _frames(anim):
     return [min(anim.length, i / TPS) for i in range(n)], False
 
 
-def slot_plan(model):
+def slot_plan(model, animations=ANIMATIONS):
     """Per animation slot: (source Animation or None, sample times, loop, hidden).
 
     "reload" is the gun's full sequence (script "reload_empty" if present, else "reload")
     resampled to RELOAD_TICKS frames (ticks + 1, t_i = min(L, i * L / ticks), one-shot);
     "scoped" is synthetic: one looping frame with every bone hidden (sniper scope overlay)."""
     plan = {}
-    for name in ANIMATIONS:
+    for name in animations:
         if name == "reload":
             src = model.anims.get("reload_empty") or model.anims.get("reload")
             if src is None:
@@ -145,7 +145,11 @@ def slot_plan(model):
     return plan
 
 
-def bake(model, pack_dir: Path, item_name: str):
+def bake(model, pack_dir: Path, item_name: str, *, animations=ANIMATIONS, texture_id=None,
+         particle_id=None, texture_path=None, model_path=None, contracts=True):
+    """Bake `model`. Defaults are the gun layout (weapons namespace, SovereignGuns contracts).
+    Other items (fishing rods) pass their own animation slot table, resource ids and output
+    paths, and contracts=False (no objmc_animations.json / arm slots / feather.json writes)."""
     from gunlib import Xf
 
     gun_tex = model.texture.convert("RGBA")
@@ -206,7 +210,7 @@ def bake(model, pack_dir: Path, item_name: str):
     rest_inv = [_inv(model.bone_xf(g, None, 0.0)) for g in bones]
     table = []
     frames = []   # per global frame: list of 12-tuples per bone
-    for name, (a, times, loop, hidden) in slot_plan(model).items():
+    for name, (a, times, loop, hidden) in slot_plan(model, animations).items():
         if not times:
             table.append((0, 0, 0))
             continue
@@ -248,7 +252,7 @@ def bake(model, pack_dir: Path, item_name: str):
     px[1, 0] = (WIDTH >> 8, WIDTH & 255, tex_h >> 8, tex_h & 255)
     px[2, 0] = ((nverts >> 16) & 255, (nverts >> 8) & 255, nverts & 255, nb)
     px[3, 0] = (row_tex >> 8, row_tex & 255, row_vert >> 8, row_vert & 255)
-    px[4, 0] = (row_frame >> 8, row_frame & 255, len(ANIMATIONS), 255)
+    px[4, 0] = (row_frame >> 8, row_frame & 255, len(animations), 255)
     for i, (start, n, loop) in enumerate(table):
         px[8 + i, 0] = (start >> 8, start & 255, n, 254 | loop)   # alpha >= 254 keeps it opaque-ish
 
@@ -288,10 +292,10 @@ def bake(model, pack_dir: Path, item_name: str):
                 put(row_frame, i, _fixed(val))
                 i += 1
 
-    tex_id = f"weapons:item/objmc/{model.id}"
+    tex_id = texture_id or f"weapons:item/objmc/{model.id}"
     model_json = {
         "credit": "SovereignMC tools/generate/guns/viewmodel_bake.py (objmc-derived, MIT)",
-        "textures": {"0": tex_id, "particle": f"weapons:item/gun/{model.id}"},
+        "textures": {"0": tex_id, "particle": particle_id or f"weapons:item/gun/{model.id}"},
         "elements": elements,
         "display": {
             "firstperson_righthand": {
@@ -301,15 +305,16 @@ def bake(model, pack_dir: Path, item_name: str):
             },
         },
     }
-    tex_path = pack_dir / "assets" / "weapons" / "textures" / "item" / "objmc" / f"{model.id}.png"
+    tex_path = texture_path or pack_dir / "assets" / "weapons" / "textures" / "item" / "objmc" / f"{model.id}.png"
     tex_path.parent.mkdir(parents=True, exist_ok=True)
     out.save(tex_path, optimize=True)
-    mdl_path = pack_dir / "assets" / "weapons" / "models" / "item" / "objmc" / f"{model.id}.json"
+    mdl_path = model_path or pack_dir / "assets" / "weapons" / "models" / "item" / "objmc" / f"{model.id}.json"
     mdl_path.parent.mkdir(parents=True, exist_ok=True)
     mdl_path.write_text(json.dumps(model_json, separators=(",", ":")) + "\n")
-    _write_anim_table(model, pack_dir)
-    _write_arm_slots(slots, pack_dir)
-    _patch_feather(pack_dir, item_name, f"weapons:item/objmc/{model.id}", len(slots["slots"]))
+    if contracts:
+        _write_anim_table(model, pack_dir)
+        _write_arm_slots(slots, pack_dir)
+        _patch_feather(pack_dir, item_name, f"weapons:item/objmc/{model.id}", len(slots["slots"]))
     checks = _selftest_uv(model)
     print(f"[{model.id}] viewmodel: {nfaces} quads ({nfaces - n_arm} gun + {n_arm} arm), {nb} bones, "
           f"{len(frames)} frames, texture {WIDTH}x{height} -> {tex_path.relative_to(pack_dir)}; "

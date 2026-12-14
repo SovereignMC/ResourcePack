@@ -10,3 +10,6 @@ __pycache__/
 
 # gun generator offline renders
 tools/generate/guns/preview/
+
+# fishing rod baker offline renders
+tools/generate/fishing/preview/

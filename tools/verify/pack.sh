@@ -58,7 +58,7 @@ MODEL_REF_WARNLIST=(
 # Texture category subfolders (keep in sync with README.md). A ref into any other
 # subfolder is a hard failure so new categories are added deliberately.
 declare -A TEXTURE_CATEGORIES=(
-    [item]='sigils metallurgy dust components consumables ui tools'
+    [item]='sigils metallurgy dust components consumables ui tools fish'
     [block]='machines basic_machines capacitors crates supply'
 )
 

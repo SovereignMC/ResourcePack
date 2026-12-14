@@ -78,6 +78,11 @@ jobs:
             color_quantization_target = 'none'
             skip_alpha_optimizations = true
 
+            # Fishing rod viewmodels: same sgvm data textures (tools/generate/fishing/rod_bake.py).
+            ['assets/argentum/textures/item/tools/rod/sgvm/*.png']
+            color_quantization_target = 'none'
+            skip_alpha_optimizations = true
+
             # /ts style preview tiles: each tile's last column holds a near-transparent
             # texel that pins the glyph advance. Quantization drops it, the line gets
             # narrower and the client re-centres it (rows of the montage slide sideways).

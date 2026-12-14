@@ -1,0 +1,153 @@
+# Fishing rod viewmodels for tools/generate/fishing/rod_bake.py.
+#
+# A rod is modelled and animated in Blockbench (`source`, a .bbmodel outside bbmodels/ so
+# BetterModel never sees it), then baked for the gun core shader (sgvm, see
+# tools/generate/guns/viewmodel_bake.py). BetterModel is not involved: the first-person rod
+# and the player's skinned arms are drawn by the item shader, driven by the item's tint.
+# Every number the baker uses is in this file.
+
+bake:
+  # Animation slot order. This is the contract with the plugin: control tint
+  # C = slot * 160 + start game tick. 12 slots at most (11-bit control).
+  animations: [equip, unequip, idle, cast, bite, reel, catch]
+  # The shader plays slot 2 when the requested slot is empty, and the item's default tint
+  # plays it too, so slot 2 must be the rod's resting animation.
+  default_animation: idle
+  sample_rate: 20              # frames per second (one per game tick; the shader assumes 20)
+  max_frames: 140              # shader time window (dt >= 150 reads as "not started")
+  texture_size: 128            # size of the repainted rod texture (item model + viewmodel)
+  hip_grip: [3.2, -4.8, -8.5]  # camera-space px of the grip point at rest (camera at 0, looking -Z)
+  hip_yaw: 6.0                 # rest yaw about +Y, degrees (tip toward the screen centre)
+  arm_reach_warn: 11.0         # warn when a hand target is further than this from its shoulder
+
+output:
+  namespace: argentum
+  item_dir: ""                                 # assets/<ns>/items/<item_dir>/<id>.json, item_model <ns>:<id>
+  item_texture_dir: item/tools/rod             # third person / GUI texture
+  item_model_dir: item/tools/rod               # third person / GUI model
+  viewmodel_texture_dir: item/tools/rod/sgvm   # shader data texture (lossless, see squash-release.yml)
+  viewmodel_model_dir: item/tools/rod/sgvm
+  animation_table: tools/generate/fishing/rod_animations.json   # frames/loop/length per rod, for the plugin
+  hand_animation_on_swap: false                # no re-equip bob when the plugin rewrites the tint
+
+# Gunlib materials for the repaint. The colour of every cube is sampled from the bbmodel
+# texture (mean of its north face, else its first face); the first rule whose `match` is a
+# substring of the cube name gives the surface kind and noise/edge/wear.
+materials:
+  default: {kind: metal, noise: 0.04, edge: -0.16, wear: 0.15}
+  rules:
+    - {match: cork, kind: wood, noise: 0.06, edge: -0.12, wear: 0.0}
+    - {match: blank, kind: polymer, noise: 0.03, edge: -0.12, wear: 0.0}
+    - {match: wrap, kind: cloth, noise: 0.05, edge: -0.1, wear: 0.0}
+    - {match: line, kind: cloth, noise: 0.04, edge: -0.08, wear: 0.0}
+    - {match: gem, kind: glass, noise: 0.0, edge: 0.0, wear: 0.0}
+
+# Shared rod settings, deep-merged under every entry of `rods` (dicts merge key by key,
+# lists and scalars replace). Each rod only lists what differs: id, name and, when the
+# model moves the fore grip or the crank knob, its `points` / `hands`. `source` defaults to
+# tools/art/fishing/<id>.bbmodel. Every rod bbmodel keeps the t1 rig: root bone `rod` with
+# the grip at the origin and the blank along -Z, a `crank` bone, animations idle/cast/bite/
+# reel/catch.
+defaults:
+  item_model_scale: 0.85    # vanilla item model elements must fit -16..32 (rod is ~50 px long)
+  root_bone: rod            # this bbmodel bone becomes the held item bone (gunlib `gun`)
+  # The root bone's pose at this animation/time is the rest pose; its keys become offsets.
+  rest_from: {animation: idle, time: 0.0}
+  # Bones whose subtree is mirrored across x (the Blockbench crank is on the right; the
+  # left hand cranks, so the baked reel is a left-hand retrieve).
+  mirror_x: [crank]
+  points:                   # bbmodel space (before the hip placement)
+    grip: [0.0, 0.0, 0.0]          # right hand
+    support: [0.0, 0.0, -9.5]      # left hand at rest: the fore grip
+  hands:                    # per animation, per side: [time, target]; target = grip | support |
+    cast:                   #   (the left hand lets go for the overhead whip, below the view)
+      left:
+        - [0.0, support]
+        - [0.12, [-6.0, -15.0, -9.0]]
+        - [0.7, [-6.0, -15.0, -9.0]]
+        - [0.9, support]
+    equip:
+      left:
+        - [0.0, [-6.0, -15.0, -9.0]]
+        - [0.25, [-6.0, -15.0, -9.0]]
+        - [0.4, support]
+    unequip:
+      left:
+        - [0.0, support]
+        - [0.15, [-6.0, -15.0, -9.0]]
+        - [0.3, [-6.0, -15.0, -9.0]]
+    reel:                   #   {bone: <name>, point: [x, y, z] in bbmodel space} | [x, y, z] camera px
+      left:
+        - [0.0, {bone: crank, point: [-1.95, -0.95, -6.3]}]
+        - [1.0, {bone: crank, point: [-1.95, -0.95, -6.3]}]
+    catch:
+      left:
+        - [0.0, support]
+        - [0.15, {bone: crank, point: [-1.95, -0.95, -6.3]}]
+        - [0.65, {bone: crank, point: [-1.95, -0.95, -6.3]}]
+        - [0.8, support]
+  poles:                    # elbow direction per animation/side (camera space)
+    reel: {left: [-0.8, -1.0, 0.2]}
+  # Animations that are not in the bbmodel. keys: bone -> [[time, rot, pos], ...] offsets
+  # from rest (degrees / px), linear between keys.
+  extra_animations:
+    equip:
+      length: 0.4
+      loop: once
+      keys:
+        rod:
+          - [0.0, [-55, 0, 0], [0, -9, 4]]
+          - [0.25, [6, 0, 0], [0, 0.5, 0]]
+          - [0.4, [0, 0, 0], [0, 0, 0]]
+    unequip:
+      length: 0.3
+      loop: once
+      keys:
+        rod:
+          - [0.0, [0, 0, 0], [0, 0, 0]]
+          - [0.3, [-55, 0, 0], [0, -9, 4]]
+  # Third-person / GUI display overrides (vanilla item display transforms), merged over the
+  # gun defaults (gunlib.default_display, scaled to the rod length). Example:
+  #   gui: {rotation: [90, -45, 90], translation: [0, 0, 0], scale: [0.34, 0.34, 0.34]}
+  display: {}
+
+rods:
+  - id: argentum_rod_t1
+    name: Argentum Rod
+    source: tools/art/fishing/argentum_rod_t1.bbmodel
+  - {id: anchor_n_chain, name: "Anchor n' Chain"}
+  - {id: evil_pitchfork, name: "Evil Pitchfork", item_model_scale: 0.78}
+  - {id: north_pole, name: "North Pole"}
+  - {id: celestial_rod, name: "Celestial Rod"}
+  - {id: scarlet_spincaster_rod, name: "Scarlet Spincaster Rod"}
+  - {id: titanium_rod, name: "Titanium Rod"}
+  - {id: rod_of_time, name: "Rod Of Time"}
+  - {id: marrow_rod, name: "Marrow Rod"}
+  - {id: dead_mans_rod, name: "Dead Man's Rod"}
+  - {id: cupids_embrace, name: "Cupid's Embrace"}
+  - {id: krampuss_rod, name: "Krampus's Rod", item_model_scale: 0.8}
+  - {id: vineweaver_rod, name: "Vineweaver Rod"}
+  - {id: elder_mossripper, name: "Elder Mossripper", item_model_scale: 0.8}
+  - {id: gardenkeeper_rod, name: "Gardenkeeper Rod"}
+  - {id: toxic_spire_rod, name: "Toxic Spire Rod", item_model_scale: 0.8}
+  - {id: toxinburst_rod, name: "Toxinburst Rod"}
+  - {id: necrotic_rod, name: "Necrotic Rod"}
+  - {id: riptide_rod, name: "Riptide Rod"}
+  - {id: tidemourner, name: "Tidemourner"}
+  - {id: seasons_rod, name: "Seasons Rod"}
+  - {id: lucid_rod, name: "Lucid Rod"}
+  - {id: spiritbinder, name: "Spiritbinder"}
+  - {id: requiem, name: "Requiem", item_model_scale: 0.8}
+  - {id: rod_of_the_eternal_king, name: "Rod of the Eternal King"}
+  - {id: rod_of_the_forgotten_fang, name: "Rod of the Forgotten Fang", item_model_scale: 0.8}
+  - {id: dutchmans_rod, name: "Dutchman's Rod"}
+  - {id: omniscient_spinecaster, name: "Omniscient Spinecaster", item_model_scale: 0.8}
+  - {id: precision_rod, name: "Precision Rod"}
+  - {id: resourceful_rod, name: "Resourceful Rod"}
+  - {id: sand_castle_caster, name: "Sand Castle Caster"}
+  - {id: wisdom_rod, name: "Wisdom Rod"}
+  - {id: voyager_rod, name: "Voyager Rod"}
+  - {id: the_lost_rod, name: "The Lost Rod"}
+  - {id: terrotrapper, name: "Terrotrapper"}
+  - {id: cusk_purger, name: "Cusk Purger"}
+  - {id: abaias_spite, name: "Abaia's Spite"}

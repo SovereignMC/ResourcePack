@@ -1,0 +1,2037 @@
+{
+  "abaias_spite": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "anchor_n_chain": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "argentum_rod_t1": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "celestial_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "cupids_embrace": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "cusk_purger": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "dead_mans_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "dutchmans_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "elder_mossripper": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "evil_pitchfork": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "gardenkeeper_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "krampuss_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "lucid_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "marrow_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "necrotic_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "north_pole": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "omniscient_spinecaster": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "precision_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "requiem": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "resourceful_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "riptide_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "rod_of_the_eternal_king": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "rod_of_the_forgotten_fang": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "rod_of_time": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "sand_castle_caster": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "scarlet_spincaster_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "seasons_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "spiritbinder": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "terrotrapper": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "the_lost_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "tidemourner": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "titanium_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "toxic_spire_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "toxinburst_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "vineweaver_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "voyager_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "wisdom_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  }
+}
