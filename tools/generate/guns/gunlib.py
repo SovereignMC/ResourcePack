@@ -1402,7 +1402,8 @@ def _collect_polys(model: GunModel, anim, t, only_gun=False, include_arms=True, 
 
 
 def _draw(polys, proj, size, bg=(46, 50, 58), cull_back=True, view_dir=None):
-    img = Image.new("RGB", size, bg)
+    """bg is RGB (opaque) or RGBA (e.g. (0, 0, 0, 0) for a transparent background)."""
+    img = Image.new("RGBA" if len(bg) == 4 else "RGB", size, bg)
     dr = ImageDraw.Draw(img)
     items = []
     for pts, n, col, emissive in polys:
@@ -1420,7 +1421,7 @@ def _draw(polys, proj, size, bg=(46, 50, 58), cull_back=True, view_dir=None):
     return img
 
 
-def render_ortho(model: GunModel, view="side", px=40, anim=None, t=0.0, only_gun=True):
+def render_ortho(model: GunModel, view="side", px=40, anim=None, t=0.0, only_gun=True, bg=(46, 50, 58)):
     polys = _collect_polys(model, anim, t, only_gun=only_gun, gun_local=True)
     pts = [p for poly in polys for p in poly[0]]
     axes = {"side": (2, 1, 0, -1), "side_left": (2, 1, 0, 1), "top": (2, 0, 1, 1), "front": (0, 1, 2, -1)}
@@ -1446,7 +1447,7 @@ def render_ortho(model: GunModel, view="side", px=40, anim=None, t=0.0, only_gun
         def proj(p):  # noqa: F811 - looking from the muzzle (-Z) toward +Z
             return ((max(q[0] for q in pts) - p[0]) * px + 20, (y1 - p[1]) * px + 20, p[2])
         w = int((max(q[0] for q in pts) - min(q[0] for q in pts)) * px) + 40
-    return _draw(polys, proj, (max(w, 60), max(h, 60)), cull_back=True, view_dir=lambda _pts: v_mul(vd, -1))
+    return _draw(polys, proj, (max(w, 60), max(h, 60)), bg=bg, cull_back=True, view_dir=lambda _pts: v_mul(vd, -1))
 
 
 def _clip_near(pts, near):

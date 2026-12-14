@@ -19,6 +19,23 @@ Each script writes:
 
 Do not hand-edit the outputs; change the script and re-run it.
 
+## Gun preview font
+
+`python3 tools/generate/guns/previews.py [--pack-dir .] [--check] [--no-copy]` renders the gun-local side view
+(`gunlib.render_ortho(model, "side", bg=(0, 0, 0, 0))`, muzzle to the right, transparent, supersampled) of all 9 guns
+and writes the `sovereignmc:gun_preview` font for the SovereignPractice gun picker. It loads each gun script with
+`GunModel.write` replaced by an in-memory capture, so none of the gun outputs above are rewritten.
+
+- Images: thumb 96x36, hero 240x90 (one tile column each, 9 px tall tiles, ascent 7, advance pinned like
+  `structures/previews.py`). PNGs: `assets/sovereignmc/textures/font/gun_preview/<id>_{thumb,hero}.png`; font:
+  `assets/sovereignmc/font/gun_preview.json`.
+- Codepoints (gun index = order ak47, m14, g3, ppsh41, uzi, m3, dragunov, ssg69, remington700; slots reserved even
+  for empty tiles, `tile` = row index): thumb `U+E000 + gun*0x10 + tile`, hero `U+E200 + gun*0x20 + tile`.
+- Manifest `tools/generate/guns/gun_preview_manifest.json` (`version` 1; per gun `thumb` / `hero` lists of
+  `{glyph, x, y, width, height}` for the non-empty tiles) is copied to
+  `../SovereignPractice/src/main/resources/gun_preview_manifest.json` when that directory exists (`--no-copy` skips,
+  `--practice-dir` overrides). `--check` exits 1 when the committed output is stale. Re-run after changing a gun model.
+
 ## Space and scale
 
 - 1 unit = 1 px = 1/16 block. **Scale: 1 px = 55 mm** of the real gun (AK-47 880 mm → 16 px).

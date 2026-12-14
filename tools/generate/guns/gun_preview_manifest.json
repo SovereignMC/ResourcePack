@@ -1,0 +1,929 @@
+{
+  "version": 1,
+  "font": "sovereignmc:gun_preview",
+  "thumb": {
+    "width": 96,
+    "height": 36
+  },
+  "hero": {
+    "width": 240,
+    "height": 90
+  },
+  "guns": {
+    "ak47": {
+      "thumb": [
+        {
+          "glyph": "\ue000",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue001",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue002",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue003",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue200",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue201",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue202",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue203",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue204",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue205",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue206",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue207",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue208",
+          "x": 0,
+          "y": 72,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue209",
+          "x": 0,
+          "y": 81,
+          "width": 240,
+          "height": 9
+        }
+      ]
+    },
+    "m14": {
+      "thumb": [
+        {
+          "glyph": "\ue010",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue011",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue012",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue013",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue220",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue221",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue222",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue223",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue224",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue225",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue226",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue227",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue228",
+          "x": 0,
+          "y": 72,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue229",
+          "x": 0,
+          "y": 81,
+          "width": 240,
+          "height": 9
+        }
+      ]
+    },
+    "g3": {
+      "thumb": [
+        {
+          "glyph": "\ue020",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue021",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue022",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue023",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue240",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue241",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue242",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue243",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue244",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue245",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue246",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue247",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue248",
+          "x": 0,
+          "y": 72,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue249",
+          "x": 0,
+          "y": 81,
+          "width": 240,
+          "height": 9
+        }
+      ]
+    },
+    "ppsh41": {
+      "thumb": [
+        {
+          "glyph": "\ue030",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue031",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue032",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue033",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue260",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue261",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue262",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue263",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue264",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue265",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue266",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue267",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue268",
+          "x": 0,
+          "y": 72,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue269",
+          "x": 0,
+          "y": 81,
+          "width": 240,
+          "height": 9
+        }
+      ]
+    },
+    "uzi": {
+      "thumb": [
+        {
+          "glyph": "\ue040",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue041",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue042",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue043",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue280",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue281",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue282",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue283",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue284",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue285",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue286",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue287",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue288",
+          "x": 0,
+          "y": 72,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue289",
+          "x": 0,
+          "y": 81,
+          "width": 240,
+          "height": 9
+        }
+      ]
+    },
+    "m3": {
+      "thumb": [
+        {
+          "glyph": "\ue050",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue051",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue052",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue053",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue2a0",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2a1",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2a2",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2a3",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2a4",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2a5",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2a6",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2a7",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2a8",
+          "x": 0,
+          "y": 72,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2a9",
+          "x": 0,
+          "y": 81,
+          "width": 240,
+          "height": 9
+        }
+      ]
+    },
+    "dragunov": {
+      "thumb": [
+        {
+          "glyph": "\ue060",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue061",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue062",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue063",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue2c0",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2c1",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2c2",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2c3",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2c4",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2c5",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2c6",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2c7",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2c8",
+          "x": 0,
+          "y": 72,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2c9",
+          "x": 0,
+          "y": 81,
+          "width": 240,
+          "height": 9
+        }
+      ]
+    },
+    "ssg69": {
+      "thumb": [
+        {
+          "glyph": "\ue070",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue071",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue072",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue073",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue2e0",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2e1",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2e2",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2e3",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2e4",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2e5",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2e6",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2e7",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2e8",
+          "x": 0,
+          "y": 72,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue2e9",
+          "x": 0,
+          "y": 81,
+          "width": 240,
+          "height": 9
+        }
+      ]
+    },
+    "remington700": {
+      "thumb": [
+        {
+          "glyph": "\ue080",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue081",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue082",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue083",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue301",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue302",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue303",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue304",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue305",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue306",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue307",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        }
+      ]
+    }
+  }
+}
