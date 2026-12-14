@@ -16,8 +16,14 @@ bake:
   sample_rate: 20              # frames per second (one per game tick; the shader assumes 20)
   max_frames: 140              # shader time window (dt >= 150 reads as "not started")
   texture_size: 128            # size of the repainted rod texture (item model + viewmodel)
-  hip_grip: [3.2, -4.8, -8.5]  # camera-space px of the grip point at rest (camera at 0, looking -Z)
-  hip_yaw: 6.0                 # rest yaw about +Y, degrees (tip toward the screen centre)
+  # First-person placement (viewmodel only; the item model keeps the modelled size). The rod
+  # points almost straight into the screen, so its on-screen length is set mostly by where the
+  # tip ends: the scale, a slightly lower pitch and a smaller inward yaw keep the tip below and
+  # right of the crosshair. Before 2026-12: grip [3.2, -4.8, -8.5], yaw 6, pitch 0, scale 1.
+  hip_grip: [3.6, -5.0, -9.5]  # camera-space px of the grip point at rest (camera at 0, looking -Z)
+  hip_yaw: 3.0                 # rest yaw about +Y, degrees (tip toward the screen centre)
+  hip_pitch: -4.0              # added to the idle pitch of the root bone, degrees (- = tip lower)
+  viewmodel_scale: 0.78        # uniform scale of the rod about the grip (arms are not scaled)
   arm_reach_warn: 11.0         # warn when a hand target is further than this from its shoulder
 
 output:

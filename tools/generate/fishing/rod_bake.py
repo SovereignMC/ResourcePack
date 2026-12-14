@@ -210,7 +210,11 @@ def build(rod, cfg):
             rest = _sample(chans[(root, "rotation")], float(rf["time"]))
 
     offset = m.place_gun(v_sub(tuple(bake["hip_grip"]), m.points["grip"]))
-    m.gun.rotation = (rest[0], float(bake["hip_yaw"]) + rest[1], rest[2])
+    # first-person placement: the rest pose is the idle root rotation plus hip_pitch/hip_yaw,
+    # and the whole rod is scaled about the grip by viewmodel_scale (first person only: the
+    # item model and its texture keep the modelled size, the arms keep theirs)
+    m.gun.rotation = (rest[0] + float(bake.get("hip_pitch", 0.0)), float(bake["hip_yaw"]) + rest[1], rest[2])
+    m.gun.scale = float(bake.get("viewmodel_scale", 1.0))
 
     def placed(p):
         return v_add(tuple(float(c) for c in p), offset)

@@ -152,9 +152,12 @@ class Xf:
         return Xf(m_mul(self.r, inner.r), v_add(m_vec(self.r, inner.t), self.t))
 
     @staticmethod
-    def pivot(origin, rot_deg, offset=(0.0, 0.0, 0.0)) -> "Xf":
-        """T(origin + offset) * R * T(-origin)."""
+    def pivot(origin, rot_deg, offset=(0.0, 0.0, 0.0), scale=1.0) -> "Xf":
+        """T(origin + offset) * R * S * T(-origin) (S: uniform scale, 1 for every bone but a
+        scaled viewmodel root)."""
         r = euler_zyx(rot_deg)
+        if scale != 1.0:
+            r = [[v * scale for v in row] for row in r]
         t = v_add(v_sub(origin, m_vec(r, origin)), offset)
         return Xf(r, t)
 
@@ -301,6 +304,7 @@ class Group:
     parent: "Group | None" = None
     rotation: tuple = (0.0, 0.0, 0.0)   # TRUE rest rotation (degrees)
     hidden: bool = False                # scale 0 in every animation that does not key its scale
+    scale: float = 1.0                  # rest uniform scale about origin (viewmodel only, not the item model)
     uuid: str = field(default_factory=_uid)
     children: list = field(default_factory=list)   # Groups and Cubes, in outliner order
 
@@ -606,7 +610,7 @@ class GunModel:
         i3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
 
         def term(r):
-            m = euler_zyx(r)
+            m = [[v * self.gun.scale for v in row] for row in euler_zyx(r)]
             return m_vec([[i3[a][b] - m[a][b] for b in range(3)] for a in range(3)], d)
 
         rest_term = term(rest)
@@ -714,7 +718,7 @@ class GunModel:
             rot, pos, _ = anim.offsets(b.name, t) if anim else ((0, 0, 0), (0, 0, 0), (1, 1, 1))
             base = (0.0, 0.0, 0.0) if (gun_local and b is self.gun) else b.rotation
             total = tuple(base[i] + rot[i] for i in range(3))
-            xf = xf.then(Xf.pivot(b.origin, total, pos))
+            xf = xf.then(Xf.pivot(b.origin, total, pos, 1.0 if gun_local else b.scale))
         return xf
 
     def bone_scale(self, g: Group, anim, t):
@@ -1392,7 +1396,7 @@ def _collect_polys(model: GunModel, anim, t, only_gun=False, include_arms=True, 
         for f, idx in FACE_CORNERS.items():
             if f in c.faces_off:
                 continue
-            n = m_vec(full.r, FACE_NORMALS[f])
+            n = v_norm(m_vec(full.r, FACE_NORMALS[f]))
             pts = [corners[i] for i in idx]
             col = _face_color(model, c, f)
             if c.material == "skin":

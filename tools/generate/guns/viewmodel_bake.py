@@ -84,9 +84,13 @@ def _u16(v):
 
 
 def _inv(xf):
-    """Inverse of a rigid Xf (rotation part orthonormal)."""
+    """Inverse of a rigid Xf, or of one whose linear part is a rotation times a uniform scale
+    (a scaled viewmodel root, see gunlib.Group.scale)."""
     from gunlib import Xf, m_t, m_vec
+    k = sum(v * v for v in xf.r[0])   # scale squared
     rt = m_t(xf.r)
+    if abs(k - 1.0) > 1e-9:
+        rt = [[v / k for v in row] for row in rt]
     t = m_vec(rt, xf.t)
     return Xf(rt, (-t[0], -t[1], -t[2]))
 

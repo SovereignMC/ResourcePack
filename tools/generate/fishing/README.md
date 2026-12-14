@@ -43,8 +43,34 @@ z = -46.5 need 0.8 to stay inside the vanilla -16..32 element bounds). `source` 
 
 The 36 craftable proposal rods (`anchor_n_chain` ... `requiem`) were made by loading
 `argentum_rod_t1.bbmodel` in Blockbench and reshaping it, so every bbmodel keeps the root bone
-`rod` (grip at the origin, blank along -Z), the `blank_a/b/c`, `reel`, `spool` and `crank`
-bones, the fore grip at z -10.5..-8.5, the crank knob at x 1.95 and the five animations. Keep
+`rod` (grip at the origin, blank along -Z), the bend chain, the `reel`, `spool` and `crank`
+bones, the fore grip at z -10.5..-8.5, the crank knob at x 1.95 and the five animations.
+
+Bend rig: the blank flexes through a chain of nested groups inside `rod`, each pivoting on the
+rod axis (x = y = 0) at the start of its segment, with zero rest rotation:
+`bend_1` (z -10.5, end of the fore grip: `blank_1` and the first two guides/wraps) >
+`bend_2` (z -21: `wrap_ferrule`, `blank_2`, guides 3-4) > `bend_3` (z -33: `wrap_ferrule_2`,
+`blank_3`, guides 5-6 and the decorations on that section) > `bend_4` (z -45, the end of
+`blank_3`: every cube reaching past z -44.85, i.e. the tip top and the tip ornament). The joints
+sit on the existing cube boundaries because a cube belongs to one bone; never split a blank
+cube for a joint. Decorations follow the segment they sit on (celestial_rod's orbit rings and
+north_pole's snow cap are in `bend_1`). The bend keys are x rotations: `cast` loads the blank
+backward in the back swing, bends the tip back while the rod whips forward, springs past
+straight and settles (outer joints lag the inner ones by up to 0.035 s); `reel` holds a light
+tip-down bend with a small wobble; `bite` twitches the tip down twice; `catch` starts from the
+`reel` bend. Every joint is keyed in Blockbench; the baker treats them like any other bone
+(nested groups and keyframes on non-root bones were already supported), so the only cost is
+one more bone matrix (12 texels) per frame. The keys are identical on every rod (the blank
+sections are the same length on all of them); to retune them, change them in one rod and
+repeat the change on the others with a Blockbench script.
+
+First-person placement is set in `bake:` and applies to the viewmodel only (the item model
+and its texture keep the modelled size): `hip_grip` (camera-space grip point), `hip_yaw`,
+`hip_pitch` (added to the idle pitch of `rod`) and `viewmodel_scale` (uniform scale of the
+whole rod about the grip; the arms are not scaled, and hand targets on the rod scale with it).
+The rod points almost straight into the screen, so a steeper pitch only lifts the tip toward
+the top of the screen; it reads shorter when the tip ends lower and further from the screen
+centre. Keep
 that when editing one: moving the fore grip or the knob needs that rod's own `points` /
 `hands` in `rods.yml`. Name cubes for the material rules (`cork`, `blank`, `wrap`, `line`,
 `gem`) and paint each cube one flat colour: the baker only reads the mean colour of a cube's
