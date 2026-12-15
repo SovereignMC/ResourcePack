@@ -1,0 +1,13 @@
+{"providers":[
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/porthole.png","ascent":-12,"height":20,"chars":["\ue000\ue001\ue002"]},
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/fish.png","ascent":-18,"height":7,"chars":["\ue010\ue011\ue012\ue013\ue014\ue015\ue016\ue017"]},
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/w2.png","ascent":-14,"height":16,"chars":["\ue020\ue021\ue031"]},
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/mesh1.png","ascent":-14,"height":16,"chars":["\ue030"]},
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/mesh4.png","ascent":-14,"height":16,"chars":["\ue032"]},
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/mesh8.png","ascent":-14,"height":16,"chars":["\ue033"]},
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/icons.png","ascent":-14,"height":16,"chars":["\ue050\ue051\ue052\ue060\ue061\ue062\ue063\ue064\ue065\ue066\ue067\ue068\ue069\ue06a\ue034"]},
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/mesh32.png","ascent":-14,"height":16,"chars":["\ue035"]},
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/mesh64.png","ascent":-14,"height":16,"chars":["\ue036"]},
+{"type":"bitmap","file":"sovereignmc:font/fishing/reel/bubble.png","ascent":-14,"height":3,"chars":["\ue040"]},
+{"type":"space","advances":{"\ue701":1024,"\ue741":-1024,"\ue702":2048,"\ue742":-2048,"\ue703":3072,"\ue743":-3072,"\ue704":4096,"\ue744":-4096,"\ue705":5120,"\ue745":-5120,"\ue706":6144,"\ue746":-6144,"\ue707":7168,"\ue747":-7168,"\ue708":8192,"\ue748":-8192,"\ue709":9216,"\ue749":-9216,"\ue70a":10240,"\ue74a":-10240,"\ue70b":11264,"\ue74b":-11264,"\ue70c":12288,"\ue74c":-12288,"\ue70d":13312,"\ue74d":-13312,"\ue70e":14336,"\ue74e":-14336,"\ue70f":15360,"\ue74f":-15360}}
+]}

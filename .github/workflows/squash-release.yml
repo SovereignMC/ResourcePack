@@ -108,6 +108,12 @@ jobs:
             color_quantization_target = 'none'
             skip_alpha_optimizations = true
 
+            # Fishing reel HUD glyphs ("Tide Window"): every cell pins its advance with an alpha-1
+            # texel and the net mesh uses alpha 140. Keep them lossless.
+            ['assets/sovereignmc/textures/font/fishing/reel/*.png']
+            color_quantization_target = 'none'
+            skip_alpha_optimizations = true
+
             # Version overlays (pack.mcmeta "overlays"): PackSquash only knows the root
             # assets/ tree and silently drops overlay directories, which shipped the
             # 1.21.9+ menu blur to 1.21.7-1.21.8. Copy every overlay file as-is.

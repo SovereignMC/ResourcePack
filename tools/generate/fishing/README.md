@@ -1,12 +1,13 @@
 # Fishing generators
 
-Both scripts read every value from YAML; edit the config, not the code. They need
+The sprite scripts read every value from YAML; edit the config, not the code. They need
 `python3` with Pillow and PyYAML (`pip install pillow pyyaml`).
 
 | Command | Config | Writes |
 |---|---|---|
 | `python3 tools/generate/fishing/fish_sprites.py [--sheet ignored/fish_sheet.png]` | `fish.yml` | 32x32 fish icons `argentum:item/fish/<id>`, their models and item definitions `argentum:fish/<id>` |
 | `python3 tools/generate/fishing/bait_sprites.py [--sheet f.png]` | (script constants) | 16x16 bait icons `argentum:item/bait/<id>`, models and item definitions `argentum:bait/<id>` (plugin items `<id>`: worm_bait, shrimp_bait, leech_bait, squid_bait, glowing_bait, magma_bait, golden_bait, prismatic_bait) |
+| `python3 tools/generate/fishing/reel_hud.py [--pack-dir .] [--preview PNG]` | (script constants, contract `REEL_HUD.md`) | reel minigame HUD font `sovereignmc:fishing/reel` (`font/fishing/reel.json`) and its sheets under `textures/font/fishing/reel/`; removes stale PNGs there |
 | `python3 tools/generate/fishing/rod_bake.py [--only <id>] [--no-previews]` | `rods.yml` | rod item definition `argentum:<id>`, third-person model, sgvm viewmodel + data texture, `rod_animations.json` |
 
 ## Fish icons
@@ -84,3 +85,11 @@ baked rod tip. Check the line in 1.21.8 and 26.x before modelling more rods.
 
 The data textures (`assets/argentum/textures/item/tools/rod/sgvm/*.png`) are exempt from
 PackSquash quantization in `squash-release.yml`; keep that entry if the folder moves.
+
+## Reel HUD font
+
+`reel_hud.py` draws the "Tide Window" glyphs (pure pixel art, needs only Pillow) exactly per `REEL_HUD.md`.
+Same-size cells share one sheet and provider (11 providers: porthole, fish, 2x16 posts + mesh 2, mesh 1/4/8/32/64,
+16x16 rope + bucket + mesh 16, bubble, plus the jump space provider); mesh cells of different widths cannot share a
+sheet because the width pin sits in each cell's last column. The PNGs are excluded from PackSquash quantization in
+`squash-release.yml`. `--preview PNG` writes a 4x contact sheet and an example frame (not into the repo).
