@@ -58,7 +58,7 @@ MODEL_REF_WARNLIST = {
 
 # Texture category subfolders (keep in sync with README.md).
 TEXTURE_CATEGORIES = {
-    "item": {"sigils", "metallurgy", "dust", "components", "consumables", "ui", "tools", "fish"},
+    "item": {"sigils", "metallurgy", "dust", "components", "consumables", "ui", "tools", "fish", "bait"},
     "block": {"machines", "basic_machines", "capacitors", "crates", "supply"},
 }
 

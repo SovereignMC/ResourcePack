@@ -596,3 +596,33 @@ fish:
   - {id: mudskipper, name: Mudskipper, template: catfish, rarity: junk, habitat: swamp, weight_kg: [0.01, 0.05],
      shape: {body: {length: 18, height: 3.5, front_exp: 3.5}, barbels: null, eye_n: 0.9},
      colors: {back: "#6a6048", belly: "#a39878", fin: "#5a5040", accent: "#3a3428"}, pattern: [{type: spots, color: accent, density: 0.2}]}
+  # ---------------------------------------------------------------- lava (custom rods that may fish lava)
+  # habitat `lava`: any lava; `nether`: lava in Nether biomes only (ArgentumRevamped Habitats.forLava).
+  # Fictional species: names are not real fish.
+  - {id: cinder_minnow, name: Cinder Minnow, template: forked, rarity: junk, habitat: lava, weight_kg: [0.01, 0.04],
+     shape: {body: {length: 15, height: 3.2}},
+     colors: {back: "#4a2a24", belly: "#d9753a", fin: "#7a3a26", accent: "#f2a43a"}, pattern: [{type: spots, color: accent, density: 0.3, min_n: -0.2, max_n: 0.1}]}
+  - {id: basalt_carp, name: Basalt Carp, template: forked, rarity: common, habitat: lava, weight_kg: [1, 6],
+     colors: {back: "#2c2c34", belly: "#6a5a58", fin: "#3a3a44", accent: "#d8602a"}, pattern: [{type: lateral, color: accent, row: 0.0, width: 0.1}]}
+  - {id: slag_goby, name: Slag Goby, template: round, rarity: common, habitat: lava, weight_kg: [0.05, 0.4],
+     shape: {body: {length: 16, height: 5}},
+     colors: {back: "#5a4034", belly: "#9a6a4a", fin: "#4a3228", accent: "#e8873a"}, pattern: [{type: spots, color: accent, density: 0.2}]}
+  - {id: ashen_carp, name: Ashen Carp, template: forked, rarity: common, habitat: nether, weight_kg: [1, 5],
+     colors: {back: "#6e6a68", belly: "#b8b2ae", fin: "#55504e", accent: "#3a3634"}, pattern: [{type: mottled, color: accent, density: 0.3, cell: 2}]}
+  - {id: ember_koi, name: Ember Koi, template: forked, rarity: uncommon, habitat: nether, weight_kg: [2, 12],
+     colors: {back: "#e0501f", belly: "#f4d9b0", fin: "#f2902a", accent: "#fff0c8"}, pattern: [{type: patch, color: accent, t_min: 0.3, t_max: 0.55, n_min: 0.0, n_max: 0.9}]}
+  - {id: soot_loach, name: Soot Loach, template: catfish, rarity: uncommon, habitat: nether, weight_kg: [0.3, 2],
+     colors: {back: "#26242a", belly: "#4c4650", fin: "#32303a", accent: "#d85a2a"}, pattern: [{type: spots, color: accent, density: 0.1}]}
+  - {id: magma_eel, name: Magma Eel, template: eel, rarity: uncommon, habitat: lava, weight_kg: [4, 30],
+     colors: {back: "#3a2020", belly: "#f07a2a", fin: "#c8481e", accent: "#ffd04a"}, pattern: [{type: bars, color: accent, period: 5, width: 1, max_n: 0.4}]}
+  - {id: obsidian_pike, name: Obsidian Pike, template: slender, rarity: rare, habitat: lava, weight_kg: [8, 45],
+     colors: {back: "#14121c", belly: "#3a3450", fin: "#221e30", accent: "#8a5ad8"}, pattern: [{type: lateral, color: accent, row: 0.1, width: 0.08}]}
+  - {id: brimstone_puffer, name: Brimstone Puffer, template: puffer, rarity: rare, habitat: nether, weight_kg: [1, 8],
+     colors: {back: "#c8a82a", belly: "#f0e08a", fin: "#a8801e", accent: "#6a4a10"}, pattern: [{type: spots, color: accent, density: 0.3}]}
+  - {id: magma_lionfish, name: Magma Lionfish, template: spiny, rarity: legendary, habitat: nether, weight_kg: [3, 18],
+     colors: {back: "#b8301a", belly: "#f08a3a", fin: "#e0561e", accent: "#ffd45a"}, pattern: [{type: bars, color: accent, period: 3, width: 1}]}
+  - {id: infernal_shark, name: Infernal Shark, template: shark, rarity: legendary, habitat: lava, weight_kg: [200, 900],
+     colors: {back: "#2a1818", belly: "#7a3a2a", fin: "#1e1010", accent: "#ff6a1a"}, pattern: [{type: stripes, color: accent, rows: [0.2, 0.5], width: 0.06}]}
+  - {id: phoenix_koi, name: Phoenix Koi, template: deep, rarity: mythical, habitat: nether, weight_kg: [15, 70],
+     shape: {tail: {type: fork, length: 8, spread: 8, notch: 0.4}},
+     colors: {back: "#ff7a1a", belly: "#ffe27a", fin: "#ffb02a", accent: "#fff6c8"}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.3}]}

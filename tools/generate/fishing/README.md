@@ -6,6 +6,7 @@ Both scripts read every value from YAML; edit the config, not the code. They nee
 | Command | Config | Writes |
 |---|---|---|
 | `python3 tools/generate/fishing/fish_sprites.py [--sheet ignored/fish_sheet.png]` | `fish.yml` | 32x32 fish icons `argentum:item/fish/<id>`, their models and item definitions `argentum:fish/<id>` |
+| `python3 tools/generate/fishing/bait_sprites.py [--sheet f.png]` | (script constants) | 16x16 bait icons `argentum:item/bait/<id>`, models and item definitions `argentum:bait/<id>` (plugin items `<id>`: worm_bait, shrimp_bait, leech_bait, squid_bait, glowing_bait, magma_bait, golden_bait, prismatic_bait) |
 | `python3 tools/generate/fishing/rod_bake.py [--only <id>] [--no-previews]` | `rods.yml` | rod item definition `argentum:<id>`, third-person model, sgvm viewmodel + data texture, `rod_animations.json` |
 
 ## Fish icons
