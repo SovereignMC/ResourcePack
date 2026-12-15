@@ -159,6 +159,19 @@ bool playerModelVertex(vec4 clipPos, vec4 color, vec2 uv, mat4 projMat, float ga
         // tooltip at (mouse.x + 12, mouse.y - 12), glyph top 1 px above the line; flipped left at the right edge
         mouse = vec2(glyph.x > Wi - 7.99 ? glyph.x + 20.0 : glyph.x - 12.0, glyph.y + 13.0);
     }
+    if (dialog) {
+        // Fading text (chat, titles) runs through alpha 0x60..0x6F too, so any player head in it reads as a
+        // dialog shadow for a frame or two. A real one also sits where the kit puts it: the still glyph on the
+        // box's first line at the box's left edge (top 1 px above the line), the tracking glyph's cursor within
+        // one box size of the box. Anything else is hidden, not drawn as text or as a model.
+        bool placed = role == 0
+            ? all(lessThanEqual(abs(glyph - origin + vec2(0.0, 1.0)), vec2(3.0)))
+            : all(greaterThanEqual(mouse, origin - size)) && all(lessThanEqual(mouse, origin + 2.0 * size));
+        if (!placed) {
+            outPos = vec4(-4.0 * clipPos.w, -4.0 * clipPos.w, clipPos.z, clipPos.w);
+            return true;
+        }
+    }
     vec2 p = origin + corner * size;
     outPos = vec4((projMat[0][0] * p.x + projMat[3][0]) * clipPos.w,
                   (projMat[1][1] * p.y + projMat[3][1]) * clipPos.w,
