@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when the fonts' decoded bitmap memory (default 512 MiB) or provider count (default 20000) is over budget.
+"""Fail when the fonts' decoded bitmap memory (default 512 MiB) or provider count (default 8000) is over budget.
 
 The client decodes the image of every bitmap provider separately, once per provider per font file, even
 when many providers (or fonts) name the same PNG. So the cost of a font is the sum of width * height * 4
@@ -34,8 +34,8 @@ def main():
     ap.add_argument("--pack-dir", default=None, help="pack root (default: repo root)")
     ap.add_argument("--zip", help="check a built pack zip instead of the source tree")
     ap.add_argument("--limit-mib", type=float, default=512.0, help="budget in MiB (default 512)")
-    ap.add_argument("--max-providers", type=int, default=20000,
-                    help="budget for providers of every type across all fonts (default 20000)")
+    ap.add_argument("--max-providers", type=int, default=8000,
+                    help="budget for providers of every type across all fonts (default 8000)")
     ap.add_argument("--top", type=int, default=10, help="how many fonts to list (default 10)")
     args = ap.parse_args()
     pack_dir = args.pack_dir or os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))

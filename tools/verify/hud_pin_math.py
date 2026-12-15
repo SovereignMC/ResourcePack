@@ -25,13 +25,16 @@ def pin(x, y, color, W, H, screen_w):
     gui = max(1.0, math.floor(screen_w / W + 0.5))
     k = size / gui
     shift = math.floor(hw + 0.01) - 240.0
+    band = math.floor((x - hw) / 1024.0 + 0.5)
+    x -= 1024.0 * band
+    y += band
+    y -= 128.0 * lift
     if not side:
         nx = hw + k * (x - hw)
     elif x >= hw:
         nx = W - k * (W - (x + shift))
     else:
         nx = k * (x - shift)
-    y -= 128.0 * lift
     if not bottom:
         ny = k * y
     else:
@@ -94,12 +97,12 @@ def main():
     for scale, size in ((4, 2), (1, 3), (3, 1)):
         W, H = gui(scale, 1920, 1080)
         k = size / scale
-        _, ny, _ = pin(100.0, H - 25.0, tag(size, bottom=True), W, H, 1920)
+        _, ny, _ = pin(W / 2 + 100.0, H - 25.0, tag(size, bottom=True), W, H, 1920)
         assert close(H - ny, 25.0 * k), (scale, size, H - ny)
 
     # the GUI scale is at least 1 and k never exceeds size
-    nx, _, _ = pin(100.0, 10.0, tag(4), 3000, 2000, 1000)
-    assert close(nx, 1500 + 4.0 * (100.0 - 1500)), nx
+    nx, _, _ = pin(1100.0, 10.0, tag(4), 3000, 2000, 1000)    # within +-512 of the centre (band 0)
+    assert close(nx, 1500 + 4.0 * (1100.0 - 1500)), nx
 
     # lift 0 is version 1's nibble (B & 15 == 6) and moves nothing extra
     assert tag(2)[2] & 15 == 6
@@ -118,6 +121,25 @@ def main():
                     nx0, _, _ = pin(x, 300.0, tag(size, side, bottom), W, H, 1920)
                     assert close(nx, nx0) and close(y0 - y1, 128.0 * lift * k), (side, bottom, size, lift, y0 - y1)
                     assert col[2] & 15 == 8
+    # version 3 row band: band 0 is unchanged, a glyph b * 1024 px right lands where the unshifted one with y + b would
+    for scale, (fw, fh) in ((2, (960, 540)), (4, (1920, 1080)), (3, (1500, 900))):
+        W, H = gui(scale, fw, fh)
+        for side, bottom in ((False, False), (False, True), (True, False), (True, True)):
+            for size in (1, 2, 4):
+                for lift in (0, 1, 3):
+                    t = tag(size, side, bottom, lift)
+                    for x in (5.0, W / 2 - 300.0, W / 2 - 1.0, W / 2, W / 2 + 70.0, W - 3.0, W / 2 + 511.0, W / 2 - 511.0):
+                        for y in (0.0, 37.0, 300.0):
+                            ref = pin(x, y, t, W, H, fw)
+                            assert pin(x, y, t, W, H, fw) == ref
+                            for b in range(1, 64):
+                                nx, ny, col = pin(x + 1024.0 * b, y, t, W, H, fw)
+                                rx, ry, rcol = pin(x, y + b, t, W, H, fw)
+                                assert close(nx, rx) and close(ny, ry) and col == rcol, (scale, side, bottom, size, lift, x, b)
+                                # the decoded x (not the shifted one) decides left/right
+                                assert close(nx, pin(x, y + b, t, W, H, fw)[0])
+    # untagged glyphs far to the right are untouched
+    assert pin(2000.0, 7.0, (0x55, 0xAA, 0xFF), 480, 270, 960)[:2] == (2000.0, 7.0)
     # tags that are not tags: B & 12 != 4 stays untouched
     assert pin(5.0, 5.0, (0x40, 0x8B, 0x38), 480, 270, 960)[:2] == (5.0, 5.0)
     print("hud_pin_math: ok")

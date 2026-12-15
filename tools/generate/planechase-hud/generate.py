@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the PlaneChase skinned pilot HUD fonts (textures plus planechase:hud/y010..y258 font JSON).
+"""Generates the PlaneChase skinned pilot HUD fonts (textures plus planechase:hud/y010, y074, y138, y202 font JSON).
 
 Run from anywhere: python3 tools/generate/planechase-hud/generate.py. Deterministic and idempotent.
 """
@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[3]
 TEX = ROOT / "assets" / "planechase" / "textures" / "font" / "hud"
 FONT = ROOT / "assets" / "planechase" / "font" / "hud"
 
-MIN_Y, MAX_Y = 10, 258
+MIN_Y, MAX_Y, ROW_STEP = 10, 258, 64
+JUMP_RIGHT_BASE, JUMP_LEFT_BASE, BAND_PX = 0xE700, 0xE740, 1024
 TEXT_CELL, BIG_SCALE, SYMBOL_CELL = 8, 2, 8
 HEIGHTS = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 20, 24, 32, 48, 64]
 WIDTHS = [1, 2, 4, 8, 16, 32, 64, 128]
@@ -177,7 +178,7 @@ def rect_sheets(h):
     """The three rect sheets of one height h, as (texture name, image, provider height, chars row).
 
     A bitmap provider costs the client a fixed chunk of Java heap (its own code point map) whatever its size, and
-    every provider is loaded once per y row (249 times), so the rects share as few providers as possible: one per
+    every provider is loaded once per y font (4 times), so the rects share as few providers as possible: one per
     height and group instead of one per glyph. The client takes a glyph's advance from its ink width in the cell
     times the provider scale (provider height / cell height), plus 1, so left-aligned ink in a wider cell keeps the
     contract's W + 1.
@@ -231,6 +232,11 @@ def font_json(y):
     providers.append(provider("planechase:font/hud/symbols.png", 8, a, [sym]))
     big_sym = "".join(chr(BIG_SYMBOL_BASE + i) for i in range(16))
     providers.append(provider("planechase:font/hud/symbols_big.png", 16, a, [big_sym]))
+    advances = {}
+    for b in range(1, 64):
+        advances[chr(JUMP_RIGHT_BASE + b)] = BAND_PX * b
+        advances[chr(JUMP_LEFT_BASE + b)] = -BAND_PX * b
+    providers.append({"type": "space", "advances": advances})
     lines = [json.dumps(p, ensure_ascii=True, separators=(",", ":")) for p in providers]
     return '{"providers":[\n' + ",\n".join(lines) + "\n]}\n"
 
@@ -247,7 +253,7 @@ def main():
             textures.add(name)
     FONT.mkdir(parents=True, exist_ok=True)
     wanted = set()
-    for y in range(MIN_Y, MAX_Y + 1):
+    for y in range(MIN_Y, MAX_Y + 1, ROW_STEP):
         name = f"y{y:03d}.json"
         wanted.add(name)
         (FONT / name).write_bytes(font_json(y).encode("ascii"))

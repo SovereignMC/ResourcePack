@@ -11,13 +11,13 @@ python3 tools/generate/planechase-hud/generate.py   # from the pack root; needs 
 
 Deterministic and idempotent. Writes `assets/planechase/textures/font/hud/` (`text.png`, `symbols.png`, their 2x `text_big.png` and `symbols_big.png`, and three rect sheets
 per rect height: `rect_<H>_n.png`, `rect_<H>_w.png`, `rect_<H>_s.png`; 52 PNGs) and
-`assets/planechase/font/hud/y010.json` .. `y258.json`, and removes stale `y*.json` / `u*.json` / textures there. Fonts
+`assets/planechase/font/hud/y010.json`, `y074.json`, `y138.json`, `y202.json`, and removes stale `y*.json` / `u*.json` / textures there. Fonts
 are the same in every pack format, so no overlay is used. PlaneChase mirrors the contract below in
 `steer/hud/HudGlyphs.java`.
 
 ## Contract (shared with the plugin, never change a codepoint or size)
 
-Every font (`y` row) has the same 52 providers and the same code points and advances; only the ascent differs.
+Every font (`y` band font) has the same 53 providers (52 bitmap plus one space provider) and the same code points and advances; only the ascent differs.
 
 | Class | Code points | Meaning | Advance |
 |---|---|---|---|
@@ -45,22 +45,29 @@ Symbol indices (add to U+E500, or U+E510 for the big set):
 | 6 | dot (1 px) | | | |
 | 7 | down triangle, small (5 wide) | | | |
 
-Rows:
+Rows (contract version 3, SovereignTinsel `HUD_PIN.md` v3):
 
-- `planechase:hud/y<NNN>`, Y = 10..258: every provider has ascent = 10 - Y (glyph top at screen row Y). Provider heights
-  are the natural ones: text, symbols 8, big text and big symbols 16, rects their own H.
+- Four fonts `planechase:hud/y010`, `y074`, `y138`, `y202` (Y = 10 + 64 n, n = 0..3). Every provider has ascent = 10 - Y
+  (glyph top at screen row Y). Provider heights are the natural ones: text, symbols 8, big text and big symbols 16,
+  rects their own H.
+- A glyph whose top is at screen row R (10..258) uses font Y = 10 + 64 * floor((R - 10) / 64) and band
+  b = (R - 10) % 64. The run text is `jump(+b)` + glyphs + `jump(-b)`.
+- Jump code points (a `space` provider in every font): U+E700 + b advances +1024 * b, U+E740 + b advances -1024 * b,
+  b = 1..63. The pinned-HUD GUI text vertex shader (`tools/generate/boundaries/boundary_shaders.py`, `hudPin`) decodes
+  b = floor((x - hw) / 1024 + 0.5) for tagged glyphs, moves them back by 1024 * b px and lowers them by b px (before the
+  lift). Band 0 is unchanged, so every version 1/2 user is unaffected. Only tagged (pinned) text is decoded.
 - Alpha-1 width pin: the text cell has a pixel at column 4, row 7 and the symbol cell at column 7, row 7 with alpha 1, so
   the advance does not depend on the glyph ink. Rects need none (their ink is the whole W x H).
 - Horizontal moves use `sovereignmc:spaces` (0xD0000 + px).
 
 ## Texture layout (memory)
 
-Every provider is loaded once per font file, so each one is paid 249 times here, twice over:
+Every provider is loaded once per font file, so each one is paid 4 times here, twice over:
 
-- its image is decoded separately (native memory), so the sheets stay small: about 200 MiB decoded in total;
+- its image is decoded separately (native memory), so the sheets stay small: about 0.8 MiB decoded per font, 3.2 MiB for the four;
 - it costs a fixed chunk of Java heap (its own code point map, about 20 KiB) whatever its size, and that counts against
   the player's `-Xmx`. One provider per rect glyph (388 per font, 96,678 in all) ran 2 GiB clients out of heap on join,
-  so the rects share providers: 52 per font, 12,948 in all.
+  so the rects share providers: 53 per font (52 bitmap + the jump space provider), 212 in all.
 
 `tools/verify/font_memory.py` enforces pack-wide budgets for both (decoded MiB and provider count).
 
@@ -85,7 +92,7 @@ Every provider is loaded once per font file, so each one is paid 249 times here,
 There are no `u` rows any more. Minecraft rejects ascent > height, so a raised glyph needed a cell padded to its full
 height (up to 256 rows, 2x for big text) and 249 such fonts decoded to about 12 GiB, which crashed clients.
 
-Placement above the line is done by the PlaneChase pinned layers with a Tinsel shader lift (SovereignTinsel
+Rows Y above 10 are the band fonts, so "row Y" below means screen row Y (font and band as in Rows). Placement above the line is done by the PlaneChase pinned layers with a Tinsel shader lift (SovereignTinsel
 `HUD_PIN.md`, version 2): a layer part above the line is drawn with `y` rows and sent with lift 2, which the GUI text
 vertex shader (`tools/generate/boundaries/boundary_shaders.py`) applies as 256 layout px upward before pinning. For a glyph
 whose top, relative to the action bar line, is t <= -1 (above it), use row Y = t + 259 (t = -1 gives Y = 258, the largest
