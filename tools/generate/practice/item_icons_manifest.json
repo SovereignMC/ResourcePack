@@ -1,0 +1,5311 @@
+{
+  "version": 1,
+  "font": "sovereignmc:item_icons",
+  "size": 16,
+  "items": {
+    "acacia_boat": [
+      {
+        "glyph": "\ue000",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "acacia_chest_boat": [
+      {
+        "glyph": "\ue001",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "acacia_door": [
+      {
+        "glyph": "\ue002",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "acacia_hanging_sign": [
+      {
+        "glyph": "\ue003",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "acacia_sign": [
+      {
+        "glyph": "\ue004",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "allay_spawn_egg": [
+      {
+        "glyph": "\ue005",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "amethyst_shard": [
+      {
+        "glyph": "\ue006",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "angler_pottery_sherd": [
+      {
+        "glyph": "\ue007",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "apple": [
+      {
+        "glyph": "\ue008",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "archer_pottery_sherd": [
+      {
+        "glyph": "\ue009",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "armadillo_scute": [
+      {
+        "glyph": "\ue00a",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "armadillo_spawn_egg": [
+      {
+        "glyph": "\ue00b",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "armor_stand": [
+      {
+        "glyph": "\ue00c",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "arms_up_pottery_sherd": [
+      {
+        "glyph": "\ue00d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "arrow": [
+      {
+        "glyph": "\ue00e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "axolotl_bucket": [
+      {
+        "glyph": "\ue00f",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "axolotl_spawn_egg": [
+      {
+        "glyph": "\ue010",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "baked_potato": [
+      {
+        "glyph": "\ue011",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "bamboo": [
+      {
+        "glyph": "\ue012",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "bamboo_chest_raft": [
+      {
+        "glyph": "\ue013",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bamboo_door": [
+      {
+        "glyph": "\ue014",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "bamboo_hanging_sign": [
+      {
+        "glyph": "\ue015",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "bamboo_raft": [
+      {
+        "glyph": "\ue016",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bamboo_sign": [
+      {
+        "glyph": "\ue017",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "barrier": [
+      {
+        "glyph": "\ue018",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "bat_spawn_egg": [
+      {
+        "glyph": "\ue019",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bee_spawn_egg": [
+      {
+        "glyph": "\ue01a",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "beef": [
+      {
+        "glyph": "\ue01b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "beetroot": [
+      {
+        "glyph": "\ue01c",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "beetroot_seeds": [
+      {
+        "glyph": "\ue01d",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "beetroot_soup": [
+      {
+        "glyph": "\ue01e",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "bell": [
+      {
+        "glyph": "\ue01f",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "birch_boat": [
+      {
+        "glyph": "\ue020",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "birch_chest_boat": [
+      {
+        "glyph": "\ue021",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "birch_door": [
+      {
+        "glyph": "\ue022",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "birch_hanging_sign": [
+      {
+        "glyph": "\ue023",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "birch_sign": [
+      {
+        "glyph": "\ue024",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "black_bundle": [
+      {
+        "glyph": "\ue025",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "black_bundle_open_back": [
+      {
+        "glyph": "\ue026",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "black_bundle_open_front": [
+      {
+        "glyph": "\ue027",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "black_candle": [
+      {
+        "glyph": "\ue028",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "black_dye": [
+      {
+        "glyph": "\ue029",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "black_harness": [
+      {
+        "glyph": "\ue02a",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "blade_pottery_sherd": [
+      {
+        "glyph": "\ue02b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "blaze_powder": [
+      {
+        "glyph": "\ue02c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "blaze_rod": [
+      {
+        "glyph": "\ue02d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "blaze_spawn_egg": [
+      {
+        "glyph": "\ue02e",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "blue_bundle": [
+      {
+        "glyph": "\ue02f",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "blue_bundle_open_back": [
+      {
+        "glyph": "\ue030",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "blue_bundle_open_front": [
+      {
+        "glyph": "\ue031",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "blue_candle": [
+      {
+        "glyph": "\ue032",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "blue_dye": [
+      {
+        "glyph": "\ue033",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "blue_egg": [
+      {
+        "glyph": "\ue034",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "blue_harness": [
+      {
+        "glyph": "\ue035",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bogged_spawn_egg": [
+      {
+        "glyph": "\ue036",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "bolt_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue037",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bone": [
+      {
+        "glyph": "\ue038",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bone_meal": [
+      {
+        "glyph": "\ue039",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "book": [
+      {
+        "glyph": "\ue03a",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bordure_indented_banner_pattern": [
+      {
+        "glyph": "\ue03b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "bow": [
+      {
+        "glyph": "\ue03c",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bow_pulling_0": [
+      {
+        "glyph": "\ue03d",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bow_pulling_1": [
+      {
+        "glyph": "\ue03e",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bow_pulling_2": [
+      {
+        "glyph": "\ue03f",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bowl": [
+      {
+        "glyph": "\ue040",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "bread": [
+      {
+        "glyph": "\ue041",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "breeze_rod": [
+      {
+        "glyph": "\ue042",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "breeze_spawn_egg": [
+      {
+        "glyph": "\ue043",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "brewer_pottery_sherd": [
+      {
+        "glyph": "\ue044",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "brewing_stand": [
+      {
+        "glyph": "\ue045",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "brick": [
+      {
+        "glyph": "\ue046",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "brown_bundle": [
+      {
+        "glyph": "\ue047",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "brown_bundle_open_back": [
+      {
+        "glyph": "\ue048",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "brown_bundle_open_front": [
+      {
+        "glyph": "\ue049",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "brown_candle": [
+      {
+        "glyph": "\ue04a",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "brown_dye": [
+      {
+        "glyph": "\ue04b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "brown_egg": [
+      {
+        "glyph": "\ue04c",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "brown_harness": [
+      {
+        "glyph": "\ue04d",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "brush": [
+      {
+        "glyph": "\ue04e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "bucket": [
+      {
+        "glyph": "\ue04f",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "bundle": [
+      {
+        "glyph": "\ue050",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "bundle_open_back": [
+      {
+        "glyph": "\ue051",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "bundle_open_front": [
+      {
+        "glyph": "\ue052",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "burn_pottery_sherd": [
+      {
+        "glyph": "\ue053",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cake": [
+      {
+        "glyph": "\ue054",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "camel_spawn_egg": [
+      {
+        "glyph": "\ue055",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "campfire": [
+      {
+        "glyph": "\ue056",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "candle": [
+      {
+        "glyph": "\ue057",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "carrot": [
+      {
+        "glyph": "\ue058",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "carrot_on_a_stick": [
+      {
+        "glyph": "\ue059",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cat_spawn_egg": [
+      {
+        "glyph": "\ue05a",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "cauldron": [
+      {
+        "glyph": "\ue05b",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "cave_spider_spawn_egg": [
+      {
+        "glyph": "\ue05c",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "chain": [
+      {
+        "glyph": "\ue05d",
+        "advance": 10,
+        "tint": "none"
+      }
+    ],
+    "chainmail_boots": [
+      {
+        "glyph": "\ue05e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "chainmail_chestplate": [
+      {
+        "glyph": "\ue05f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "chainmail_helmet": [
+      {
+        "glyph": "\ue060",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "chainmail_leggings": [
+      {
+        "glyph": "\ue061",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "charcoal": [
+      {
+        "glyph": "\ue062",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cherry_boat": [
+      {
+        "glyph": "\ue063",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "cherry_chest_boat": [
+      {
+        "glyph": "\ue064",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "cherry_door": [
+      {
+        "glyph": "\ue065",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "cherry_hanging_sign": [
+      {
+        "glyph": "\ue066",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cherry_sign": [
+      {
+        "glyph": "\ue067",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "chest_minecart": [
+      {
+        "glyph": "\ue068",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "chicken": [
+      {
+        "glyph": "\ue069",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "chicken_spawn_egg": [
+      {
+        "glyph": "\ue06a",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "chorus_fruit": [
+      {
+        "glyph": "\ue06b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clay_ball": [
+      {
+        "glyph": "\ue06c",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "clock": [
+      {
+        "glyph": "\ue06d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_00": [
+      {
+        "glyph": "\ue06d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_01": [
+      {
+        "glyph": "\ue06e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_02": [
+      {
+        "glyph": "\ue06f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_03": [
+      {
+        "glyph": "\ue070",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_04": [
+      {
+        "glyph": "\ue071",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_05": [
+      {
+        "glyph": "\ue072",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_06": [
+      {
+        "glyph": "\ue073",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_07": [
+      {
+        "glyph": "\ue074",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_08": [
+      {
+        "glyph": "\ue075",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_09": [
+      {
+        "glyph": "\ue076",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_10": [
+      {
+        "glyph": "\ue077",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_11": [
+      {
+        "glyph": "\ue078",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_12": [
+      {
+        "glyph": "\ue079",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_13": [
+      {
+        "glyph": "\ue07a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_14": [
+      {
+        "glyph": "\ue07b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_15": [
+      {
+        "glyph": "\ue07c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_16": [
+      {
+        "glyph": "\ue07d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_17": [
+      {
+        "glyph": "\ue07e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_18": [
+      {
+        "glyph": "\ue07f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_19": [
+      {
+        "glyph": "\ue080",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_20": [
+      {
+        "glyph": "\ue081",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_21": [
+      {
+        "glyph": "\ue082",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_22": [
+      {
+        "glyph": "\ue083",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_23": [
+      {
+        "glyph": "\ue084",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_24": [
+      {
+        "glyph": "\ue085",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_25": [
+      {
+        "glyph": "\ue086",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_26": [
+      {
+        "glyph": "\ue087",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_27": [
+      {
+        "glyph": "\ue088",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_28": [
+      {
+        "glyph": "\ue089",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_29": [
+      {
+        "glyph": "\ue08a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_30": [
+      {
+        "glyph": "\ue08b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_31": [
+      {
+        "glyph": "\ue08c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_32": [
+      {
+        "glyph": "\ue08d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_33": [
+      {
+        "glyph": "\ue08e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_34": [
+      {
+        "glyph": "\ue08f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_35": [
+      {
+        "glyph": "\ue090",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_36": [
+      {
+        "glyph": "\ue091",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_37": [
+      {
+        "glyph": "\ue092",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_38": [
+      {
+        "glyph": "\ue093",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_39": [
+      {
+        "glyph": "\ue094",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_40": [
+      {
+        "glyph": "\ue095",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_41": [
+      {
+        "glyph": "\ue096",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_42": [
+      {
+        "glyph": "\ue097",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_43": [
+      {
+        "glyph": "\ue098",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_44": [
+      {
+        "glyph": "\ue099",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_45": [
+      {
+        "glyph": "\ue09a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_46": [
+      {
+        "glyph": "\ue09b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_47": [
+      {
+        "glyph": "\ue09c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_48": [
+      {
+        "glyph": "\ue09d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_49": [
+      {
+        "glyph": "\ue09e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_50": [
+      {
+        "glyph": "\ue09f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_51": [
+      {
+        "glyph": "\ue0a0",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_52": [
+      {
+        "glyph": "\ue0a1",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_53": [
+      {
+        "glyph": "\ue0a2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_54": [
+      {
+        "glyph": "\ue0a3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_55": [
+      {
+        "glyph": "\ue0a4",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_56": [
+      {
+        "glyph": "\ue0a5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_57": [
+      {
+        "glyph": "\ue0a6",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_58": [
+      {
+        "glyph": "\ue0a7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_59": [
+      {
+        "glyph": "\ue0a8",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_60": [
+      {
+        "glyph": "\ue0a9",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_61": [
+      {
+        "glyph": "\ue0aa",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_62": [
+      {
+        "glyph": "\ue0ab",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "clock_63": [
+      {
+        "glyph": "\ue0ac",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "coal": [
+      {
+        "glyph": "\ue0ad",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "coast_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue0ae",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "cocoa_beans": [
+      {
+        "glyph": "\ue0af",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "cod": [
+      {
+        "glyph": "\ue0b0",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cod_bucket": [
+      {
+        "glyph": "\ue0b1",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "cod_spawn_egg": [
+      {
+        "glyph": "\ue0b2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "command_block_minecart": [
+      {
+        "glyph": "\ue0b3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "comparator": [
+      {
+        "glyph": "\ue0b4",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "compass": [
+      {
+        "glyph": "\ue0c5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_00": [
+      {
+        "glyph": "\ue0b5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_01": [
+      {
+        "glyph": "\ue0b6",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_02": [
+      {
+        "glyph": "\ue0b7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_03": [
+      {
+        "glyph": "\ue0b8",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_04": [
+      {
+        "glyph": "\ue0b9",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_05": [
+      {
+        "glyph": "\ue0ba",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_06": [
+      {
+        "glyph": "\ue0bb",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_07": [
+      {
+        "glyph": "\ue0bc",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_08": [
+      {
+        "glyph": "\ue0bd",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_09": [
+      {
+        "glyph": "\ue0be",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_10": [
+      {
+        "glyph": "\ue0bf",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_11": [
+      {
+        "glyph": "\ue0c0",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_12": [
+      {
+        "glyph": "\ue0c1",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_13": [
+      {
+        "glyph": "\ue0c2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_14": [
+      {
+        "glyph": "\ue0c3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_15": [
+      {
+        "glyph": "\ue0c4",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_16": [
+      {
+        "glyph": "\ue0c5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_17": [
+      {
+        "glyph": "\ue0c6",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_18": [
+      {
+        "glyph": "\ue0c7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_19": [
+      {
+        "glyph": "\ue0c8",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_20": [
+      {
+        "glyph": "\ue0c9",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_21": [
+      {
+        "glyph": "\ue0ca",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_22": [
+      {
+        "glyph": "\ue0cb",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_23": [
+      {
+        "glyph": "\ue0cc",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_24": [
+      {
+        "glyph": "\ue0cd",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_25": [
+      {
+        "glyph": "\ue0ce",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_26": [
+      {
+        "glyph": "\ue0cf",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_27": [
+      {
+        "glyph": "\ue0d0",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_28": [
+      {
+        "glyph": "\ue0d1",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_29": [
+      {
+        "glyph": "\ue0d2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_30": [
+      {
+        "glyph": "\ue0d3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "compass_31": [
+      {
+        "glyph": "\ue0d4",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cooked_beef": [
+      {
+        "glyph": "\ue0d5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cooked_chicken": [
+      {
+        "glyph": "\ue0d6",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cooked_cod": [
+      {
+        "glyph": "\ue0d7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cooked_mutton": [
+      {
+        "glyph": "\ue0d8",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "cooked_porkchop": [
+      {
+        "glyph": "\ue0d9",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cooked_rabbit": [
+      {
+        "glyph": "\ue0da",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "cooked_salmon": [
+      {
+        "glyph": "\ue0db",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "cookie": [
+      {
+        "glyph": "\ue0dc",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "copper_door": [
+      {
+        "glyph": "\ue0dd",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "copper_ingot": [
+      {
+        "glyph": "\ue0de",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "cow_spawn_egg": [
+      {
+        "glyph": "\ue0df",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "creaking_spawn_egg": [
+      {
+        "glyph": "\ue0e0",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "creeper_banner_pattern": [
+      {
+        "glyph": "\ue0e1",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "creeper_spawn_egg": [
+      {
+        "glyph": "\ue0e2",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "crimson_door": [
+      {
+        "glyph": "\ue0e3",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "crimson_hanging_sign": [
+      {
+        "glyph": "\ue0e4",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "crimson_sign": [
+      {
+        "glyph": "\ue0e5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "crossbow": [
+      {
+        "glyph": "\ue0eb",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "crossbow_arrow": [
+      {
+        "glyph": "\ue0e6",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "crossbow_firework": [
+      {
+        "glyph": "\ue0e7",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "crossbow_pulling_0": [
+      {
+        "glyph": "\ue0e8",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "crossbow_pulling_1": [
+      {
+        "glyph": "\ue0e9",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "crossbow_pulling_2": [
+      {
+        "glyph": "\ue0ea",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "crossbow_standby": [
+      {
+        "glyph": "\ue0eb",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "cyan_bundle": [
+      {
+        "glyph": "\ue0ec",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "cyan_bundle_open_back": [
+      {
+        "glyph": "\ue0ed",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "cyan_bundle_open_front": [
+      {
+        "glyph": "\ue0ee",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "cyan_candle": [
+      {
+        "glyph": "\ue0ef",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "cyan_dye": [
+      {
+        "glyph": "\ue0f0",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "cyan_harness": [
+      {
+        "glyph": "\ue0f1",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "danger_pottery_sherd": [
+      {
+        "glyph": "\ue0f2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "dark_oak_boat": [
+      {
+        "glyph": "\ue0f3",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "dark_oak_chest_boat": [
+      {
+        "glyph": "\ue0f4",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "dark_oak_door": [
+      {
+        "glyph": "\ue0f5",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "dark_oak_hanging_sign": [
+      {
+        "glyph": "\ue0f6",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "dark_oak_sign": [
+      {
+        "glyph": "\ue0f7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "diamond": [
+      {
+        "glyph": "\ue0f8",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "diamond_axe": [
+      {
+        "glyph": "\ue0f9",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "diamond_boots": [
+      {
+        "glyph": "\ue0fa",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "diamond_chestplate": [
+      {
+        "glyph": "\ue0fb",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "diamond_helmet": [
+      {
+        "glyph": "\ue0fc",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "diamond_hoe": [
+      {
+        "glyph": "\ue0fd",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "diamond_horse_armor": [
+      {
+        "glyph": "\ue0fe",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "diamond_leggings": [
+      {
+        "glyph": "\ue0ff",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "diamond_pickaxe": [
+      {
+        "glyph": "\ue100",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "diamond_shovel": [
+      {
+        "glyph": "\ue101",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "diamond_sword": [
+      {
+        "glyph": "\ue102",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "disc_fragment_5": [
+      {
+        "glyph": "\ue103",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "dolphin_spawn_egg": [
+      {
+        "glyph": "\ue104",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "donkey_spawn_egg": [
+      {
+        "glyph": "\ue105",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "dragon_breath": [
+      {
+        "glyph": "\ue106",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "dried_kelp": [
+      {
+        "glyph": "\ue107",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "drowned_spawn_egg": [
+      {
+        "glyph": "\ue108",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "dune_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue109",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "echo_shard": [
+      {
+        "glyph": "\ue10a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "egg": [
+      {
+        "glyph": "\ue10b",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "elder_guardian_spawn_egg": [
+      {
+        "glyph": "\ue10c",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "elytra": [
+      {
+        "glyph": "\ue10d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "elytra_broken": [
+      {
+        "glyph": "\ue10e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "emerald": [
+      {
+        "glyph": "\ue10f",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "enchanted_book": [
+      {
+        "glyph": "\ue110",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "end_crystal": [
+      {
+        "glyph": "\ue111",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "ender_dragon_spawn_egg": [
+      {
+        "glyph": "\ue112",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "ender_eye": [
+      {
+        "glyph": "\ue113",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "ender_pearl": [
+      {
+        "glyph": "\ue114",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "enderman_spawn_egg": [
+      {
+        "glyph": "\ue115",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "endermite_spawn_egg": [
+      {
+        "glyph": "\ue116",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "evoker_spawn_egg": [
+      {
+        "glyph": "\ue117",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "experience_bottle": [
+      {
+        "glyph": "\ue118",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "explorer_pottery_sherd": [
+      {
+        "glyph": "\ue119",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "exposed_copper_door": [
+      {
+        "glyph": "\ue11a",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "eye_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue11b",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "feather": [
+      {
+        "glyph": "\ue11c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "fermented_spider_eye": [
+      {
+        "glyph": "\ue11d",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "field_masoned_banner_pattern": [
+      {
+        "glyph": "\ue11e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "filled_map": [
+      {
+        "glyph": "\ue11f",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "filled_map_markings": [
+      {
+        "glyph": "\ue120",
+        "advance": 12,
+        "tint": "none"
+      }
+    ],
+    "fire_charge": [
+      {
+        "glyph": "\ue121",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "firefly_bush": [
+      {
+        "glyph": "\ue122",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "firework_rocket": [
+      {
+        "glyph": "\ue123",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "firework_star": [
+      {
+        "glyph": "\ue124",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "firework_star_overlay": [
+      {
+        "glyph": "\ue125",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "fishing_rod": [
+      {
+        "glyph": "\ue126",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "fishing_rod_cast": [
+      {
+        "glyph": "\ue127",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "flint": [
+      {
+        "glyph": "\ue128",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "flint_and_steel": [
+      {
+        "glyph": "\ue129",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "flow_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue12a",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "flow_banner_pattern": [
+      {
+        "glyph": "\ue12b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "flow_pottery_sherd": [
+      {
+        "glyph": "\ue12c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "flower_banner_pattern": [
+      {
+        "glyph": "\ue12d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "flower_pot": [
+      {
+        "glyph": "\ue12e",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "fox_spawn_egg": [
+      {
+        "glyph": "\ue12f",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "friend_pottery_sherd": [
+      {
+        "glyph": "\ue130",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "frog_spawn_egg": [
+      {
+        "glyph": "\ue131",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "furnace_minecart": [
+      {
+        "glyph": "\ue132",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "ghast_spawn_egg": [
+      {
+        "glyph": "\ue133",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "ghast_tear": [
+      {
+        "glyph": "\ue134",
+        "advance": 12,
+        "tint": "none"
+      }
+    ],
+    "glass_bottle": [
+      {
+        "glyph": "\ue135",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "glistering_melon_slice": [
+      {
+        "glyph": "\ue136",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "globe_banner_pattern": [
+      {
+        "glyph": "\ue137",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "glow_berries": [
+      {
+        "glyph": "\ue138",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "glow_ink_sac": [
+      {
+        "glyph": "\ue139",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "glow_item_frame": [
+      {
+        "glyph": "\ue13a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "glow_squid_spawn_egg": [
+      {
+        "glyph": "\ue13b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "glowstone_dust": [
+      {
+        "glyph": "\ue13c",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "goat_horn": [
+      {
+        "glyph": "\ue13d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "goat_spawn_egg": [
+      {
+        "glyph": "\ue13e",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "gold_ingot": [
+      {
+        "glyph": "\ue13f",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "gold_nugget": [
+      {
+        "glyph": "\ue140",
+        "advance": 12,
+        "tint": "none"
+      }
+    ],
+    "golden_apple": [
+      {
+        "glyph": "\ue141",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "golden_axe": [
+      {
+        "glyph": "\ue142",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "golden_boots": [
+      {
+        "glyph": "\ue143",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "golden_carrot": [
+      {
+        "glyph": "\ue144",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "golden_chestplate": [
+      {
+        "glyph": "\ue145",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "golden_helmet": [
+      {
+        "glyph": "\ue146",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "golden_hoe": [
+      {
+        "glyph": "\ue147",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "golden_horse_armor": [
+      {
+        "glyph": "\ue148",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "golden_leggings": [
+      {
+        "glyph": "\ue149",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "golden_pickaxe": [
+      {
+        "glyph": "\ue14a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "golden_shovel": [
+      {
+        "glyph": "\ue14b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "golden_sword": [
+      {
+        "glyph": "\ue14c",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "gray_bundle": [
+      {
+        "glyph": "\ue14d",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "gray_bundle_open_back": [
+      {
+        "glyph": "\ue14e",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "gray_bundle_open_front": [
+      {
+        "glyph": "\ue14f",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "gray_candle": [
+      {
+        "glyph": "\ue150",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "gray_dye": [
+      {
+        "glyph": "\ue151",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "gray_harness": [
+      {
+        "glyph": "\ue152",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "green_bundle": [
+      {
+        "glyph": "\ue153",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "green_bundle_open_back": [
+      {
+        "glyph": "\ue154",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "green_bundle_open_front": [
+      {
+        "glyph": "\ue155",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "green_candle": [
+      {
+        "glyph": "\ue156",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "green_dye": [
+      {
+        "glyph": "\ue157",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "green_harness": [
+      {
+        "glyph": "\ue158",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "guardian_spawn_egg": [
+      {
+        "glyph": "\ue159",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "gunpowder": [
+      {
+        "glyph": "\ue15a",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "guster_banner_pattern": [
+      {
+        "glyph": "\ue15b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "guster_pottery_sherd": [
+      {
+        "glyph": "\ue15c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "happy_ghast_spawn_egg": [
+      {
+        "glyph": "\ue15d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "heart_of_the_sea": [
+      {
+        "glyph": "\ue15e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "heart_pottery_sherd": [
+      {
+        "glyph": "\ue15f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "heartbreak_pottery_sherd": [
+      {
+        "glyph": "\ue160",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "hoglin_spawn_egg": [
+      {
+        "glyph": "\ue161",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "honey_bottle": [
+      {
+        "glyph": "\ue162",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "honeycomb": [
+      {
+        "glyph": "\ue163",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "hopper": [
+      {
+        "glyph": "\ue164",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "hopper_minecart": [
+      {
+        "glyph": "\ue165",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "horse_spawn_egg": [
+      {
+        "glyph": "\ue166",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "host_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue167",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "howl_pottery_sherd": [
+      {
+        "glyph": "\ue168",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "husk_spawn_egg": [
+      {
+        "glyph": "\ue169",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "ink_sac": [
+      {
+        "glyph": "\ue16a",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "iron_axe": [
+      {
+        "glyph": "\ue16b",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "iron_boots": [
+      {
+        "glyph": "\ue16c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "iron_chestplate": [
+      {
+        "glyph": "\ue16d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "iron_door": [
+      {
+        "glyph": "\ue16e",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "iron_golem_spawn_egg": [
+      {
+        "glyph": "\ue16f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "iron_helmet": [
+      {
+        "glyph": "\ue170",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "iron_hoe": [
+      {
+        "glyph": "\ue171",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "iron_horse_armor": [
+      {
+        "glyph": "\ue172",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "iron_ingot": [
+      {
+        "glyph": "\ue173",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "iron_leggings": [
+      {
+        "glyph": "\ue174",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "iron_nugget": [
+      {
+        "glyph": "\ue175",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "iron_pickaxe": [
+      {
+        "glyph": "\ue176",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "iron_shovel": [
+      {
+        "glyph": "\ue177",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "iron_sword": [
+      {
+        "glyph": "\ue178",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "item_frame": [
+      {
+        "glyph": "\ue179",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "jungle_boat": [
+      {
+        "glyph": "\ue17a",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "jungle_chest_boat": [
+      {
+        "glyph": "\ue17b",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "jungle_door": [
+      {
+        "glyph": "\ue17c",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "jungle_hanging_sign": [
+      {
+        "glyph": "\ue17d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "jungle_sign": [
+      {
+        "glyph": "\ue17e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "kelp": [
+      {
+        "glyph": "\ue17f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "knowledge_book": [
+      {
+        "glyph": "\ue180",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "lantern": [
+      {
+        "glyph": "\ue181",
+        "advance": 12,
+        "tint": "none"
+      }
+    ],
+    "lapis_lazuli": [
+      {
+        "glyph": "\ue182",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "lava_bucket": [
+      {
+        "glyph": "\ue183",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "lead": [
+      {
+        "glyph": "\ue184",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "leaf_litter": [
+      {
+        "glyph": "\ue185",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "leather": [
+      {
+        "glyph": "\ue186",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "leather_boots": [
+      {
+        "glyph": "\ue187",
+        "advance": 14,
+        "tint": "dye"
+      },
+      {
+        "glyph": "\ue188",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "leather_boots_overlay": [
+      {
+        "glyph": "\ue188",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "leather_chestplate": [
+      {
+        "glyph": "\ue189",
+        "advance": 16,
+        "tint": "dye"
+      }
+    ],
+    "leather_helmet": [
+      {
+        "glyph": "\ue18a",
+        "advance": 14,
+        "tint": "dye"
+      },
+      {
+        "glyph": "\ue18b",
+        "advance": 11,
+        "tint": "none"
+      }
+    ],
+    "leather_helmet_overlay": [
+      {
+        "glyph": "\ue18b",
+        "advance": 11,
+        "tint": "none"
+      }
+    ],
+    "leather_horse_armor": [
+      {
+        "glyph": "\ue18c",
+        "advance": 16,
+        "tint": "dye"
+      }
+    ],
+    "leather_leggings": [
+      {
+        "glyph": "\ue18d",
+        "advance": 14,
+        "tint": "dye"
+      },
+      {
+        "glyph": "\ue18e",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "leather_leggings_overlay": [
+      {
+        "glyph": "\ue18e",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "light": [
+      {
+        "glyph": "\ue19f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_00": [
+      {
+        "glyph": "\ue190",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_01": [
+      {
+        "glyph": "\ue191",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_02": [
+      {
+        "glyph": "\ue192",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_03": [
+      {
+        "glyph": "\ue193",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_04": [
+      {
+        "glyph": "\ue194",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_05": [
+      {
+        "glyph": "\ue195",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_06": [
+      {
+        "glyph": "\ue196",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_07": [
+      {
+        "glyph": "\ue197",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_08": [
+      {
+        "glyph": "\ue198",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_09": [
+      {
+        "glyph": "\ue199",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_10": [
+      {
+        "glyph": "\ue19a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_11": [
+      {
+        "glyph": "\ue19b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_12": [
+      {
+        "glyph": "\ue19c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_13": [
+      {
+        "glyph": "\ue19d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_14": [
+      {
+        "glyph": "\ue19e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_15": [
+      {
+        "glyph": "\ue19f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "light_blue_bundle": [
+      {
+        "glyph": "\ue1a0",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "light_blue_bundle_open_back": [
+      {
+        "glyph": "\ue1a1",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "light_blue_bundle_open_front": [
+      {
+        "glyph": "\ue1a2",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "light_blue_candle": [
+      {
+        "glyph": "\ue1a3",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "light_blue_dye": [
+      {
+        "glyph": "\ue1a4",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "light_blue_harness": [
+      {
+        "glyph": "\ue1a5",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "light_gray_bundle": [
+      {
+        "glyph": "\ue1a6",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "light_gray_bundle_open_back": [
+      {
+        "glyph": "\ue1a7",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "light_gray_bundle_open_front": [
+      {
+        "glyph": "\ue1a8",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "light_gray_candle": [
+      {
+        "glyph": "\ue1a9",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "light_gray_dye": [
+      {
+        "glyph": "\ue1aa",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "light_gray_harness": [
+      {
+        "glyph": "\ue1ab",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "lime_bundle": [
+      {
+        "glyph": "\ue1ac",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "lime_bundle_open_back": [
+      {
+        "glyph": "\ue1ad",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "lime_bundle_open_front": [
+      {
+        "glyph": "\ue1ae",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "lime_candle": [
+      {
+        "glyph": "\ue1af",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "lime_dye": [
+      {
+        "glyph": "\ue1b0",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "lime_harness": [
+      {
+        "glyph": "\ue1b1",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "lingering_potion": [
+      {
+        "glyph": "\ue226",
+        "advance": 13,
+        "tint": "potion"
+      },
+      {
+        "glyph": "\ue1b2",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "llama_spawn_egg": [
+      {
+        "glyph": "\ue1b3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "mace": [
+      {
+        "glyph": "\ue1b4",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "magenta_bundle": [
+      {
+        "glyph": "\ue1b5",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "magenta_bundle_open_back": [
+      {
+        "glyph": "\ue1b6",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "magenta_bundle_open_front": [
+      {
+        "glyph": "\ue1b7",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "magenta_candle": [
+      {
+        "glyph": "\ue1b8",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "magenta_dye": [
+      {
+        "glyph": "\ue1b9",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "magenta_harness": [
+      {
+        "glyph": "\ue1ba",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "magma_cream": [
+      {
+        "glyph": "\ue1bb",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "magma_cube_spawn_egg": [
+      {
+        "glyph": "\ue1bc",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "mangrove_boat": [
+      {
+        "glyph": "\ue1bd",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "mangrove_chest_boat": [
+      {
+        "glyph": "\ue1be",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "mangrove_door": [
+      {
+        "glyph": "\ue1bf",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "mangrove_hanging_sign": [
+      {
+        "glyph": "\ue1c0",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "mangrove_propagule": [
+      {
+        "glyph": "\ue1c1",
+        "advance": 12,
+        "tint": "none"
+      }
+    ],
+    "mangrove_sign": [
+      {
+        "glyph": "\ue1c2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "map": [
+      {
+        "glyph": "\ue1c3",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "melon_seeds": [
+      {
+        "glyph": "\ue1c4",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "melon_slice": [
+      {
+        "glyph": "\ue1c5",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "milk_bucket": [
+      {
+        "glyph": "\ue1c6",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "minecart": [
+      {
+        "glyph": "\ue1c7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "miner_pottery_sherd": [
+      {
+        "glyph": "\ue1c8",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "mojang_banner_pattern": [
+      {
+        "glyph": "\ue1c9",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "mooshroom_spawn_egg": [
+      {
+        "glyph": "\ue1ca",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "mourner_pottery_sherd": [
+      {
+        "glyph": "\ue1cb",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "mule_spawn_egg": [
+      {
+        "glyph": "\ue1cc",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "mushroom_stew": [
+      {
+        "glyph": "\ue1cd",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "music_disc_11": [
+      {
+        "glyph": "\ue1ce",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_13": [
+      {
+        "glyph": "\ue1cf",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_5": [
+      {
+        "glyph": "\ue1d0",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_blocks": [
+      {
+        "glyph": "\ue1d1",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_cat": [
+      {
+        "glyph": "\ue1d2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_chirp": [
+      {
+        "glyph": "\ue1d3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_creator": [
+      {
+        "glyph": "\ue1d4",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_creator_music_box": [
+      {
+        "glyph": "\ue1d5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_far": [
+      {
+        "glyph": "\ue1d6",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_lava_chicken": [
+      {
+        "glyph": "\ue1d7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_mall": [
+      {
+        "glyph": "\ue1d8",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_mellohi": [
+      {
+        "glyph": "\ue1d9",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_otherside": [
+      {
+        "glyph": "\ue1da",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_pigstep": [
+      {
+        "glyph": "\ue1db",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_precipice": [
+      {
+        "glyph": "\ue1dc",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_relic": [
+      {
+        "glyph": "\ue1dd",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_stal": [
+      {
+        "glyph": "\ue1de",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_strad": [
+      {
+        "glyph": "\ue1df",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_tears": [
+      {
+        "glyph": "\ue1e0",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_wait": [
+      {
+        "glyph": "\ue1e1",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "music_disc_ward": [
+      {
+        "glyph": "\ue1e2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "mutton": [
+      {
+        "glyph": "\ue1e3",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "name_tag": [
+      {
+        "glyph": "\ue1e4",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "nautilus_shell": [
+      {
+        "glyph": "\ue1e5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "nether_brick": [
+      {
+        "glyph": "\ue1e6",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "nether_sprouts": [
+      {
+        "glyph": "\ue1e7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "nether_star": [
+      {
+        "glyph": "\ue1e8",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "nether_wart": [
+      {
+        "glyph": "\ue1e9",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "netherite_axe": [
+      {
+        "glyph": "\ue1ea",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "netherite_boots": [
+      {
+        "glyph": "\ue1eb",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "netherite_chestplate": [
+      {
+        "glyph": "\ue1ec",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "netherite_helmet": [
+      {
+        "glyph": "\ue1ed",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "netherite_hoe": [
+      {
+        "glyph": "\ue1ee",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "netherite_ingot": [
+      {
+        "glyph": "\ue1ef",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "netherite_leggings": [
+      {
+        "glyph": "\ue1f0",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "netherite_pickaxe": [
+      {
+        "glyph": "\ue1f1",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "netherite_scrap": [
+      {
+        "glyph": "\ue1f2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "netherite_shovel": [
+      {
+        "glyph": "\ue1f3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "netherite_sword": [
+      {
+        "glyph": "\ue1f4",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "netherite_upgrade_smithing_template": [
+      {
+        "glyph": "\ue1f5",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "oak_boat": [
+      {
+        "glyph": "\ue1f6",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "oak_chest_boat": [
+      {
+        "glyph": "\ue1f7",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "oak_door": [
+      {
+        "glyph": "\ue1f8",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "oak_hanging_sign": [
+      {
+        "glyph": "\ue1f9",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "oak_sign": [
+      {
+        "glyph": "\ue1fa",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "ocelot_spawn_egg": [
+      {
+        "glyph": "\ue1fb",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "ominous_bottle": [
+      {
+        "glyph": "\ue1fc",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "ominous_trial_key": [
+      {
+        "glyph": "\ue1fd",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "orange_bundle": [
+      {
+        "glyph": "\ue1fe",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "orange_bundle_open_back": [
+      {
+        "glyph": "\ue1ff",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "orange_bundle_open_front": [
+      {
+        "glyph": "\ue200",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "orange_candle": [
+      {
+        "glyph": "\ue201",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "orange_dye": [
+      {
+        "glyph": "\ue202",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "orange_harness": [
+      {
+        "glyph": "\ue203",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "oxidized_copper_door": [
+      {
+        "glyph": "\ue204",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "painting": [
+      {
+        "glyph": "\ue205",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "pale_oak_boat": [
+      {
+        "glyph": "\ue206",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "pale_oak_chest_boat": [
+      {
+        "glyph": "\ue207",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "pale_oak_door": [
+      {
+        "glyph": "\ue208",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "pale_oak_hanging_sign": [
+      {
+        "glyph": "\ue209",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "pale_oak_sign": [
+      {
+        "glyph": "\ue20a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "panda_spawn_egg": [
+      {
+        "glyph": "\ue20b",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "paper": [
+      {
+        "glyph": "\ue20c",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "parrot_spawn_egg": [
+      {
+        "glyph": "\ue20d",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "phantom_membrane": [
+      {
+        "glyph": "\ue20e",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "phantom_spawn_egg": [
+      {
+        "glyph": "\ue20f",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "pig_spawn_egg": [
+      {
+        "glyph": "\ue210",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "piglin_banner_pattern": [
+      {
+        "glyph": "\ue211",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "piglin_brute_spawn_egg": [
+      {
+        "glyph": "\ue212",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "piglin_spawn_egg": [
+      {
+        "glyph": "\ue213",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "pillager_spawn_egg": [
+      {
+        "glyph": "\ue214",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "pink_bundle": [
+      {
+        "glyph": "\ue215",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "pink_bundle_open_back": [
+      {
+        "glyph": "\ue216",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "pink_bundle_open_front": [
+      {
+        "glyph": "\ue217",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "pink_candle": [
+      {
+        "glyph": "\ue218",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "pink_dye": [
+      {
+        "glyph": "\ue219",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "pink_harness": [
+      {
+        "glyph": "\ue21a",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "pink_petals": [
+      {
+        "glyph": "\ue21b",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "pitcher_plant": [
+      {
+        "glyph": "\ue21c",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "pitcher_pod": [
+      {
+        "glyph": "\ue21d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "plenty_pottery_sherd": [
+      {
+        "glyph": "\ue21e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "pointed_dripstone": [
+      {
+        "glyph": "\ue21f",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "poisonous_potato": [
+      {
+        "glyph": "\ue220",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "polar_bear_spawn_egg": [
+      {
+        "glyph": "\ue221",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "popped_chorus_fruit": [
+      {
+        "glyph": "\ue222",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "porkchop": [
+      {
+        "glyph": "\ue223",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "potato": [
+      {
+        "glyph": "\ue224",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "potion": [
+      {
+        "glyph": "\ue226",
+        "advance": 13,
+        "tint": "potion"
+      },
+      {
+        "glyph": "\ue225",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "potion_overlay": [
+      {
+        "glyph": "\ue226",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "powder_snow_bucket": [
+      {
+        "glyph": "\ue227",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "prismarine_crystals": [
+      {
+        "glyph": "\ue228",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "prismarine_shard": [
+      {
+        "glyph": "\ue229",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "prize_pottery_sherd": [
+      {
+        "glyph": "\ue22a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "pufferfish": [
+      {
+        "glyph": "\ue22b",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "pufferfish_bucket": [
+      {
+        "glyph": "\ue22c",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "pufferfish_spawn_egg": [
+      {
+        "glyph": "\ue22d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "pumpkin_pie": [
+      {
+        "glyph": "\ue22e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "pumpkin_seeds": [
+      {
+        "glyph": "\ue22f",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "purple_bundle": [
+      {
+        "glyph": "\ue230",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "purple_bundle_open_back": [
+      {
+        "glyph": "\ue231",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "purple_bundle_open_front": [
+      {
+        "glyph": "\ue232",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "purple_candle": [
+      {
+        "glyph": "\ue233",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "purple_dye": [
+      {
+        "glyph": "\ue234",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "purple_harness": [
+      {
+        "glyph": "\ue235",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "quartz": [
+      {
+        "glyph": "\ue236",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "rabbit": [
+      {
+        "glyph": "\ue237",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "rabbit_foot": [
+      {
+        "glyph": "\ue238",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "rabbit_hide": [
+      {
+        "glyph": "\ue239",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "rabbit_spawn_egg": [
+      {
+        "glyph": "\ue23a",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "rabbit_stew": [
+      {
+        "glyph": "\ue23b",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "raiser_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue23c",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "ravager_spawn_egg": [
+      {
+        "glyph": "\ue23d",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "raw_copper": [
+      {
+        "glyph": "\ue23e",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "raw_gold": [
+      {
+        "glyph": "\ue23f",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "raw_iron": [
+      {
+        "glyph": "\ue240",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass": [
+      {
+        "glyph": "\ue251",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_00": [
+      {
+        "glyph": "\ue241",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_01": [
+      {
+        "glyph": "\ue242",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_02": [
+      {
+        "glyph": "\ue243",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_03": [
+      {
+        "glyph": "\ue244",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_04": [
+      {
+        "glyph": "\ue245",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_05": [
+      {
+        "glyph": "\ue246",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_06": [
+      {
+        "glyph": "\ue247",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_07": [
+      {
+        "glyph": "\ue248",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_08": [
+      {
+        "glyph": "\ue249",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_09": [
+      {
+        "glyph": "\ue24a",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_10": [
+      {
+        "glyph": "\ue24b",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_11": [
+      {
+        "glyph": "\ue24c",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_12": [
+      {
+        "glyph": "\ue24d",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_13": [
+      {
+        "glyph": "\ue24e",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_14": [
+      {
+        "glyph": "\ue24f",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_15": [
+      {
+        "glyph": "\ue250",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_16": [
+      {
+        "glyph": "\ue251",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_17": [
+      {
+        "glyph": "\ue252",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_18": [
+      {
+        "glyph": "\ue253",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_19": [
+      {
+        "glyph": "\ue254",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_20": [
+      {
+        "glyph": "\ue255",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_21": [
+      {
+        "glyph": "\ue256",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_22": [
+      {
+        "glyph": "\ue257",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_23": [
+      {
+        "glyph": "\ue258",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_24": [
+      {
+        "glyph": "\ue259",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_25": [
+      {
+        "glyph": "\ue25a",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_26": [
+      {
+        "glyph": "\ue25b",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_27": [
+      {
+        "glyph": "\ue25c",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_28": [
+      {
+        "glyph": "\ue25d",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_29": [
+      {
+        "glyph": "\ue25e",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_30": [
+      {
+        "glyph": "\ue25f",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "recovery_compass_31": [
+      {
+        "glyph": "\ue260",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "red_bundle": [
+      {
+        "glyph": "\ue261",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "red_bundle_open_back": [
+      {
+        "glyph": "\ue262",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "red_bundle_open_front": [
+      {
+        "glyph": "\ue263",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "red_candle": [
+      {
+        "glyph": "\ue264",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "red_dye": [
+      {
+        "glyph": "\ue265",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "red_harness": [
+      {
+        "glyph": "\ue266",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "redstone": [
+      {
+        "glyph": "\ue267",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "repeater": [
+      {
+        "glyph": "\ue268",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "resin_brick": [
+      {
+        "glyph": "\ue269",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "resin_clump": [
+      {
+        "glyph": "\ue26a",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "rib_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue26b",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "rotten_flesh": [
+      {
+        "glyph": "\ue26c",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "saddle": [
+      {
+        "glyph": "\ue26d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "salmon": [
+      {
+        "glyph": "\ue26e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "salmon_bucket": [
+      {
+        "glyph": "\ue26f",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "salmon_spawn_egg": [
+      {
+        "glyph": "\ue270",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "scrape_pottery_sherd": [
+      {
+        "glyph": "\ue271",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "sea_pickle": [
+      {
+        "glyph": "\ue272",
+        "advance": 11,
+        "tint": "none"
+      }
+    ],
+    "seagrass": [
+      {
+        "glyph": "\ue273",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "sentry_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue274",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "shaper_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue275",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "sheaf_pottery_sherd": [
+      {
+        "glyph": "\ue276",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "shears": [
+      {
+        "glyph": "\ue277",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "sheep_spawn_egg": [
+      {
+        "glyph": "\ue278",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "shelter_pottery_sherd": [
+      {
+        "glyph": "\ue279",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "shield": [
+      {
+        "glyph": "\ue27a",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "shulker_shell": [
+      {
+        "glyph": "\ue27b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "shulker_spawn_egg": [
+      {
+        "glyph": "\ue27c",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "silence_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue27d",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "silverfish_spawn_egg": [
+      {
+        "glyph": "\ue27e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "skeleton_horse_spawn_egg": [
+      {
+        "glyph": "\ue27f",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "skeleton_spawn_egg": [
+      {
+        "glyph": "\ue280",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "skull_banner_pattern": [
+      {
+        "glyph": "\ue281",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "skull_pottery_sherd": [
+      {
+        "glyph": "\ue282",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "slime_ball": [
+      {
+        "glyph": "\ue283",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "slime_spawn_egg": [
+      {
+        "glyph": "\ue284",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "sniffer_egg": [
+      {
+        "glyph": "\ue285",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "sniffer_spawn_egg": [
+      {
+        "glyph": "\ue286",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "snort_pottery_sherd": [
+      {
+        "glyph": "\ue287",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "snout_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue288",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "snow_golem_spawn_egg": [
+      {
+        "glyph": "\ue289",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "snowball": [
+      {
+        "glyph": "\ue28a",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "soul_campfire": [
+      {
+        "glyph": "\ue28b",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "soul_lantern": [
+      {
+        "glyph": "\ue28c",
+        "advance": 12,
+        "tint": "none"
+      }
+    ],
+    "spectral_arrow": [
+      {
+        "glyph": "\ue28d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "spider_eye": [
+      {
+        "glyph": "\ue28e",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "spider_spawn_egg": [
+      {
+        "glyph": "\ue28f",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "spire_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue290",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "splash_potion": [
+      {
+        "glyph": "\ue226",
+        "advance": 13,
+        "tint": "potion"
+      },
+      {
+        "glyph": "\ue291",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "spruce_boat": [
+      {
+        "glyph": "\ue292",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "spruce_chest_boat": [
+      {
+        "glyph": "\ue293",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "spruce_door": [
+      {
+        "glyph": "\ue294",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "spruce_hanging_sign": [
+      {
+        "glyph": "\ue295",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "spruce_sign": [
+      {
+        "glyph": "\ue296",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "spyglass": [
+      {
+        "glyph": "\ue297",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "spyglass_model": [
+      {
+        "glyph": "\ue298",
+        "advance": 3,
+        "tint": "none"
+      }
+    ],
+    "squid_spawn_egg": [
+      {
+        "glyph": "\ue299",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "stick": [
+      {
+        "glyph": "\ue29a",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "stone_axe": [
+      {
+        "glyph": "\ue29b",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "stone_hoe": [
+      {
+        "glyph": "\ue29c",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "stone_pickaxe": [
+      {
+        "glyph": "\ue29d",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "stone_shovel": [
+      {
+        "glyph": "\ue29e",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "stone_sword": [
+      {
+        "glyph": "\ue29f",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "stray_spawn_egg": [
+      {
+        "glyph": "\ue2a0",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "strider_spawn_egg": [
+      {
+        "glyph": "\ue2a1",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "string": [
+      {
+        "glyph": "\ue2a2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "structure_void": [
+      {
+        "glyph": "\ue2a3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "sugar": [
+      {
+        "glyph": "\ue2a4",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "sugar_cane": [
+      {
+        "glyph": "\ue2a5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "suspicious_stew": [
+      {
+        "glyph": "\ue2a6",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "sweet_berries": [
+      {
+        "glyph": "\ue2a7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "tadpole_bucket": [
+      {
+        "glyph": "\ue2a8",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "tadpole_spawn_egg": [
+      {
+        "glyph": "\ue2a9",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "tide_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue2aa",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "tipped_arrow": [
+      {
+        "glyph": "\ue2ac",
+        "advance": 16,
+        "tint": "potion"
+      },
+      {
+        "glyph": "\ue2ab",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "tipped_arrow_base": [
+      {
+        "glyph": "\ue2ab",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "tipped_arrow_head": [
+      {
+        "glyph": "\ue2ac",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "tnt_minecart": [
+      {
+        "glyph": "\ue2ad",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "torchflower_seeds": [
+      {
+        "glyph": "\ue2ae",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "totem_of_undying": [
+      {
+        "glyph": "\ue2af",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "trader_llama_spawn_egg": [
+      {
+        "glyph": "\ue2b0",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "trial_key": [
+      {
+        "glyph": "\ue2b1",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "trident": [
+      {
+        "glyph": "\ue2b2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "tropical_fish": [
+      {
+        "glyph": "\ue2b3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "tropical_fish_bucket": [
+      {
+        "glyph": "\ue2b4",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "tropical_fish_spawn_egg": [
+      {
+        "glyph": "\ue2b5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "turtle_egg": [
+      {
+        "glyph": "\ue2b6",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "turtle_helmet": [
+      {
+        "glyph": "\ue2b7",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "turtle_scute": [
+      {
+        "glyph": "\ue2b8",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "turtle_spawn_egg": [
+      {
+        "glyph": "\ue2b9",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "vex_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue2ba",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "vex_spawn_egg": [
+      {
+        "glyph": "\ue2bb",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "villager_spawn_egg": [
+      {
+        "glyph": "\ue2bc",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "vindicator_spawn_egg": [
+      {
+        "glyph": "\ue2bd",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "wandering_trader_spawn_egg": [
+      {
+        "glyph": "\ue2be",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "ward_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue2bf",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "warden_spawn_egg": [
+      {
+        "glyph": "\ue2c0",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "warped_door": [
+      {
+        "glyph": "\ue2c1",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "warped_fungus_on_a_stick": [
+      {
+        "glyph": "\ue2c2",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "warped_hanging_sign": [
+      {
+        "glyph": "\ue2c3",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "warped_sign": [
+      {
+        "glyph": "\ue2c4",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "water_bucket": [
+      {
+        "glyph": "\ue2c5",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "wayfinder_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue2c6",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "weathered_copper_door": [
+      {
+        "glyph": "\ue2c7",
+        "advance": 14,
+        "tint": "none"
+      }
+    ],
+    "wheat": [
+      {
+        "glyph": "\ue2c8",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "wheat_seeds": [
+      {
+        "glyph": "\ue2c9",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "white_bundle": [
+      {
+        "glyph": "\ue2ca",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "white_bundle_open_back": [
+      {
+        "glyph": "\ue2cb",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "white_bundle_open_front": [
+      {
+        "glyph": "\ue2cc",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "white_candle": [
+      {
+        "glyph": "\ue2cd",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "white_dye": [
+      {
+        "glyph": "\ue2ce",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "white_harness": [
+      {
+        "glyph": "\ue2cf",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "wild_armor_trim_smithing_template": [
+      {
+        "glyph": "\ue2d0",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "wildflowers": [
+      {
+        "glyph": "\ue2d1",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "wind_charge": [
+      {
+        "glyph": "\ue2d2",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "witch_spawn_egg": [
+      {
+        "glyph": "\ue2d3",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "wither_skeleton_spawn_egg": [
+      {
+        "glyph": "\ue2d4",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "wither_spawn_egg": [
+      {
+        "glyph": "\ue2d5",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "wolf_armor": [
+      {
+        "glyph": "\ue2d6",
+        "advance": 16,
+        "tint": "dye"
+      },
+      {
+        "glyph": "\ue2d7",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "wolf_armor_overlay": [
+      {
+        "glyph": "\ue2d7",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "wolf_spawn_egg": [
+      {
+        "glyph": "\ue2d8",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "wooden_axe": [
+      {
+        "glyph": "\ue2d9",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "wooden_hoe": [
+      {
+        "glyph": "\ue2da",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "wooden_pickaxe": [
+      {
+        "glyph": "\ue2db",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "wooden_shovel": [
+      {
+        "glyph": "\ue2dc",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "wooden_sword": [
+      {
+        "glyph": "\ue2dd",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "writable_book": [
+      {
+        "glyph": "\ue2de",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "written_book": [
+      {
+        "glyph": "\ue2df",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "yellow_bundle": [
+      {
+        "glyph": "\ue2e0",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "yellow_bundle_open_back": [
+      {
+        "glyph": "\ue2e1",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "yellow_bundle_open_front": [
+      {
+        "glyph": "\ue2e2",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "yellow_candle": [
+      {
+        "glyph": "\ue2e3",
+        "advance": 13,
+        "tint": "none"
+      }
+    ],
+    "yellow_dye": [
+      {
+        "glyph": "\ue2e4",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "yellow_harness": [
+      {
+        "glyph": "\ue2e5",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "zoglin_spawn_egg": [
+      {
+        "glyph": "\ue2e6",
+        "advance": 17,
+        "tint": "none"
+      }
+    ],
+    "zombie_horse_spawn_egg": [
+      {
+        "glyph": "\ue2e7",
+        "advance": 16,
+        "tint": "none"
+      }
+    ],
+    "zombie_spawn_egg": [
+      {
+        "glyph": "\ue2e8",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "zombie_villager_spawn_egg": [
+      {
+        "glyph": "\ue2e9",
+        "advance": 15,
+        "tint": "none"
+      }
+    ],
+    "zombified_piglin_spawn_egg": [
+      {
+        "glyph": "\ue2ea",
+        "advance": 16,
+        "tint": "none"
+      }
+    ]
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "font": "sovereignmc:arena_preview",
+  "thumb": {
+    "width": 84,
+    "height": 45
+  },
+  "hero": {
+    "width": 252,
+    "height": 126
+  },
+  "arenas": {
+    "corals": {
+      "thumb": [
+        {
+          "glyph": "\ue000",
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue001",
+          "x": 0,
+          "y": 9,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue002",
+          "x": 0,
+          "y": 18,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue003",
+          "x": 0,
+          "y": 27,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue004",
+          "x": 0,
+          "y": 36,
+          "width": 84,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue200",
+          "x": 0,
+          "y": 0,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue201",
+          "x": 0,
+          "y": 9,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue202",
+          "x": 0,
+          "y": 18,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue203",
+          "x": 0,
+          "y": 27,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue204",
+          "x": 0,
+          "y": 36,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue205",
+          "x": 0,
+          "y": 45,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue206",
+          "x": 0,
+          "y": 54,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue207",
+          "x": 0,
+          "y": 63,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue208",
+          "x": 0,
+          "y": 72,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue209",
+          "x": 0,
+          "y": 81,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue20a",
+          "x": 0,
+          "y": 90,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue20b",
+          "x": 0,
+          "y": 99,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue20c",
+          "x": 0,
+          "y": 108,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue20d",
+          "x": 0,
+          "y": 117,
+          "width": 252,
+          "height": 9
+        }
+      ]
+    },
+    "siege": {
+      "thumb": [
+        {
+          "glyph": "\ue010",
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue011",
+          "x": 0,
+          "y": 9,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue012",
+          "x": 0,
+          "y": 18,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue013",
+          "x": 0,
+          "y": 27,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue014",
+          "x": 0,
+          "y": 36,
+          "width": 84,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue220",
+          "x": 0,
+          "y": 0,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue221",
+          "x": 0,
+          "y": 9,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue222",
+          "x": 0,
+          "y": 18,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue223",
+          "x": 0,
+          "y": 27,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue224",
+          "x": 0,
+          "y": 36,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue225",
+          "x": 0,
+          "y": 45,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue226",
+          "x": 0,
+          "y": 54,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue227",
+          "x": 0,
+          "y": 63,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue228",
+          "x": 0,
+          "y": 72,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue229",
+          "x": 0,
+          "y": 81,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue22a",
+          "x": 0,
+          "y": 90,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue22b",
+          "x": 0,
+          "y": 99,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue22c",
+          "x": 0,
+          "y": 108,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue22d",
+          "x": 0,
+          "y": 117,
+          "width": 252,
+          "height": 9
+        }
+      ]
+    },
+    "fort_vengeance": {
+      "thumb": [
+        {
+          "glyph": "\ue020",
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue021",
+          "x": 0,
+          "y": 9,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue022",
+          "x": 0,
+          "y": 18,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue023",
+          "x": 0,
+          "y": 27,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue024",
+          "x": 0,
+          "y": 36,
+          "width": 84,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue240",
+          "x": 0,
+          "y": 0,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue241",
+          "x": 0,
+          "y": 9,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue242",
+          "x": 0,
+          "y": 18,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue243",
+          "x": 0,
+          "y": 27,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue244",
+          "x": 0,
+          "y": 36,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue245",
+          "x": 0,
+          "y": 45,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue246",
+          "x": 0,
+          "y": 54,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue247",
+          "x": 0,
+          "y": 63,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue248",
+          "x": 0,
+          "y": 72,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue249",
+          "x": 0,
+          "y": 81,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue24a",
+          "x": 0,
+          "y": 90,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue24b",
+          "x": 0,
+          "y": 99,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue24c",
+          "x": 0,
+          "y": 108,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue24d",
+          "x": 0,
+          "y": 117,
+          "width": 252,
+          "height": 9
+        }
+      ]
+    }
+  }
+}
