@@ -380,7 +380,7 @@ A player head draws with the `core/entity` pipeline (RenderType entityTranslucen
 cube (head net u 0..32, hat net u 32..64). The shader makes such a cube show another body part.
 
 Marker, in the vertex shader (all must hold): `textureSize(Sampler0, 0) == 64x64`; block light
-`UV2.x / 16` in 1..7; `30 <= length(Position) <= 56` (Position is camera-relative). The block light is
+`UV2.x / 16` in 1..7; `20 <= length(Position) <= 140` (Position is camera-relative). The block light is
 the part code: 1 torso, 2 right arm, 3 left arm, 4 right arm slim, 5 left arm slim, 6 right leg,
 7 left leg (0 = head, never remapped). A marked vertex samples the lightmap with block light 0 (sky light
 only, the display's sky value) and passes the code as `flat int sgimpPart` (-1 = vanilla, location 8 on 26.3).
@@ -407,7 +407,7 @@ and compiles every define variant against each client's own includes (glslangVal
 CI, versions without a local jar in `~/.minecraft/versions` are skipped).
 
 Known limits: a decorative player head (or any 64x64-skin model drawn through `core/entity`, such as
-a player-skin entity) 30–56 blocks from the camera, lit by block light of exactly 1..7, is drawn remapped
+a player-skin entity) 20–140 blocks from the camera, lit by block light of exactly 1..7, is drawn remapped
 (the lightmap's block light is ignored too). The flag is per vertex and `flat`, so a triangle whose
 provoking vertex is just outside the distance band is vanilla.
 
