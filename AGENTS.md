@@ -417,7 +417,10 @@ provoking vertex is just outside the distance band is vanilla.
 written by SovereignGuns: `./gradlew generateImpostorPack -PpackRoot=<this pack> [-PclientJar=<1.21.8 client jar>]`.
 The task wipes and rewrites those folders, so never edit them by hand. Skin parts are `minecraft:player_head`
 special models whose base model only holds a `display.fixed` transform that squeezes the skull onto the part box
-(contract: front toward +Z, player's right = -X, joint pivot at the display origin); armor is
+(contract: front toward +Z, player's right = -X, joint pivot at the display origin). Each skin special model
+also carries vanilla 26.x's player_head `transformation` (translate 0.5,0,0.5, rotation 180 deg about X): from
+26.1 the skull renderer no longer applies that placement itself, so without it every part is offset by an
+amount that depends on its scale; 1.21.8–1.21.11 ignore the field and apply the same matrix themselves. Armor is
 [ArmorModel](https://github.com/toxicity188/ArmorModel) (MIT, `LICENSE-ARMORMODEL`, build-time only, never
 shaded into the plugin) built from the vanilla 1.21.8 equipment textures, without trims, fitted onto each part
 box. Armor is chosen by `custom_model_data` strings (index 0/1 = leather, chainmail, iron, gold, diamond,
