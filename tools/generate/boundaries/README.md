@@ -65,3 +65,7 @@ GUI text targets above gain a fragment file: base and `format_84` `rendertype_te
   `PlayerModel` parts (base box and outer layer each, outer texels with alpha < 0.5 fall through to the box's far
   inner face), skin read with `texelFetch` from `Sampler0`, lit like `Lighting.Entry.ENTITY_IN_UI`, posed like
   `InventoryScreen.extractEntityInInventoryFollowsMouse`, arms swaying with `GameTime`.
+
+Dialogs (contract v2): a glyph whose shadow colour has alpha `0x60..0x6F` carries a dialog viewport
+(box `6n x 9n` px, left `floor(Wi/2) + 4dx`, top `clamp(Hi - below, 33, 63) + 4 + 9 line`); its shadow quad
+draws the model, and its main quad (colour `#000D02`, tag role 2) is collapsed.

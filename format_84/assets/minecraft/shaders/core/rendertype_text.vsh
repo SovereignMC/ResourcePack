@@ -81,7 +81,10 @@ bool playerModelVertex(vec4 clipPos, vec4 color, vec2 uv, mat4 projMat, float ga
     int r = int(floor(color.r * 255.0 + 0.5));
     int g = int(floor(color.g * 255.0 + 0.5));
     int b = int(floor(color.b * 255.0 + 0.5));
-    if ((g & 15) != 13 || (b & 3) > 1) {
+    int a = int(floor(color.a * 255.0 + 0.5));
+    // dialog shadow quad: alpha 0x60..0x6F; chest or hidden main quad: model tag in green
+    bool dialog = (a >> 4) == 6;
+    if (!dialog && ((g & 15) != 13 || (b & 3) > 2)) {
         return false;
     }
     // only the skin's face quad of a player glyph: u and v each 8/64 or 16/64
@@ -93,25 +96,52 @@ bool playerModelVertex(vec4 clipPos, vec4 color, vec2 uv, mat4 projMat, float ga
     if (!(uLo || uHi) || !(vLo || vHi)) {
         return false;
     }
-    int role = b & 3;
-    int col = r >> 4;
-    int width = (r & 15) + 1;
-    int row = g >> 5;
-    int height = (b >> 5) + 1;
-    int rows = ((b >> 2) & 7) + 1;
-    if (col + width > 9 || row + height > rows || rows > 6) {
-        return false;
+    if (!dialog && (b & 3) == 2) {
+        // the main quad of a dialog glyph: its shadow draws the model, the face is hidden
+        outPos = vec4(-4.0 * clipPos.w, -4.0 * clipPos.w, clipPos.z, clipPos.w);
+        return true;
     }
     float W = 2.0 / abs(projMat[0][0]);
     float H = 2.0 / abs(projMat[1][1]);
     float Wi = ceil(W - 0.01);
     float Hi = ceil(H - 0.01);
-    vec2 origin = vec2(floor((Wi - 176.0) * 0.5) + 7.0 + 18.0 * float(col),
-                       floor((Hi - float(114 + 18 * rows)) * 0.5) + 17.0 + 18.0 * float(row));
-    vec2 size = vec2(18.0 * float(width), 18.0 * float(height));
     vec2 corner = vec2(uHi ? 1.0 : 0.0, vHi ? 1.0 : 0.0);
+    // top-left of the glyph's main quad (a shadow quad sits 1 px right and down of it)
     vec2 glyph = vec2((clipPos.x / clipPos.w - projMat[3][0]) / projMat[0][0],
-                      (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1]) - corner * 8.0;
+                      (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1]) - corner * 8.0
+                 - (dialog ? vec2(1.0) : vec2(0.0));
+    vec2 origin;
+    vec2 size;
+    int role;
+    int slim;
+    if (dialog) {
+        int lines = (a & 15) + 4;
+        int dx = r >= 128 ? r - 256 : r;
+        int bodyBelow = g | ((b & 1) << 8);
+        slim = (b >> 1) & 1;
+        role = (b >> 2) & 1;
+        int line = b >> 3;
+        size = vec2(6.0 * float(lines), 9.0 * float(lines));
+        origin = vec2(floor(Wi * 0.5) + 4.0 * float(dx),
+                      clamp(Hi - float(bodyBelow), 33.0, 63.0) + 4.0 + 9.0 * float(line));
+        if (origin.x < 0.0 || origin.y < 0.0 || origin.x + size.x > Wi || origin.y + size.y > Hi) {
+            return false;
+        }
+    } else {
+        role = b & 3;
+        slim = (g >> 4) & 1;
+        int col = r >> 4;
+        int width = (r & 15) + 1;
+        int row = g >> 5;
+        int height = (b >> 5) + 1;
+        int rows = ((b >> 2) & 7) + 1;
+        if (col + width > 9 || row + height > rows || rows > 6) {
+            return false;
+        }
+        origin = vec2(floor((Wi - 176.0) * 0.5) + 7.0 + 18.0 * float(col),
+                      floor((Hi - float(114 + 18 * rows)) * 0.5) + 17.0 + 18.0 * float(row));
+        size = vec2(18.0 * float(width), 18.0 * float(height));
+    }
     vec2 mouse = origin + size * 0.5;
     if (role == 1) {
         // tooltip at (mouse.x + 12, mouse.y - 12), glyph top 1 px above the line; flipped left at the right edge
@@ -123,7 +153,7 @@ bool playerModelVertex(vec4 clipPos, vec4 color, vec2 uv, mat4 projMat, float ga
                   clipPos.z, clipPos.w);
     local = corner * size;
     rect = vec4(size, mouse - origin);
-    params = vec4(float(role + 1), float((g >> 4) & 1), gameTime * 24000.0, 0.0);
+    params = vec4(float(role + 1), float(slim), gameTime * 24000.0, 0.0);
     return true;
 }
 

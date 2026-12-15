@@ -440,7 +440,9 @@ The same generator also writes the GUI text shaders that pin HUD text (contract
 `SovereignTinsel/docs/HUD_PIN.md`) and draw a 3D player model in a chest GUI (contract
 `SovereignTinsel/docs/PLAYER_MODEL.md`; change both together). A `player` text glyph (1.21.9+,
 `hat: false`) whose colour carries the model tag (`G & 0x0F == 0x0D`) is moved over a viewport of
-chest slots, and the fragment shader ray-marches the vanilla player boxes from the bound 64×64
+chest slots (or, for a dialog glyph, whose shadow colour carries the dialog tag `A >> 4 == 6`, over a
+box in the dialog body: the shadow quad draws the model and the main quad, colour `#000D02`, is hidden), and the
+fragment shader ray-marches the vanilla player boxes from the bound 64×64
 skin, turned toward the cursor (the glyph sits in a filler item's tooltip, which the client places
 at the cursor). Files: base `rendertype_text.{vsh,fsh}` (1.21.8-1.21.11; 1.21.8 has no `player`
 glyph, so the path never runs there), `format_84` same names, `format_88` `text.{vsh,fsh}` and
