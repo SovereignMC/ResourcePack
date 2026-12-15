@@ -85,6 +85,10 @@ bool wallVertex(vec4 color, vec3 position, int corner, float gameTime,
 #endif
 
 #ifdef IS_GUI
+layout(location = 7) out vec2 pmLocal;
+layout(location = 8) flat out vec4 pmRect;
+layout(location = 9) flat out vec4 pmParams;
+
 vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 outColor) {
     outColor = color;
     int r = int(floor(color.r * 255.0 + 0.5));
@@ -107,6 +111,9 @@ vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 ou
     float y = (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1];
     float nx;
     float ny;
+    float band = floor((x - hw) / 1024.0 + 0.5);
+    x -= 1024.0 * band;
+    y += band;
     y -= 128.0 * float(lift);
     if (!side) {
         nx = hw + k * (x - hw);
@@ -126,6 +133,61 @@ vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 ou
                 clipPos.z, clipPos.w);
 }
 
+bool playerModelVertex(vec4 clipPos, vec4 color, vec2 uv, mat4 projMat, float gameTime,
+                       out vec4 outPos, out vec2 local, out vec4 rect, out vec4 params) {
+    outPos = clipPos;
+    local = vec2(0.0);
+    rect = vec4(0.0);
+    params = vec4(0.0);
+    int r = int(floor(color.r * 255.0 + 0.5));
+    int g = int(floor(color.g * 255.0 + 0.5));
+    int b = int(floor(color.b * 255.0 + 0.5));
+    if ((g & 15) != 13 || (b & 3) > 1) {
+        return false;
+    }
+    // only the skin's face quad of a player glyph: u and v each 8/64 or 16/64
+    vec2 q = uv * 64.0;
+    bool uLo = abs(q.x - 8.0) < 0.01;
+    bool uHi = abs(q.x - 16.0) < 0.01;
+    bool vLo = abs(q.y - 8.0) < 0.01;
+    bool vHi = abs(q.y - 16.0) < 0.01;
+    if (!(uLo || uHi) || !(vLo || vHi)) {
+        return false;
+    }
+    int role = b & 3;
+    int col = r >> 4;
+    int width = (r & 15) + 1;
+    int row = g >> 5;
+    int height = (b >> 5) + 1;
+    int rows = ((b >> 2) & 7) + 1;
+    if (col + width > 9 || row + height > rows || rows > 6) {
+        return false;
+    }
+    float W = 2.0 / abs(projMat[0][0]);
+    float H = 2.0 / abs(projMat[1][1]);
+    float Wi = ceil(W - 0.01);
+    float Hi = ceil(H - 0.01);
+    vec2 origin = vec2(floor((Wi - 176.0) * 0.5) + 7.0 + 18.0 * float(col),
+                       floor((Hi - float(114 + 18 * rows)) * 0.5) + 17.0 + 18.0 * float(row));
+    vec2 size = vec2(18.0 * float(width), 18.0 * float(height));
+    vec2 corner = vec2(uHi ? 1.0 : 0.0, vHi ? 1.0 : 0.0);
+    vec2 glyph = vec2((clipPos.x / clipPos.w - projMat[3][0]) / projMat[0][0],
+                      (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1]) - corner * 8.0;
+    vec2 mouse = origin + size * 0.5;
+    if (role == 1) {
+        // tooltip at (mouse.x + 12, mouse.y - 12), glyph top 1 px above the line; flipped left at the right edge
+        mouse = vec2(glyph.x > Wi - 7.99 ? glyph.x + 20.0 : glyph.x - 12.0, glyph.y + 13.0);
+    }
+    vec2 p = origin + corner * size;
+    outPos = vec4((projMat[0][0] * p.x + projMat[3][0]) * clipPos.w,
+                  (projMat[1][1] * p.y + projMat[3][1]) * clipPos.w,
+                  clipPos.z, clipPos.w);
+    local = corner * size;
+    rect = vec4(size, mouse - origin);
+    params = vec4(float(role + 1), float((g >> 4) & 1), gameTime * 24000.0, 0.0);
+    return true;
+}
+
 #endif
 
 void main() {
@@ -142,7 +204,10 @@ void main() {
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
     vertexColor = Color * sample_lightmap(Sampler2, UV2);
 #elif defined(IS_GUI)
-    gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+    vertexColor = Color;
+    if (!playerModelVertex(gl_Position, Color, UV0, ProjMat, GameTime, gl_Position, pmLocal, pmRect, pmParams)) {
+        gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+    }
 #else
     vertexColor = Color;
 #endif

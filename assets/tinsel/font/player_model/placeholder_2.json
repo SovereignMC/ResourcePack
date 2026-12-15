@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "tinsel:font/player_model/placeholder.png",
+      "ascent": -9,
+      "height": 25,
+      "chars": [
+        "\uE000"
+      ]
+    }
+  ]
+}

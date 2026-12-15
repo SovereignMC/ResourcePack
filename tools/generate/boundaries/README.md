@@ -49,3 +49,19 @@ vertex shader changes: a tagged glyph is moved in clip space and drawn with colo
 | 26.3 | `format_97/.../text.vsh` (shared with the wall shader) | `IS_GUI` define |
 
 `ScreenSize` comes from `globals.glsl` (the Globals UBO) in every version.
+
+## Player model (GUI text)
+
+The script also writes the chest-GUI player model (`PM_VS` / `PM_FS`, functions `playerModelVertex` and
+`playerModelColor`). Contract: `SovereignTinsel/docs/PLAYER_MODEL.md`. It needs the fragment shader too, so the
+GUI text targets above gain a fragment file: base and `format_84` `rendertype_text.fsh`, `format_88` `text.fsh`
+(26.2's vanilla `text.fsh` plus the model under `IS_GUI`), and `format_97`'s shared `text.fsh`.
+
+- Vertex: in the GUI, before `hudPin` (the tags never meet), a glyph with `(g & 15) == 13`, role `b & 3` of 0 or 1,
+  and texture coordinates exactly the skin face (`u`, `v` each `8/64` or `16/64`, i.e. a `player` glyph with the hat
+  off) is moved over the chest viewport named by the tag. The cursor is the tooltip origin (glyph top-left minus
+  `(12, -13)`) for role 1, the viewport centre for role 0. Flat varyings carry the viewport size, cursor and role.
+- Fragment: the vanilla entity-box panel (black, 1 px bevel) and an orthographic ray cast against the six vanilla
+  `PlayerModel` parts (base box and outer layer each, outer texels with alpha < 0.5 fall through to the box's far
+  inner face), skin read with `texelFetch` from `Sampler0`, lit like `Lighting.Entry.ENTITY_IN_UI`, posed like
+  `InventoryScreen.extractEntityInInventoryFollowsMouse`, arms swaying with `GameTime`.

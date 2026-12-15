@@ -14,7 +14,16 @@ size in framebuffer pixels whatever the GUI scale and stay anchored to a screen 
 (tag, layout space, maths) is ``SovereignTinsel/docs/HUD_PIN.md``; the same maths is mirrored in
 ``tools/verify/hud_pin_math.py``. Keep the three in step.
 
-All versions share the GLSL below (``WALL_VS`` / ``WALL_FS`` / ``HUD_VS``); only the vanilla shell
+Contract version 3 adds a row band: a tagged glyph drawn b * 1024 layout px right of where it belongs
+(b = floor((x - hw) / 1024 + 0.5), glyphs of version 1/2 are within +-512 px of the centre, so b = 0) is moved
+back by 1024 b and lowered by b px, before the lift. A font then needs one row per 64 screen rows instead of one
+per row (PlaneChase HUD fonts, tools/generate/planechase-hud).
+
+3. Player model in a chest GUI. A ``player`` text glyph (1.21.9+) whose colour carries the model tag is moved
+over a viewport of chest slots and the fragment shader ray-marches the player's boxes from the bound skin,
+looking at the cursor (the glyph sits in a filler item's tooltip). Contract: ``SovereignTinsel/docs/PLAYER_MODEL.md``.
+
+All versions share the GLSL below (``WALL_VS`` / ``WALL_FS`` / ``HUD_VS`` / ``PM_VS`` / ``PM_FS``); only the vanilla shell
 around it differs per client. Edit the GLSL here and rerun:
 
     python3 -I tools/generate/boundaries/boundary_shaders.py            # write
@@ -27,12 +36,15 @@ Targets (see README.md for the reasoning behind each):
     format_88/.../core/text_background.{vsh,fsh}                          26.2            (IS_SEE_THROUGH)
     format_97/.../core/text.{vsh,fsh}                                     26.3            (shared with all text)
 
-Walls patch the files above (vertex + fragment). HUD pinning patches the GUI text vertex shader:
+Walls patch the files above (vertex + fragment). HUD pinning and the player model patch the GUI text shaders
+(the model needs the fragment shader too):
 
-    assets/minecraft/shaders/core/rendertype_text.vsh                     1.21.8 - 1.21.11 (GUI = orthographic ProjMat)
-    format_84/.../core/rendertype_text.vsh                                26.1 - 26.1.2   (GUI = orthographic ProjMat)
-    format_88/.../core/text.vsh                                           26.2            (#ifdef IS_GUI)
-    format_97/.../core/text.vsh                                           26.3            (#ifdef IS_GUI; the file above)
+    assets/minecraft/shaders/core/rendertype_text.{vsh,fsh}               1.21.8 - 1.21.11 (GUI = orthographic ProjMat)
+    format_84/.../core/rendertype_text.{vsh,fsh}                          26.1 - 26.1.2   (GUI = orthographic ProjMat)
+    format_88/.../core/text.{vsh,fsh}                                     26.2            (#ifdef IS_GUI)
+    format_97/.../core/text.{vsh,fsh}                                     26.3            (#ifdef IS_GUI; the file above)
+
+1.21.8 has no ``player`` glyph, so the model path never runs there; the shader is the same file as 1.21.9 - 1.21.11.
 """
 from __future__ import annotations
 
@@ -182,6 +194,7 @@ vec4 wallColor(vec4 local, vec4 params, float code) {
 # Returns the clip position to use and writes the colour to draw with. An untagged vertex is
 # returned unchanged. The inverse/forward steps use ProjMat's own scale and offset, so the
 # GUI's pixel grid (x from the left edge, y from the top edge) needs no sign assumptions.
+# Version 3: the row band (see the module docstring) is decoded from x right after x and y are known.
 HUD_VS = """\
 vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 outColor) {
     outColor = color;
@@ -205,6 +218,9 @@ vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 ou
     float y = (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1];
     float nx;
     float ny;
+    float band = floor((x - hw) / 1024.0 + 0.5);
+    x -= 1024.0 * band;
+    y += band;
     y -= 128.0 * float(lift);
     if (!side) {
         nx = hw + k * (x - hw);
@@ -226,6 +242,232 @@ vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 ou
 """
 
 # --------------------------------------------------------------------------------------------
+# Shared player model GLSL (contract: SovereignTinsel/docs/PLAYER_MODEL.md)
+# --------------------------------------------------------------------------------------------
+
+# Vertex side. Call only for the GUI's orthographic projection, before hudPin (the two tags never
+# meet). A `player` text glyph (hat off) whose colour carries the model tag is moved over the
+# chest viewport the tag names. Returns false, changing nothing, for every other vertex.
+#   local   smooth: GUI px inside the viewport
+#   rect    flat: (viewport width, height, cursor x, cursor y), GUI px, cursor relative to the viewport
+#   params  flat: (1 + role, slim, game ticks, 0); params.x == 0 means "not a model"
+PM_VS = """\
+bool playerModelVertex(vec4 clipPos, vec4 color, vec2 uv, mat4 projMat, float gameTime,
+                       out vec4 outPos, out vec2 local, out vec4 rect, out vec4 params) {
+    outPos = clipPos;
+    local = vec2(0.0);
+    rect = vec4(0.0);
+    params = vec4(0.0);
+    int r = int(floor(color.r * 255.0 + 0.5));
+    int g = int(floor(color.g * 255.0 + 0.5));
+    int b = int(floor(color.b * 255.0 + 0.5));
+    if ((g & 15) != 13 || (b & 3) > 1) {
+        return false;
+    }
+    // only the skin's face quad of a player glyph: u and v each 8/64 or 16/64
+    vec2 q = uv * 64.0;
+    bool uLo = abs(q.x - 8.0) < 0.01;
+    bool uHi = abs(q.x - 16.0) < 0.01;
+    bool vLo = abs(q.y - 8.0) < 0.01;
+    bool vHi = abs(q.y - 16.0) < 0.01;
+    if (!(uLo || uHi) || !(vLo || vHi)) {
+        return false;
+    }
+    int role = b & 3;
+    int col = r >> 4;
+    int width = (r & 15) + 1;
+    int row = g >> 5;
+    int height = (b >> 5) + 1;
+    int rows = ((b >> 2) & 7) + 1;
+    if (col + width > 9 || row + height > rows || rows > 6) {
+        return false;
+    }
+    float W = 2.0 / abs(projMat[0][0]);
+    float H = 2.0 / abs(projMat[1][1]);
+    float Wi = ceil(W - 0.01);
+    float Hi = ceil(H - 0.01);
+    vec2 origin = vec2(floor((Wi - 176.0) * 0.5) + 7.0 + 18.0 * float(col),
+                       floor((Hi - float(114 + 18 * rows)) * 0.5) + 17.0 + 18.0 * float(row));
+    vec2 size = vec2(18.0 * float(width), 18.0 * float(height));
+    vec2 corner = vec2(uHi ? 1.0 : 0.0, vHi ? 1.0 : 0.0);
+    vec2 glyph = vec2((clipPos.x / clipPos.w - projMat[3][0]) / projMat[0][0],
+                      (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1]) - corner * 8.0;
+    vec2 mouse = origin + size * 0.5;
+    if (role == 1) {
+        // tooltip at (mouse.x + 12, mouse.y - 12), glyph top 1 px above the line; flipped left at the right edge
+        mouse = vec2(glyph.x > Wi - 7.99 ? glyph.x + 20.0 : glyph.x - 12.0, glyph.y + 13.0);
+    }
+    vec2 p = origin + corner * size;
+    outPos = vec4((projMat[0][0] * p.x + projMat[3][0]) * clipPos.w,
+                  (projMat[1][1] * p.y + projMat[3][1]) * clipPos.w,
+                  clipPos.z, clipPos.w);
+    local = corner * size;
+    rect = vec4(size, mouse - origin);
+    params = vec4(float(role + 1), float((g >> 4) & 1), gameTime * 24000.0, 0.0);
+    return true;
+}
+"""
+
+# Fragment side: the viewport panel and the ray-marched player model (orthographic, vanilla
+# PlayerModel boxes and skin UVs, vanilla GUI entity lighting). Space: x right, y down, z into
+# the screen, model units (1/16 block); the model faces -z. Opaque output.
+PM_FS = """\
+vec3 pmRotX(vec3 p, float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return vec3(p.x, p.y * c + p.z * s, -p.y * s + p.z * c);
+}
+
+vec3 pmRotY(vec3 p, float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return vec3(p.x * c - p.z * s, p.y, p.x * s + p.z * c);
+}
+
+vec3 pmRotZ(vec3 p, float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return vec3(p.x * c - p.y * s, p.x * s + p.y * c, p.z);
+}
+
+// look = (body yaw, whole-model pitch about model y 8); rot = part rotation (x, then y, then z)
+vec3 pmToScreen(vec3 v, vec3 rot, vec2 look) {
+    return pmRotX(pmRotY(pmRotZ(pmRotY(pmRotX(v, rot.x), rot.y), rot.z), look.x), look.y);
+}
+
+float pmCell(float f, float n) {
+    return min(floor(clamp(f, 0.0, 1.0) * n), n - 1.0);
+}
+
+// skin texel of the face hit at local point h: axis 0/1/2 = x/y/z, side -1/+1 = the face's outward normal
+vec4 pmTexel(sampler2D skin, vec3 h, int axis, float side, vec3 lo, vec3 hi, vec3 sz, vec2 tex) {
+    vec3 f = (h - lo) / (hi - lo);
+    vec2 uv;
+    if (axis == 2) {
+        uv = side < 0.0 ? vec2(tex.x + sz.z + pmCell(f.x, sz.x), tex.y + sz.z + pmCell(f.y, sz.y))
+                        : vec2(tex.x + 2.0 * sz.z + sz.x + pmCell(1.0 - f.x, sz.x), tex.y + sz.z + pmCell(f.y, sz.y));
+    } else if (axis == 0) {
+        uv = side < 0.0 ? vec2(tex.x + pmCell(1.0 - f.z, sz.z), tex.y + sz.z + pmCell(f.y, sz.y))
+                        : vec2(tex.x + sz.z + sz.x + pmCell(f.z, sz.z), tex.y + sz.z + pmCell(f.y, sz.y));
+    } else {
+        uv = side < 0.0 ? vec2(tex.x + sz.z + pmCell(f.x, sz.x), tex.y + pmCell(1.0 - f.z, sz.z))
+                        : vec2(tex.x + sz.z + sz.x + pmCell(f.x, sz.x), tex.y + pmCell(1.0 - f.z, sz.z));
+    }
+    return texelFetch(skin, ivec2(uv), 0);
+}
+
+// vanilla Lighting.Entry.ENTITY_IN_UI with minecraft_mix_light (here z points into the screen)
+float pmLight(vec3 n) {
+    vec3 l0 = vec3(0.2, -1.0, -1.0) * 0.7001400420;
+    vec3 l1 = vec3(-0.2, -1.0, 0.0) * 0.9805806757;
+    return min(1.0, 0.4 + 0.6 * (max(dot(n, l0), 0.0) + max(dot(n, l1), 0.0)));
+}
+
+int pmAxis(vec3 t, float v) {
+    return t.x == v ? 0 : (t.y == v ? 1 : 2);
+}
+
+// Ray (o, d) in part space against the box lo..hi (inflated for an outer layer); keeps the nearest
+// opaque hit. An outer-layer texel with alpha < 0.5 lets the ray through to the box's far inner face.
+void pmBox(sampler2D skin, vec3 o, vec3 d, vec3 lo, vec3 hi, vec3 sz, vec2 tex, bool outer, mat3 toScreen,
+           inout float bestT, inout vec3 best) {
+    vec3 dd = vec3(abs(d.x) < 1e-6 ? 1e-6 : d.x, abs(d.y) < 1e-6 ? 1e-6 : d.y, abs(d.z) < 1e-6 ? 1e-6 : d.z);
+    vec3 t0 = (lo - o) / dd;
+    vec3 t1 = (hi - o) / dd;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    float tn = max(max(tmin.x, tmin.y), tmin.z);
+    float tf = min(min(tmax.x, tmax.y), tmax.z);
+    if (tn > tf || tn >= bestT) {
+        return;
+    }
+    int a = pmAxis(tmin, tn);
+    float side = dd[a] > 0.0 ? -1.0 : 1.0;
+    vec4 c = pmTexel(skin, o + d * tn, a, side, lo, hi, sz, tex);
+    vec3 n = vec3(0.0);
+    if (!outer || c.a >= 0.5) {
+        n[a] = side;
+        bestT = tn;
+        best = c.rgb * pmLight(toScreen * n);
+        return;
+    }
+    if (tf >= bestT) {
+        return;
+    }
+    a = pmAxis(tmax, tf);
+    side = dd[a] > 0.0 ? 1.0 : -1.0;
+    c = pmTexel(skin, o + d * tf, a, side, lo, hi, sz, tex);
+    if (c.a >= 0.5) {
+        n[a] = side;
+        bestT = tf;
+        best = c.rgb * pmLight(toScreen * n);
+    }
+}
+
+// One model part: pivot and rotation, its base box (lo, size, skin offset) and outer box (skin offset, growth).
+void pmPart(sampler2D skin, vec3 so, vec3 sd, vec2 look, vec3 pivot, vec3 rot, vec3 lo, vec3 sz,
+            vec2 tex, vec2 outerTex, float grow, inout float bestT, inout vec3 best) {
+    mat3 m = mat3(pmToScreen(vec3(1.0, 0.0, 0.0), rot, look),
+                  pmToScreen(vec3(0.0, 1.0, 0.0), rot, look),
+                  pmToScreen(vec3(0.0, 0.0, 1.0), rot, look));
+    vec3 centre = vec3(0.0, 8.0, 0.0);
+    vec3 ps = centre + pmToScreen(pivot - centre, vec3(0.0), look);
+    mat3 mt = transpose(m);
+    vec3 o = mt * (so - ps);
+    vec3 d = mt * sd;
+    pmBox(skin, o, d, lo, lo + sz, sz, tex, false, m, bestT, best);
+    pmBox(skin, o, d, lo - grow, lo + sz + grow, sz, outerTex, true, m, bestT, best);
+}
+
+vec4 playerModelColor(sampler2D skin, vec2 local, vec4 rect, vec4 params) {
+    vec2 size = rect.xy;
+    bool left = local.x < 1.0;
+    bool top = local.y < 1.0;
+    bool right = local.x >= size.x - 1.0;
+    bool bottom = local.y >= size.y - 1.0;
+    // the vanilla inventory's entity box: black, 1 px bevel
+    if ((top && right) || (bottom && left)) {
+        return vec4(vec3(139.0 / 255.0), 1.0);
+    }
+    if (top || left) {
+        return vec4(vec3(55.0 / 255.0), 1.0);
+    }
+    if (bottom || right) {
+        return vec4(1.0);
+    }
+    vec2 c = size * 0.5;
+    float k = max(0.25, min((size.y - 4.0) / 33.0, (size.x - 4.0) / 20.0));
+    float deg20 = 20.0 * 0.0174532925;
+    vec2 look = vec2(atan((rect.z - c.x) / 40.0), atan((c.y - rect.w) / 40.0)) * deg20;
+    float t = params.z;
+    float swayZ = cos(t * 0.09) * 0.05 + 0.05;
+    float swayX = sin(t * 0.067) * 0.05;
+    bool slim = params.y > 0.5;
+    float arm = slim ? 3.0 : 4.0;
+
+    vec3 so = vec3((local - c) / k + vec2(0.0, 8.0), -64.0);
+    vec3 sd = vec3(0.0, 0.0, 1.0);
+    float bestT = 1e9;
+    vec3 best = vec3(0.0);
+    // head: relative yaw and pitch equal to the body's
+    pmPart(skin, so, sd, look, vec3(0.0), vec3(look.y, look.x, 0.0), vec3(-4.0, -8.0, -4.0), vec3(8.0),
+           vec2(0.0, 0.0), vec2(32.0, 0.0), 0.5, bestT, best);
+    pmPart(skin, so, sd, look, vec3(0.0), vec3(0.0), vec3(-4.0, 0.0, -2.0), vec3(8.0, 12.0, 4.0),
+           vec2(16.0, 16.0), vec2(16.0, 32.0), 0.25, bestT, best);
+    // arms: AnimationUtils.bobArms (vanilla xRot is the opposite sense of pmRotX)
+    pmPart(skin, so, sd, look, vec3(-5.0, 2.0, 0.0), vec3(-swayX, 0.0, swayZ), vec3(slim ? -2.0 : -3.0, -2.0, -2.0),
+           vec3(arm, 12.0, 4.0), vec2(40.0, 16.0), vec2(40.0, 32.0), 0.25, bestT, best);
+    pmPart(skin, so, sd, look, vec3(5.0, 2.0, 0.0), vec3(swayX, 0.0, -swayZ), vec3(-1.0, -2.0, -2.0),
+           vec3(arm, 12.0, 4.0), vec2(32.0, 48.0), vec2(48.0, 48.0), 0.25, bestT, best);
+    pmPart(skin, so, sd, look, vec3(-1.9, 12.0, 0.0), vec3(0.0), vec3(-2.0, 0.0, -2.0), vec3(4.0, 12.0, 4.0),
+           vec2(0.0, 16.0), vec2(0.0, 32.0), 0.25, bestT, best);
+    pmPart(skin, so, sd, look, vec3(1.9, 12.0, 0.0), vec3(0.0), vec3(-2.0, 0.0, -2.0), vec3(4.0, 12.0, 4.0),
+           vec2(16.0, 48.0), vec2(0.0, 48.0), 0.25, bestT, best);
+    return vec4(best, 1.0);
+}
+"""
+
+# --------------------------------------------------------------------------------------------
 # Per-version shells
 # --------------------------------------------------------------------------------------------
 
@@ -240,7 +482,9 @@ HUD_HEADER = """\
 // SovereignMC pinned HUD text, port of vanilla {vanilla} ({version}).
 // GENERATED by tools/generate/boundaries/boundary_shaders.py: edit the generator, not this file.
 // GUI text whose colour carries the HUD tag is drawn at a fixed size and pinned to a screen
-// edge (contract: SovereignTinsel/docs/HUD_PIN.md); all other text renders exactly like vanilla.
+// edge (contract: SovereignTinsel/docs/HUD_PIN.md). A GUI player-head glyph carrying the model tag
+// becomes a 3D player model in a chest viewport (SovereignTinsel/docs/PLAYER_MODEL.md).
+// All other text renders exactly like vanilla.
 """
 
 # GUI text vertex shader, 1.21.8 - 26.1.2: GUI and world text share core/rendertype_text, so the
@@ -266,12 +510,20 @@ out float sphericalVertexDistance;
 out float cylindricalVertexDistance;
 out vec4 vertexColor;
 out vec2 texCoord0;
+out vec2 pmLocal;
+flat out vec4 pmRect;
+flat out vec4 pmParams;
 
 @HUD_VS@
+@PM_VS@
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
     vec4 hudColor = Color;
-    if (abs(ProjMat[2][3]) < 1e-5) {
+    pmLocal = vec2(0.0);
+    pmRect = vec4(0.0);
+    pmParams = vec4(0.0);
+    if (abs(ProjMat[2][3]) < 1e-5
+            && !playerModelVertex(gl_Position, Color, UV0, ProjMat, GameTime, gl_Position, pmLocal, pmRect, pmParams)) {
         gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, hudColor);
     }
 
@@ -279,6 +531,41 @@ void main() {
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
     vertexColor = hudColor * @LIGHT@;
     texCoord0 = UV0;
+}
+"""
+
+# GUI text fragment shader, 1.21.8 - 26.1.2 (vanilla rendertype_text.fsh plus the player model).
+# Placeholders: @HEADER@ @VERSION@ @PM_FS@
+HUD_CLASSIC_FSH = """\
+#version @VERSION@
+
+@HEADER@
+#moj_import <minecraft:fog.glsl>
+#moj_import <minecraft:dynamictransforms.glsl>
+
+uniform sampler2D Sampler0;
+
+in float sphericalVertexDistance;
+in float cylindricalVertexDistance;
+in vec4 vertexColor;
+in vec2 texCoord0;
+in vec2 pmLocal;
+flat in vec4 pmRect;
+flat in vec4 pmParams;
+
+out vec4 fragColor;
+
+@PM_FS@
+void main() {
+    if (pmParams.x > 0.5) {
+        fragColor = playerModelColor(Sampler0, pmLocal, pmRect, pmParams);
+        return;
+    }
+    vec4 color = texture(Sampler0, texCoord0) * vertexColor * ColorModulator;
+    if (color.a < 0.1) {
+        discard;
+    }
+    fragColor = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
 }
 """
 
@@ -313,9 +600,15 @@ out float cylindricalVertexDistance;
 
 out vec4 vertexColor;
 out vec2 texCoord0;
+#ifdef IS_GUI
+out vec2 pmLocal;
+flat out vec4 pmRect;
+flat out vec4 pmParams;
+#endif
 
 #ifdef IS_GUI
 @HUD_VS@
+@PM_VS@
 #endif
 
 void main() {
@@ -326,11 +619,79 @@ void main() {
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
     vertexColor = Color * sample_lightmap(Sampler2, UV2);
 #elif defined(IS_GUI)
-    gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+    vertexColor = Color;
+    if (!playerModelVertex(gl_Position, Color, UV0, ProjMat, GameTime, gl_Position, pmLocal, pmRect, pmParams)) {
+        gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+    }
 #else
     vertexColor = Color;
 #endif
     texCoord0 = UV0;
+}
+"""
+
+# 26.2: vanilla core/text.fsh plus the player model in the GUI variants.
+HUD_V262_FSH = """\
+#version 330
+
+@HEADER@
+#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
+#moj_import <minecraft:fog.glsl>
+#endif
+
+#moj_import <minecraft:dynamictransforms.glsl>
+
+uniform sampler2D Sampler0;
+
+#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
+in float sphericalVertexDistance;
+in float cylindricalVertexDistance;
+#endif
+
+in vec4 vertexColor;
+in vec2 texCoord0;
+#ifdef IS_GUI
+in vec2 pmLocal;
+flat in vec4 pmRect;
+flat in vec4 pmParams;
+#endif
+
+out vec4 fragColor;
+
+#ifdef IS_GUI
+@PM_FS@
+#endif
+
+void main() {
+#ifdef IS_GUI
+    if (pmParams.x > 0.5) {
+        fragColor = playerModelColor(Sampler0, pmLocal, pmRect, pmParams);
+        return;
+    }
+#endif
+
+#ifdef IS_GRAYSCALE
+    vec4 texColor = texture(Sampler0, texCoord0).rrrr;
+#else
+    vec4 texColor = texture(Sampler0, texCoord0);
+#endif
+
+#ifdef IS_SEE_THROUGH
+    vec4 color = texColor * vertexColor;
+#else
+    vec4 color = texColor * vertexColor * ColorModulator;
+#endif
+    if (color.a < 0.1) {
+        discard;
+    }
+
+#ifdef IS_SEE_THROUGH
+    fragColor = color * ColorModulator;
+#elif defined(IS_GUI)
+    fragColor = color;
+#else
+    fragColor = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
+#endif
 }
 """
 
@@ -570,7 +931,12 @@ layout(location = 6) flat out float wallCode;
 #endif
 
 #ifdef IS_GUI
+layout(location = 7) out vec2 pmLocal;
+layout(location = 8) flat out vec4 pmRect;
+layout(location = 9) flat out vec4 pmParams;
+
 @HUD_VS@
+@PM_VS@
 #endif
 
 void main() {
@@ -587,7 +953,10 @@ void main() {
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
     vertexColor = Color * sample_lightmap(Sampler2, UV2);
 #elif defined(IS_GUI)
-    gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+    vertexColor = Color;
+    if (!playerModelVertex(gl_Position, Color, UV0, ProjMat, GameTime, gl_Position, pmLocal, pmRect, pmParams)) {
+        gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+    }
 #else
     vertexColor = Color;
 #endif
@@ -625,6 +994,11 @@ layout(location = 4) in vec4 wallLocal;
 layout(location = 5) flat in vec4 wallParams;
 layout(location = 6) flat in float wallCode;
 #endif
+#ifdef IS_GUI
+layout(location = 7) in vec2 pmLocal;
+layout(location = 8) flat in vec4 pmRect;
+layout(location = 9) flat in vec4 pmParams;
+#endif
 
 #ifndef OIT_ALPHA_ONLY
 layout(location = 0) out vec4 fragColor;
@@ -653,7 +1027,17 @@ vec4 calculateFinalColor(vec4 color) {
 @WALL_FS@
 #endif
 
+#ifdef IS_GUI
+@PM_FS@
+#endif
+
 void main() {
+#ifdef IS_GUI
+    if (pmParams.x > 0.5) {
+        fragColor = playerModelColor(Sampler0, pmLocal, pmRect, pmParams);
+        return;
+    }
+#endif
 #ifdef BOUNDARY_WALL
     if (wallCode > 0.0) {
         // wall: own fade, no lightmap, no fog
@@ -723,21 +1107,24 @@ def targets() -> dict[str, dict]:
                           vsh=lambda h: fill(V262_VSH, HEADER=h, WALL_VS=WALL_VS),
                           fsh=lambda h: fill(V262_FSH, HEADER=h, WALL_FS=WALL_FS))
     t["format_97"] = dict(dir="format_97", name="text", title="26.3", vanilla="text",
-                          vsh=lambda h: fill(V263_VSH, HEADER=h, WALL_VS=WALL_VS, HUD_VS=HUD_VS),
-                          fsh=lambda h: fill(V263_FSH, HEADER=h, WALL_FS=WALL_FS))
-    # pinned HUD text: GUI text vertex shaders (no fragment change; 26.3 is the file above)
+                          vsh=lambda h: fill(V263_VSH, HEADER=h, WALL_VS=WALL_VS, HUD_VS=HUD_VS, PM_VS=PM_VS),
+                          fsh=lambda h: fill(V263_FSH, HEADER=h, WALL_FS=WALL_FS, PM_FS=PM_FS))
+    # pinned HUD text and the player model: GUI text shaders (26.3 is the file above)
     def hud_classic(version: str, light_inc: str, light: str):
-        return lambda h: fill(HUD_CLASSIC_VSH, VERSION=version, HEADER=h, LIGHT_INC=light_inc, LIGHT=light, HUD_VS=HUD_VS)
+        return (lambda h: fill(HUD_CLASSIC_VSH, VERSION=version, HEADER=h, LIGHT_INC=light_inc, LIGHT=light,
+                               HUD_VS=HUD_VS, PM_VS=PM_VS),
+                lambda h: fill(HUD_CLASSIC_FSH, VERSION=version, HEADER=h, PM_FS=PM_FS))
 
-    for key, d, ver, vsh in (
+    for key, d, ver, (vsh, fsh) in (
         ("hud_base", ".", "1.21.8 - 1.21.11", hud_classic("150", "", LIGHT_150)),
         ("hud_format_84", "format_84", "26.1 - 26.1.2",
          hud_classic("330", "#moj_import <minecraft:sample_lightmap.glsl>\n", LIGHT_261)),
     ):
-        t[key] = dict(dir=d, name="rendertype_text", title=ver, vanilla="rendertype_text", vsh=vsh, fsh=None,
+        t[key] = dict(dir=d, name="rendertype_text", title=ver, vanilla="rendertype_text", vsh=vsh, fsh=fsh,
                       header=HUD_HEADER)
-    t["hud_format_88"] = dict(dir="format_88", name="text", title="26.2", vanilla="text", fsh=None, header=HUD_HEADER,
-                              vsh=lambda h: fill(HUD_V262_VSH, HEADER=h, HUD_VS=HUD_VS))
+    t["hud_format_88"] = dict(dir="format_88", name="text", title="26.2", vanilla="text", header=HUD_HEADER,
+                              vsh=lambda h: fill(HUD_V262_VSH, HEADER=h, HUD_VS=HUD_VS, PM_VS=PM_VS),
+                              fsh=lambda h: fill(HUD_V262_FSH, HEADER=h, PM_FS=PM_FS))
     return t
 
 
@@ -780,7 +1167,7 @@ VARIANTS = {
     "format_88": [[], ["IS_SEE_THROUGH"]],
     "hud_base": [[]],
     "hud_format_84": [[]],
-    "hud_format_88": [[], ["IS_SEE_THROUGH"], ["IS_GUI"], ["IS_GUI", "IS_GRAYSCALE"]],
+    "hud_format_88": [[], ["IS_SEE_THROUGH"], ["IS_SEE_THROUGH", "IS_GRAYSCALE"], ["IS_GUI"], ["IS_GUI", "IS_GRAYSCALE"]],
 }
 _OIT = ["OIT", "OIT_COEFF_COUNT=8", "OIT_WAVELET_RANK=2", "OIT_COEFF_ATTACHMENT_COUNT=2"]
 _V263_BASES = [[], ["IS_GRAYSCALE"], ["IS_SEE_THROUGH"], ["IS_SEE_THROUGH", "IS_GRAYSCALE"], ["IS_GUI"], ["IS_GUI", "IS_GRAYSCALE"]]
