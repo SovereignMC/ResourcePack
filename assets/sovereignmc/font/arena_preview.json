@@ -3,8 +3,12 @@
     {"type":"bitmap","file":"sovereignmc:font/arena_preview/corals_thumb.png","ascent":7,"height":9,"chars":["\uE000","\uE001","\uE002","\uE003","\uE004"]},
     {"type":"bitmap","file":"sovereignmc:font/arena_preview/siege_thumb.png","ascent":7,"height":9,"chars":["\uE010","\uE011","\uE012","\uE013","\uE014"]},
     {"type":"bitmap","file":"sovereignmc:font/arena_preview/fort_vengeance_thumb.png","ascent":7,"height":9,"chars":["\uE020","\uE021","\uE022","\uE023","\uE024"]},
+    {"type":"bitmap","file":"sovereignmc:font/arena_preview/town_thumb.png","ascent":7,"height":9,"chars":["\uE030","\uE031","\uE032","\uE033","\uE034"]},
+    {"type":"bitmap","file":"sovereignmc:font/arena_preview/trench_thumb.png","ascent":7,"height":9,"chars":["\uE040","\uE041","\uE042","\uE043","\uE044"]},
     {"type":"bitmap","file":"sovereignmc:font/arena_preview/corals_hero.png","ascent":7,"height":9,"chars":["\uE200","\uE201","\uE202","\uE203","\uE204","\uE205","\uE206","\uE207","\uE208","\uE209","\uE20A","\uE20B","\uE20C","\uE20D"]},
     {"type":"bitmap","file":"sovereignmc:font/arena_preview/siege_hero.png","ascent":7,"height":9,"chars":["\uE220","\uE221","\uE222","\uE223","\uE224","\uE225","\uE226","\uE227","\uE228","\uE229","\uE22A","\uE22B","\uE22C","\uE22D"]},
-    {"type":"bitmap","file":"sovereignmc:font/arena_preview/fort_vengeance_hero.png","ascent":7,"height":9,"chars":["\uE240","\uE241","\uE242","\uE243","\uE244","\uE245","\uE246","\uE247","\uE248","\uE249","\uE24A","\uE24B","\uE24C","\uE24D"]}
+    {"type":"bitmap","file":"sovereignmc:font/arena_preview/fort_vengeance_hero.png","ascent":7,"height":9,"chars":["\uE240","\uE241","\uE242","\uE243","\uE244","\uE245","\uE246","\uE247","\uE248","\uE249","\uE24A","\uE24B","\uE24C","\uE24D"]},
+    {"type":"bitmap","file":"sovereignmc:font/arena_preview/town_hero.png","ascent":7,"height":9,"chars":["\uE260","\uE261","\uE262","\uE263","\uE264","\uE265","\uE266","\uE267","\uE268","\uE269","\uE26A","\uE26B","\uE26C","\uE26D"]},
+    {"type":"bitmap","file":"sovereignmc:font/arena_preview/trench_hero.png","ascent":7,"height":9,"chars":["\uE280","\uE281","\uE282","\uE283","\uE284","\uE285","\uE286","\uE287","\uE288","\uE289","\uE28A","\uE28B","\uE28C","\uE28D"]}
   ]
 }

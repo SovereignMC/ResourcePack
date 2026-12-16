@@ -31,7 +31,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 FONT_ID = "sovereignmc:arena_preview"
-ARENAS = ["corals", "siege", "fort_vengeance"]
+ARENAS = ["corals", "siege", "fort_vengeance", "town", "trench"]
 TILE_H = 9
 PIN_ALPHA = 12  # < 25: discarded by the text shader, but non-transparent for the advance
 # (fit box, canvas): the canvas height is a multiple of TILE_H

@@ -426,6 +426,284 @@
           "height": 9
         }
       ]
+    },
+    "town": {
+      "thumb": [
+        {
+          "glyph": "\ue030",
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue031",
+          "x": 0,
+          "y": 9,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue032",
+          "x": 0,
+          "y": 18,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue033",
+          "x": 0,
+          "y": 27,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue034",
+          "x": 0,
+          "y": 36,
+          "width": 84,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue260",
+          "x": 0,
+          "y": 0,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue261",
+          "x": 0,
+          "y": 9,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue262",
+          "x": 0,
+          "y": 18,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue263",
+          "x": 0,
+          "y": 27,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue264",
+          "x": 0,
+          "y": 36,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue265",
+          "x": 0,
+          "y": 45,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue266",
+          "x": 0,
+          "y": 54,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue267",
+          "x": 0,
+          "y": 63,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue268",
+          "x": 0,
+          "y": 72,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue269",
+          "x": 0,
+          "y": 81,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue26a",
+          "x": 0,
+          "y": 90,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue26b",
+          "x": 0,
+          "y": 99,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue26c",
+          "x": 0,
+          "y": 108,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue26d",
+          "x": 0,
+          "y": 117,
+          "width": 252,
+          "height": 9
+        }
+      ]
+    },
+    "trench": {
+      "thumb": [
+        {
+          "glyph": "\ue040",
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue041",
+          "x": 0,
+          "y": 9,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue042",
+          "x": 0,
+          "y": 18,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue043",
+          "x": 0,
+          "y": 27,
+          "width": 84,
+          "height": 9
+        },
+        {
+          "glyph": "\ue044",
+          "x": 0,
+          "y": 36,
+          "width": 84,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue280",
+          "x": 0,
+          "y": 0,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue281",
+          "x": 0,
+          "y": 9,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue282",
+          "x": 0,
+          "y": 18,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue283",
+          "x": 0,
+          "y": 27,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue284",
+          "x": 0,
+          "y": 36,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue285",
+          "x": 0,
+          "y": 45,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue286",
+          "x": 0,
+          "y": 54,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue287",
+          "x": 0,
+          "y": 63,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue288",
+          "x": 0,
+          "y": 72,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue289",
+          "x": 0,
+          "y": 81,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue28a",
+          "x": 0,
+          "y": 90,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue28b",
+          "x": 0,
+          "y": 99,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue28c",
+          "x": 0,
+          "y": 108,
+          "width": 252,
+          "height": 9
+        },
+        {
+          "glyph": "\ue28d",
+          "x": 0,
+          "y": 117,
+          "width": 252,
+          "height": 9
+        }
+      ]
     }
   }
 }

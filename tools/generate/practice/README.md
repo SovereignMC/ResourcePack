@@ -9,7 +9,7 @@ copy; default `../SovereignPractice/src/main/resources`, used only when it exist
 ## Arena preview font
 
 `python3 tools/generate/practice/arena_previews.py [--pack-dir .] [--check] [--no-copy] [--practice-dir DIR]`
-writes `sovereignmc:arena_preview`: isometric pictures of the arenas `corals`, `siege`, `fort_vengeance` (in this
+writes `sovereignmc:arena_preview`: isometric pictures of the arenas `corals`, `siege`, `fort_vengeance`, `town`, `trench` (in this
 order).
 
 - Sources: `tools/generate/practice/arenas/<id>.png` (RGBA, transparent background, committed). `arenas/render.py`
