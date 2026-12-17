@@ -549,6 +549,61 @@
       "catch"
     ]
   },
+  "fortune_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
   "gardenkeeper_rod": {
     "animations": {
       "bite": {
@@ -714,7 +769,117 @@
       "catch"
     ]
   },
+  "lucky_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
   "marrow_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "midas_rod": {
     "animations": {
       "bite": {
         "frames": 11,
@@ -1539,6 +1704,61 @@
       "catch"
     ]
   },
+  "stormcaller_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
   "terrotrapper": {
     "animations": {
       "bite": {
@@ -1595,6 +1815,61 @@
     ]
   },
   "the_lost_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "tidecaller_rod": {
     "animations": {
       "bite": {
         "frames": 11,
@@ -1815,6 +2090,61 @@
     ]
   },
   "toxinburst_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "training_rod": {
     "animations": {
       "bite": {
         "frames": 11,
