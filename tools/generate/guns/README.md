@@ -19,6 +19,16 @@ Each script writes:
 
 Do not hand-edit the outputs; change the script and re-run it.
 
+### Events pack guns
+
+`xmas_ak.py`, `xmas_lmg.py`, `xmas_sniper.py` (shared palette and pattern painters in `xmas_common.py`) write into
+the secondary Events pack instead: `m.write(pack_dir=gunlib.EVENTS_PACK, item_name=<id>, item_definition=True)`.
+The outputs above then land under `events/assets/weapons/...`, and instead of patching `minecraft:items/feather.json`
+the gun gets its own item definition `events/assets/weapons/items/<id>.json` (`hand_animation_on_swap: false` + the
+same display-context select and tints as a `feather.json` entry; WeaponMechanics sets `item_model` to `weapons:<id>`).
+The contract files (`objmc_animations.json`, `objmc_arm_slots.json`) are still written next to the generators and into
+`../SovereignGuns` (found from the ResourcePack root, not from `pack_dir`). See `events/README.md` for the build.
+
 ## Gun preview font
 
 `python3 tools/generate/guns/previews.py [--pack-dir .] [--check] [--no-copy]` renders the gun-local side view
@@ -103,6 +113,11 @@ camera
   whole gun until the faces fit (`write()` prints the density used).
 - Materials: see `MATERIALS` in `gunlib.py`. A script may add its own:
   `gunlib.MATERIALS["bakelite_red"] = gunlib.Material("#7a2a16", "polymer")`.
+- Patterns (stripes, spirals, dots): `m.paint_material(material, fn)` or `m.box(..., painter=fn)` (wins) runs
+  `fn(fp)` after the material's base paint of every face. `fp` is a `gunlib.FacePaint`: `fp.rect`, `fp.face`,
+  `fp.cube`, `fp.normal`, `fp.texels()`, `fp.uv01(x, y)`, `fp.world(x, y)` (gun-local build-space position of a
+  texel centre, cube rotation applied, so patterns run on across cubes) and `fp.set(x, y, rgb)` (keeps the base
+  shading by default). Examples: `xmas_common.py`.
   Cubes named `*_core` have no special meaning; muzzle flash uses the `flash` material.
 
 ## Animations

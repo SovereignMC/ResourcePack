@@ -53,6 +53,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[3]  # ResourcePack/
+EVENTS_PACK = ROOT / "events"                # secondary Events pack (see events/README.md)
 PREVIEW_DIR = Path(__file__).resolve().parent / "preview"
 
 DENSITY = 4          # texels per model px
@@ -259,6 +260,68 @@ def _paint_face(img: Image.Image, rect, mat: Material, grain_along_u: bool, rng:
             px[x1 + i, y1 + j] = (*_shade(base, f), 255)
 
 
+class FacePaint:
+    """What a pattern painter gets for one face of one cube, after the material base was painted.
+
+    A painter is ``fn(fp: FacePaint)``, registered per material (``GunModel.paint_material``) or per
+    cube (``box(..., painter=fn)``, wins over the material's). It recolours texels of
+    ``fp.rect`` (texture pixels x1..x2-1, y1..y2-1) through ``fp.px``; ``fp.world(x, y)`` maps a
+    texture pixel of the rect to the gun-local build-space position of its centre (the space the
+    script built the gun in before ``place_gun()``, cube rotation applied), so patterns can follow
+    the gun (spirals about the bore, stripes along Z) across neighbouring cubes."""
+
+    def __init__(self, model, cube, face, rect, img, rng):
+        self.model, self.cube, self.face, self.rect, self.img, self.rng = model, cube, face, rect, img, rng
+        self.px = img.load()
+        self.material = MATERIALS[cube.material]
+        f, t = cube.frm, cube.to
+        inf = cube.inflate
+        self._lo = (f[0] - inf, f[1] - inf, f[2] - inf)
+        self._hi = (t[0] + inf, t[1] + inf, t[2] + inf)
+        off = model.flags.get("place_offset", (0.0, 0.0, 0.0))
+        cx = Xf.pivot(cube.origin, cube.rotation)
+        self._xf = Xf(cx.r, v_sub(cx.t, off))
+        self.normal = v_norm(m_vec(cx.r, FACE_NORMALS[face]))   # gun-local outward normal
+
+    def texels(self):
+        """Every texture pixel (x, y) of the face rect."""
+        x1, y1, x2, y2 = self.rect
+        return [(x, y) for y in range(y1, y2) for x in range(x1, x2)]
+
+    def uv01(self, x, y):
+        """Texel centre as face UV fractions, (0, 0) = top-left of the rect (vanilla orientation)."""
+        x1, y1, x2, y2 = self.rect
+        return ((x - x1 + 0.5) / (x2 - x1), (y - y1 + 0.5) / (y2 - y1))
+
+    def world(self, x, y):
+        """Gun-local build-space position of the centre of texture pixel (x, y) of this face."""
+        u, v = self.uv01(x, y)
+        lo, hi = self._lo, self._hi
+
+        def lerp(i, k):
+            return lo[i] + (hi[i] - lo[i]) * k
+        p = {
+            "north": (lerp(0, 1 - u), lerp(1, 1 - v), lo[2]),
+            "south": (lerp(0, u), lerp(1, 1 - v), hi[2]),
+            "east": (hi[0], lerp(1, 1 - v), lerp(2, 1 - u)),
+            "west": (lo[0], lerp(1, 1 - v), lerp(2, u)),
+            "up": (lerp(0, u), hi[1], lerp(2, v)),
+            "down": (lerp(0, u), lo[1], lerp(2, 1 - v)),
+        }[self.face]
+        return self._xf.apply(p)
+
+    def set(self, x, y, rgb, keep_shading=True):
+        """Recolour one texel. keep_shading: keep the base paint's light/noise/bevel relative to the
+        material base colour (a stripe keeps the face's bevel and grain)."""
+        if keep_shading:
+            base = _hex(self.material.base)
+            cur = self.px[x, y]
+            lb = max(1.0, sum(base)) / 3
+            k = (sum(cur[:3]) / 3) / lb
+            rgb = tuple(max(0, min(255, int(round(c * k)))) for c in rgb)
+        self.px[x, y] = (*rgb, 255)
+
+
 # --------------------------------------------------------------------------------------
 # Model elements
 # --------------------------------------------------------------------------------------
@@ -282,6 +345,7 @@ class Cube:
     faces_off: tuple = ()       # faces to skip (never visible)
     uuid: str = field(default_factory=_uid)
     uv: dict = field(default_factory=dict)
+    painter: object = None      # optional pattern painter, see FacePaint (overrides the material's)
 
     def size(self):
         return tuple(self.to[i] - self.frm[i] for i in range(3))
@@ -461,6 +525,7 @@ class GunModel:
         self.points: dict[str, tuple] = {}     # named rest-space points (grip, support, sights...)
         self.flags: dict[str, object] = {}
         self.root_order: list = []
+        self.painters: dict[str, object] = {}   # material -> pattern painter (see FacePaint)
 
         self.viewmodel = self.group("viewmodel", (0, 0, 0), None)
         self.gun = self.group("gun", (0, 0, 0), self.viewmodel)
@@ -484,7 +549,7 @@ class GunModel:
         return self.group(name, origin, parent, hidden=hidden)
 
     def box(self, name, frm, to, material, group="gun", rotation=None, origin=None,
-            inflate=0.0, item_model=True, faces_off=()) -> Cube:
+            inflate=0.0, item_model=True, faces_off=(), painter=None) -> Cube:
         if material not in MATERIALS:
             raise KeyError(f"unknown material {material}")
         g = self.groups[group] if isinstance(group, str) else group
@@ -495,6 +560,7 @@ class GunModel:
                  tuple(float(v) for v in origin) if origin else None,
                  tuple(float(v) for v in rotation) if rotation else (0.0, 0.0, 0.0),
                  inflate, item_model, tuple(faces_off))
+        c.painter = painter
         if c.origin is None:
             c.origin = c.center()
         self.cubes.append(c)
@@ -554,6 +620,13 @@ class GunModel:
         if radius >= 0.4:
             return self.octa(name, cx, cy, radius, z0, z1, material, group=group, item_model=item_model)
         return self.rod(name, radius, z0, z1, material, cx=cx, cy=cy, group=group, item_model=item_model)
+
+    def paint_material(self, material, painter):
+        """Register a pattern painter ``fn(fp: FacePaint)`` for every face of every cube of `material`
+        (run after the material's base paint; a cube's own ``painter=`` wins)."""
+        if material not in MATERIALS:
+            raise KeyError(f"unknown material {material}")
+        self.painters[material] = painter
 
     def point(self, name, xyz):
         """Name a rest-space point. Required: 'grip' (right hand), 'support' (left hand),
@@ -1028,6 +1101,9 @@ class GunModel:
             for f, rect in c.uv.items():
                 ua, va = FACE_AXES[f]
                 _paint_face(img, rect, MATERIALS[c.material], grain_along_u=(longest == ua), rng=rng, face_dir=f)
+                painter = c.painter or self.painters.get(c.material)
+                if painter is not None:
+                    painter(FacePaint(self, c, f, rect, img, rng))
         return img
 
     # -- acceptance numbers ----------------------------------------------------------------
@@ -1211,7 +1287,12 @@ class GunModel:
             "display": disp,
         }
 
-    def write(self, pack_dir: Path = ROOT, item_display=None, item_name=None, previews=True, viewmodel=True):
+    def write(self, pack_dir: Path = ROOT, item_display=None, item_name=None, previews=True, viewmodel=True,
+              item_definition=False):
+        """Write the item model, texture and (viewmodel=True) the sgvm viewmodel into pack_dir.
+        item_definition=False (main pack): the gun's entry in minecraft:items/feather.json is patched.
+        item_definition=True (e.g. pack_dir=EVENTS_PACK): the gun gets its own item definition
+        assets/weapons/items/<item_name>.json instead (item_model component `weapons:<item_name>`)."""
         left = deconflict(self)
         if left:
             print(f"[{self.id}] WARNING {left} coplanar face pairs left after deconflict")
@@ -1231,7 +1312,7 @@ class GunModel:
         print(f"[{self.id}] wrote {item.relative_to(pack_dir)}, {tex.relative_to(pack_dir)}")
         if viewmodel:
             import viewmodel_bake
-            viewmodel_bake.bake(self, pack_dir, item_name or self.id)
+            viewmodel_bake.bake(self, pack_dir, item_name or self.id, item_definition=item_definition)
         if previews:
             paths = render_previews(self)
             print(f"[{self.id}] previews: " + ", ".join(str(p) for p in paths))

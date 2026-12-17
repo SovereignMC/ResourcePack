@@ -59,6 +59,8 @@ assert len(ANIMATIONS) <= 12, "too many animation slots for the 11-bit tint cont
 RELOAD_TICKS = {
     "ak47": 57, "g3": 50, "m14": 65, "ppsh41": 104, "uzi": 25, "m3": 31,
     "dragunov": 70, "ssg69": 50, "remington700": 40,
+    # Events pack (Christmas) guns
+    "xmas_ak": 40, "xmas_lmg": 80, "xmas_sniper": 40,
 }
 STANDING = ANIMATIONS.index("standing")
 MARKER = (83, 71, 86, 77)
@@ -69,6 +71,11 @@ TPS = 20
 # blocks; the display translation cancels it so the shader's anchor is the eye.
 ARM_ORIGIN = (0.56, -0.52, -0.72)
 ANCHOR_SCALE = 0.001
+
+# Contract files live next to the generators and in the SovereignGuns checkout beside the ResourcePack
+# repo (found from this file, not from pack_dir: a gun may write into a secondary pack such as events/).
+PACK_ROOT = Path(__file__).resolve().parents[3]   # ResourcePack/
+PLUGIN_RESOURCES = PACK_ROOT.parent / "SovereignGuns" / "src" / "main" / "resources"
 
 
 def _fixed(v):
@@ -150,10 +157,12 @@ def slot_plan(model, animations=ANIMATIONS):
 
 
 def bake(model, pack_dir: Path, item_name: str, *, animations=ANIMATIONS, texture_id=None,
-         particle_id=None, texture_path=None, model_path=None, contracts=True):
+         particle_id=None, texture_path=None, model_path=None, contracts=True, item_definition=False):
     """Bake `model`. Defaults are the gun layout (weapons namespace, SovereignGuns contracts).
     Other items (fishing rods) pass their own animation slot table, resource ids and output
-    paths, and contracts=False (no objmc_animations.json / arm slots / feather.json writes)."""
+    paths, and contracts=False (no objmc_animations.json / arm slots / feather.json writes).
+    item_definition=True: instead of patching minecraft:items/feather.json, write the gun's own item
+    definition assets/weapons/items/<item_name>.json (used by secondary packs, e.g. the Events pack)."""
     from gunlib import Xf
 
     gun_tex = model.texture.convert("RGBA")
@@ -318,7 +327,10 @@ def bake(model, pack_dir: Path, item_name: str, *, animations=ANIMATIONS, textur
     if contracts:
         _write_anim_table(model, pack_dir)
         _write_arm_slots(slots, pack_dir)
-        _patch_feather(pack_dir, item_name, f"weapons:item/objmc/{model.id}", len(slots["slots"]))
+        if item_definition:
+            _write_item_definition(pack_dir, item_name, f"weapons:item/objmc/{model.id}")
+        else:
+            _patch_feather(pack_dir, item_name, f"weapons:item/objmc/{model.id}", len(slots["slots"]))
     checks = _selftest_uv(model)
     print(f"[{model.id}] viewmodel: {nfaces} quads ({nfaces - n_arm} gun + {n_arm} arm), {nb} bones, "
           f"{len(frames)} frames, texture {WIDTH}x{height} -> {tex_path.relative_to(pack_dir)}; "
@@ -485,9 +497,8 @@ def _write_arm_slots(slots, pack_dir: Path):
     """objmc_arm_slots.json: {"version": 1, "slots": [[x, y]], "sleeve": [bool]} (contract with SovereignGuns)."""
     data = {"version": 1, "slots": [list(p) for p in slots["slots"]], "sleeve": slots["sleeve"]}
     targets = [Path(__file__).resolve().parent / "objmc_arm_slots.json"]
-    plugin_res = pack_dir.parent / "SovereignGuns" / "src" / "main" / "resources"
-    if plugin_res.is_dir():
-        targets.append(plugin_res / "objmc_arm_slots.json")
+    if PLUGIN_RESOURCES.is_dir():
+        targets.append(PLUGIN_RESOURCES / "objmc_arm_slots.json")
     for path in targets:
         path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
 
@@ -507,9 +518,8 @@ def _write_anim_table(model, pack_dir: Path):
             length = float(a.length) if a is not None else 1.0 / TPS
         entry[name] = {"frames": len(times), "loop": loop, "length": length}
     targets = [Path(__file__).resolve().parent / "objmc_animations.json"]
-    plugin_res = pack_dir.parent / "SovereignGuns" / "src" / "main" / "resources"
-    if plugin_res.is_dir():
-        targets.append(plugin_res / "objmc_animations.json")
+    if PLUGIN_RESOURCES.is_dir():
+        targets.append(PLUGIN_RESOURCES / "objmc_animations.json")
     for path in targets:
         try:
             table = json.loads(path.read_text())
@@ -547,6 +557,19 @@ def feather_entry(item_model: str, viewmodel: str, sleeve):
         ],
         "fallback": {"type": "minecraft:model", "model": item_model},
     }
+
+
+def _write_item_definition(pack_dir: Path, item_name: str, viewmodel: str):
+    """Own item definition assets/weapons/items/<item_name>.json (item_model `weapons:<item_name>`),
+    same select as a feather.json entry, no custom_model_data threshold."""
+    path = pack_dir / "assets" / "weapons" / "items" / f"{item_name}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = {
+        # no re-equip bob when the plugin rewrites the held gun's tint
+        "hand_animation_on_swap": False,
+        "model": feather_entry(f"weapons:item/{item_name}", viewmodel, arm_slots()["sleeve"]),
+    }
+    path.write_text(json.dumps(data, indent=4) + "\n")
 
 
 def _patch_feather(pack_dir: Path, item_name: str, viewmodel: str, n_slots: int):

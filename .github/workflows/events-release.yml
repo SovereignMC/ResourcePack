@@ -1,0 +1,77 @@
+name: Events pack
+# Builds the secondary Events-server pack (events/, see events/README.md) and uploads it to the
+# fixed "EventsPack" release, which is never marked latest: the proxy serves the main pack from
+# releases/latest, so this release must not take that place.
+#
+# Assets on the EventsPack release:
+#   events-pack-<sha1>.zip   one per pack version (a new URL per version: no stale CDN copy can
+#                            ever fail the client's hash check)
+#   events-hash.txt          SHA-1 of the newest zip
+# SovereignChristmas (Events server, modules.pack) reads events-hash.txt and offers
+# .../EventsPack/events-pack-<sha1>.zip. The zip is uploaded before the hash file, so the hash
+# never points at a missing asset.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'events/**'
+      - 'tools/events/**'
+      - '.github/workflows/events-release.yml'
+  workflow_dispatch:
+concurrency:
+  group: events-release
+  cancel-in-progress: false
+jobs:
+  events-pack:
+    name: Build and publish the Events pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: EventsPack
+      KEEP: 10 # zips kept on the release (older versions are deleted)
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      # Checks every model/texture reference (inside events/ or the main pack) and builds a
+      # deterministic zip with lossless PNGs (the gun viewmodel data textures must stay exact).
+      - name: Build
+        run: tools/events/build.sh
+
+      - name: Stage assets
+        id: stage
+        run: |
+          sha=$(sha1sum events/events-pack.zip | awk '{print $1}')
+          mkdir -p /tmp/out
+          cp events/events-pack.zip "/tmp/out/events-pack-$sha.zip"
+          printf '%s' "$sha" > /tmp/out/events-hash.txt
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Events pack SHA-1: $sha" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ensure the release exists (never latest)
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --latest=false \
+              --title "Events pack" \
+              --notes "Secondary pack for the Events server, built from events/ by events-release.yml. Not the main SovereignMC pack (that is the latest ResourcePack-v* release)."
+          fi
+
+      - name: Upload zip, then hash
+        run: |
+          gh release upload "$TAG" "/tmp/out/events-pack-${{ steps.stage.outputs.sha }}.zip" --clobber
+          gh release upload "$TAG" /tmp/out/events-hash.txt --clobber
+
+      - name: Prune old zips
+        run: |
+          gh release view "$TAG" --json assets --jq '.assets | map(select(.name | startswith("events-pack-"))) | sort_by(.createdAt) | reverse | .[].name' \
+            | tail -n +$((KEEP + 1)) \
+            | while read -r name; do
+                [ "$name" = "events-pack-${{ steps.stage.outputs.sha }}.zip" ] && continue
+                gh release delete-asset "$TAG" "$name" --yes
+              done

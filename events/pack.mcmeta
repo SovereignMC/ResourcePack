@@ -1,0 +1,15 @@
+{
+  "pack": {
+    "pack_format": 64,
+    "description": "SovereignMC Events pack",
+    "supported_formats": [
+      64,
+      64
+    ],
+    "min_format": [
+      64,
+      0
+    ],
+    "max_format": 97
+  }
+}
