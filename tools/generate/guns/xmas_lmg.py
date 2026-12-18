@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Christmas LMG ("xmas_lmg", Events pack): belt-fed machine gun in green furniture with a gift-wrapped
+"""Christmas LMG ("xmas_lmg", main pack): belt-fed machine gun in green furniture with a gift-wrapped
 ammo box, perforated shroud, holly on the shroud and a scroll on the stock.
 Run: python3 tools/generate/guns/xmas_lmg.py
 
 Ported from the approved Blockbench design models/guns/xmas/xmas_lmg.bbmodel (same gun-local space:
 receiver top-rear at (0,0,0), +X right, +Y up, muzzle toward -Z; 1 px = 55 mm). Approved change: the feed
-cover hinges at its front edge like a real belt-fed gun. Writes into the Events pack (ResourcePack/events)
-with its own item definition weapons:xmas_lmg.
+cover hinges at its front edge like a real belt-fed gun. Writes into the main pack (Nations only gets that one)
+with its own item definition assets/weapons/items/xmas_lmg.json (item_model weapons:xmas_lmg).
 """
 import sys
 from pathlib import Path
@@ -323,4 +323,4 @@ for nm, k in (("shoot", 1.0), ("aiming_shoot", 0.5)):
 # reload with no ammo box in the inventory (shared "pat the pouch" beat, see GunModel.reload_fail)
 m.reload_fail(cant_rot=(8.0, 24.0, -8.0), cant_pos=(0.6, 2.0, 0.6))
 
-m.write(pack_dir=gunlib.EVENTS_PACK, item_name="xmas_lmg", item_definition=True)
+m.write(pack_dir=gunlib.ROOT, item_name="xmas_lmg", item_definition=True)

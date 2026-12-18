@@ -21,10 +21,11 @@ Do not hand-edit the outputs; change the script and re-run it.
 
 ### Events pack guns
 
-`xmas_ak.py`, `xmas_lmg.py`, `xmas_sniper.py` (shared palette and pattern painters in `xmas_common.py`) write into
-the secondary Events pack instead: `m.write(pack_dir=gunlib.EVENTS_PACK, item_name=<id>, item_definition=True)`.
-The outputs above then land under `events/assets/weapons/...`, and instead of patching `minecraft:items/feather.json`
-the gun gets its own item definition `events/assets/weapons/items/<id>.json` (`hand_animation_on_swap: false` + the
+`xmas_ak.py`, `xmas_lmg.py`, `xmas_sniper.py` (shared palette and pattern painters in `xmas_common.py`) use
+`item_definition=True`: `xmas_ak` and `xmas_lmg` write into the main pack
+(`m.write(pack_dir=gunlib.ROOT, item_name=<id>, item_definition=True)`, Nations only receives the main pack), `xmas_sniper`
+into the secondary Events pack (`pack_dir=gunlib.EVENTS_PACK`, outputs under `events/assets/weapons/...`). Instead of patching `minecraft:items/feather.json`
+the gun gets its own item definition `assets/weapons/items/<id>.json` (under `events/` for the sniper) (`hand_animation_on_swap: false` + the
 same display-context select and tints as a `feather.json` entry; WeaponMechanics sets `item_model` to `weapons:<id>`).
 The contract files (`objmc_animations.json`, `objmc_arm_slots.json`) are still written next to the generators and into
 `../SovereignGuns` (found from the ResourcePack root, not from `pack_dir`). See `events/README.md` for the build.

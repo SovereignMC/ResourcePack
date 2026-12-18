@@ -1,4 +1,4 @@
-"""Shared materials and texture pattern painters of the Christmas (Events pack) guns.
+"""Shared materials and texture pattern painters of the Christmas guns (xmas_ak and xmas_lmg in the main pack, xmas_sniper in the Events pack).
 
 Used by xmas_ak.py, xmas_lmg.py and xmas_sniper.py. The approved Blockbench designs were painted with a
 world-space painter; gunlib repacks UVs, so the patterns are re-painted here through the gunlib painter hook

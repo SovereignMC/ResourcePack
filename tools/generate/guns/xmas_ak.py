@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Christmas AK ("xmas_ak", Events pack): gingerbread furniture with icing, gumdrops, a peppermint
+"""Christmas AK ("xmas_ak", main pack): gingerbread furniture with icing, gumdrops, a peppermint
 magazine and a bauble hanging from the gas block. Run: python3 tools/generate/guns/xmas_ak.py
 
 Ported from the approved Blockbench design models/guns/xmas/xmas_ak.bbmodel (same gun-local space:
 receiver top-rear at (0,0,0), +X right, +Y up, muzzle toward -Z; 1 px = 55 mm). Approved change: the
 peppermint magazine is a normal-size AK 30-round magazine (4 curved segments, about 180 mm below the
-receiver) instead of the design's long one. Writes into the Events pack (ResourcePack/events) with its
-own item definition weapons:xmas_ak.
+receiver) instead of the design's long one. Writes into the main pack (Nations only gets that one) with its
+own item definition assets/weapons/items/xmas_ak.json (item_model weapons:xmas_ak).
 """
 import math
 import sys
@@ -296,4 +296,4 @@ swing(m.anims["equip"], 0.0, 0.5, amp=(-12.0, 0.0, 8.0), period=0.3)
 # reload with no magazine in the inventory (shared "pat the pouch" beat, see GunModel.reload_fail)
 m.reload_fail(cant_rot=(10.0, 36.0, -6.0), cant_pos=(1.2, 3.0, -1.2))
 
-m.write(pack_dir=gunlib.EVENTS_PACK, item_name="xmas_ak", item_definition=True)
+m.write(pack_dir=gunlib.ROOT, item_name="xmas_ak", item_definition=True)

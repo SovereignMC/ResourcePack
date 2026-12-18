@@ -8,12 +8,15 @@ Contents (all generated, never edit by hand):
 
 | Path | Contents |
 |---|---|
-| `assets/weapons/items/<id>.json` | Item definitions of the Christmas guns `xmas_ak`, `xmas_lmg`, `xmas_sniper` (WeaponMechanics sets `item_model` to `weapons:<id>`; no `custom_model_data` threshold, no `feather.json` entry) |
+| `assets/weapons/items/<id>.json` | Item definition of the Christmas sniper `xmas_sniper` (WeaponMechanics sets `item_model` to `weapons:<id>`; no `custom_model_data` threshold, no `feather.json` entry) |
 | `assets/weapons/models/item/<id>.json`, `textures/item/gun/<id>.png` | Vanilla item models (GUI, ground, third person) |
 | `assets/weapons/{models,textures}/item/objmc/<id>` | First-person sgvm viewmodels (drawn by the main pack's core shaders) |
 
-The guns keep the `weapons` namespace with ids unused by the main pack. Regenerate a gun with its script
-(`python3 tools/generate/guns/xmas_ak.py`, `xmas_lmg.py`, `xmas_sniper.py`; see
+Only `xmas_sniper` lives here. `xmas_ak` and `xmas_lmg` moved into the main pack (`assets/weapons/...`, same
+`weapons:<id>` item definitions) because the Nations server only receives the main pack; the Events server still
+gets them through the main pack. The gun keeps the `weapons` namespace with an id unused by the main pack.
+Regenerate it with its script
+(`python3 tools/generate/guns/xmas_sniper.py`; the AK and LMG scripts `xmas_ak.py`, `xmas_lmg.py` write to the main pack; see
 `tools/generate/guns/README.md`). The scripts also merge their animation tables into
 `tools/generate/guns/objmc_animations.json` and `../SovereignGuns/src/main/resources/objmc_animations.json`;
 the reload lengths (`RELOAD_TICKS` in `viewmodel_bake.py`: xmas_ak 40, xmas_lmg 80, xmas_sniper 40) must
