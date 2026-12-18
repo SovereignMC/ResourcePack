@@ -80,6 +80,11 @@ north face. Use 22.5 degree single-axis cube rotations or the vanilla item model
 Blockbench runs as a Flatpak here, so it can only open and save under `~/Documents`; save
 there and copy the file into `tools/art/fishing/`.
 
+Client mods that move the first-person item (OverflowAnimations "Fishing rod version: 1.7" turns
+fishing rods 180 degrees, its legacy item positions rotate and scale them) used to throw the whole
+rod viewmodel ~1.5 blocks to the right. The shader now detects a hand pose no vanilla swing explains
+and pins the viewmodel to its baked rest pose instead (no bob or equip dip on such clients).
+
 Known limit: the client draws the fishing line from the vanilla hand position, not from the
 baked rod tip. Check the line in 1.21.8 and 26.x before modelling more rods.
 

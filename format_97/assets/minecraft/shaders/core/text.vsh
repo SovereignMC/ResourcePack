@@ -41,11 +41,17 @@ layout(location = 4) out vec4 wallLocal;
 layout(location = 5) flat out vec4 wallParams;
 layout(location = 6) flat out float wallCode;
 
-#ifdef VULKAN
-#define WALL_VERTEX_ID gl_VertexIndex
-#else
-#define WALL_VERTEX_ID gl_VertexID
-#endif
+uniform sampler2D Sampler0;
+
+// DESIGN.md corner code (0 TL, 1 BL, 2 BR, 3 TR) of a white-glyph vertex, from its UV
+int wallCorner(vec2 uv) {
+    vec2 f = fract(uv * vec2(textureSize(Sampler0, 0)));
+    bool uHi = f.x > 0.5;
+    bool vHi = f.y > 0.5;
+    // emission index: 0 (u0,v0) BL, 1 (u0,v1) BR, 2 (u1,v1) TR, 3 (u1,v0) TL
+    int index = uHi ? (vHi ? 2 : 3) : (vHi ? 1 : 0);
+    return (index + 1) % 4;
+}
 
 bool wallVertex(vec4 color, vec3 position, int corner, float gameTime,
                 out vec3 pos, out vec4 local, out vec4 params, out float code) {
@@ -236,7 +242,7 @@ bool playerModelVertex(vec4 clipPos, vec4 color, vec2 uv, mat4 projMat, float ga
 void main() {
 #ifdef BOUNDARY_WALL
     vec3 wallPos;
-    wallVertex(Color, Position, (WALL_VERTEX_ID + 1) % 4, GameTime, wallPos, wallLocal, wallParams, wallCode);
+    wallVertex(Color, Position, wallCorner(UV0), GameTime, wallPos, wallLocal, wallParams, wallCode);
     gl_Position = ProjMat * ModelViewMat * vec4(wallPos, 1.0);
 #else
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);

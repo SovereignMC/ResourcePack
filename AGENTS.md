@@ -364,6 +364,14 @@ Derived from objmc (MIT, `LICENSE-OBJMC`). Every other item renders exactly like
   fits the swing progress to the hand-space anchor x/z and the dummy faces' normal and subtracts
   that anchor shift (dead zone at rest, so bob, hand lag and hurt shake behave as before). It
   hardcodes `swingArm` / `applyItemArmAttackTransform` and `ARM_ORIGIN`: change them together.
+  A pose no vanilla swing explains (fit residual 0.5..1.0, vanilla stays below ~0.3) comes from a client
+  mod that changes the first-person item transform, e.g. OverflowAnimations' "1.7 fishing rod" (turns
+  the item 180 degrees about Y) or its legacy item positions: the shader then cancels the whole anchor
+  and the viewmodel keeps its baked camera-space rest pose (no bob or equip dip for that client).
+  Before this fallback such a client saw the rod and arms shoved ~1.5 blocks right.
+- 26.x draws every render type from a shared StagedVertexBuffer whose base vertex need not be a
+  multiple of 4, and gl_VertexID / gl_VertexIndex include it: `vertexId % 4` is only a cyclic shift of
+  the corner (harmless for sgvm, which reads each corner's data), never a corner identity.
 
 ## Boundary wall shader
 
@@ -378,10 +386,13 @@ fog. Every other background renders as vanilla. All files are generated from one
 `format_84` same name (26.1, `sample_lightmap`), `format_88` `text_background` (26.2, wall code
 absent under `IS_SEE_THROUGH`), `format_97` `core/text` (26.3: the background is the font's
 white glyph, so the file serves all text; wall path only in world non-see-through non-grayscale
-variants, corner order shifted by one). Check with `tools/verify/boundary_shaders.sh` (stale
+variants; the corner comes from the white glyph's UVs, not the vertex index, because 26.x base
+vertices need not be multiples of 4). Check with `tools/verify/boundary_shaders.sh` (stale
 check plus glslang/glslc over each client's includes and every define variant); details in
 `tools/generate/boundaries/README.md`. Known limit: any world text with alpha byte exactly 5
-(a text opacity or text background of 5/255) is taken for a wall.
+(a text opacity or text background of 5/255) is taken for a wall. Known limit (26.1, 26.2): the
+`text_background` vertex has no UV, so the corner still comes from `gl_VertexID % 4`, which is wrong
+whenever the draw's base vertex in the shared staged buffer is not a multiple of 4.
 
 ## Sniper impostor skin shader (core/entity)
 

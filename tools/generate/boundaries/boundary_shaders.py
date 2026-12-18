@@ -925,7 +925,10 @@ void main() {
 # this file serves all text. The wall path only exists for the world, non-see-through,
 # non-grayscale variants (the white glyph is a colour glyph) and keys on alpha byte 5.
 # The effect quad is emitted BL, BR, TR, TL (BakedSheetGlyph.buildEffect), one step ahead of
-# the 26.2 order, hence corner = (index + 1) % 4.
+# the 26.2 order. The corner is read from the UVs, not the vertex index: 26.x draws from a shared
+# StagedVertexBuffer whose base vertex (byte offset / vertex size) need not be a multiple of 4, and
+# gl_VertexIndex includes it. buildEffect gives the four vertices (u0,v0) (u0,v1) (u1,v1) (u1,v0),
+# and FontTexture insets glyph UVs by 0.01 texel, so fract(uv * size) is 0.01 (low) or 0.99 (high).
 V263_VSH = """\
 #version 330
 #extension GL_ARB_separate_shader_objects : require
@@ -966,11 +969,17 @@ layout(location = 4) out vec4 wallLocal;
 layout(location = 5) flat out vec4 wallParams;
 layout(location = 6) flat out float wallCode;
 
-#ifdef VULKAN
-#define WALL_VERTEX_ID gl_VertexIndex
-#else
-#define WALL_VERTEX_ID gl_VertexID
-#endif
+uniform sampler2D Sampler0;
+
+// DESIGN.md corner code (0 TL, 1 BL, 2 BR, 3 TR) of a white-glyph vertex, from its UV
+int wallCorner(vec2 uv) {
+    vec2 f = fract(uv * vec2(textureSize(Sampler0, 0)));
+    bool uHi = f.x > 0.5;
+    bool vHi = f.y > 0.5;
+    // emission index: 0 (u0,v0) BL, 1 (u0,v1) BR, 2 (u1,v1) TR, 3 (u1,v0) TL
+    int index = uHi ? (vHi ? 2 : 3) : (vHi ? 1 : 0);
+    return (index + 1) % 4;
+}
 
 @WALL_VS@
 #endif
@@ -987,7 +996,7 @@ layout(location = 9) flat out vec4 pmParams;
 void main() {
 #ifdef BOUNDARY_WALL
     vec3 wallPos;
-    wallVertex(Color, Position, (WALL_VERTEX_ID + 1) % 4, GameTime, wallPos, wallLocal, wallParams, wallCode);
+    wallVertex(Color, Position, wallCorner(UV0), GameTime, wallPos, wallLocal, wallParams, wallCode);
     gl_Position = ProjMat * ModelViewMat * vec4(wallPos, 1.0);
 #else
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);

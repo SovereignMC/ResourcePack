@@ -20,8 +20,12 @@ tools/verify/boundary_shaders.sh [--includes 1.21.8=DIR] [--strict] # stale chec
 
 Wall detection: raw `Color.a` byte 5 (before the lightmap multiply). Corner order is
 `gl_VertexID % 4` = TL, BL, BR, TR for 1.21.8 - 26.2 (`DisplayRenderer` emits
-`(-1,-1) (-1,H) (W,H) (W,-1)`). 26.3 emits BL, BR, TR, TL (`BakedSheetGlyph.buildEffect`), so
-that shell uses `(id + 1) % 4`. 26.3 shares the file with all text, so the wall path is only
+`(-1,-1) (-1,H) (W,H) (W,-1)`). 26.3 emits BL, BR, TR, TL (`BakedSheetGlyph.buildEffect`) with UVs
+(u0,v0) (u0,v1) (u1,v1) (u1,v0), and `FontTexture` insets glyph UVs by 0.01 texel, so that shell reads
+the corner from `fract(UV0 * textureSize(Sampler0))` (low/high) instead of the vertex index: 26.x draws
+from a shared StagedVertexBuffer whose base vertex need not be a multiple of 4, and gl_VertexIndex
+includes it. 26.1 / 26.2 have no UV on the background vertex and still use `gl_VertexID % 4`
+(known limit: wrong corners when the base vertex is not a multiple of 4). 26.3 shares the file with all text, so the wall path is only
 compiled for the world, non-see-through, non-grayscale variants (`BOUNDARY_WALL`); GUI text,
 see-through text and grayscale (TTF) glyphs are untouched. The animation clock is `GameTime`
 read in the vertex shader and passed as a flat varying.

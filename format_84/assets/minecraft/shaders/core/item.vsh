@@ -123,7 +123,8 @@ float sgvmSwingRefine(float r0, vec3 anchor, vec3 normal) {
     return 0.5 * (lo + hi);
 }
 
-// Hand-space anchor shift caused by the vanilla swing (zero at rest). anchor / normal: hand space.
+// Hand-space anchor shift caused by the vanilla swing (zero at rest), or the whole anchor when a
+// mod moved the item somewhere no swing reaches. anchor / normal: hand space.
 vec3 sgvmUnswing(vec3 anchor, vec3 normal) {
     normal = normalize(normal);
     float c0 = sgvmSwingCost(0.0, anchor, normal);
@@ -152,10 +153,15 @@ vec3 sgvmUnswing(vec3 anchor, vec3 normal) {
     lowC = sgvmSwingCost(lowR, anchor, normal);
     highC = sgvmSwingCost(highR, anchor, normal);
     float r = lowC < highC ? lowR : highR;
-    if (min(lowC, highC) >= c0) {
-        return vec3(0.0);
-    }
-    return smoothstep(0.004, 0.012, c0) * sgvmSwingShift(r, sgvmSwingRot(r));
+    float best = min(lowC, highC);
+    vec3 shift = best < c0 ? smoothstep(0.004, 0.012, c0) * sgvmSwingShift(r, sgvmSwingRot(r)) : vec3(0.0);
+    // A pose no vanilla swing explains comes from a client mod that changes the first-person item
+    // transform (OverflowAnimations' 1.7 fishing rod turns the item 180 degrees about Y, its legacy
+    // item positions rotate and scale it): the anchor then sits up to ~1.5 blocks away and the fit
+    // above adds a bogus shift. Cancel the anchor instead, so the viewmodel keeps its baked
+    // camera-space rest pose. Vanilla residuals stay below ~0.3 (swing plus 30 degrees of hand lag);
+    // the 1.7 rod gives ~3.
+    return mix(shift, anchor, smoothstep(0.5, 1.0, min(best, c0)));
 }
 
 // Returns 0 for an ordinary vertex, 1 for a gun vertex, 2 for an arm texel vertex.
