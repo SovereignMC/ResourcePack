@@ -980,6 +980,318 @@ def draw_path(fish, cfg):
     return img
 
 
+# ----------------------------------------------------------------------------- items (gemstone, relic, fragment, seed)
+
+def _poly(size, pts):
+    """Pixels inside a polygon (list of (x, y) in sprite pixels)."""
+    img = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(img).polygon([(float(x), float(y)) for x, y in pts], fill=255)
+    px = img.load()
+    return {(x, y) for y in range(size) for x in range(size) if px[x, y]}
+
+
+def _ellipse(size, cx, cy, rx, ry):
+    return {(x, y) for y in range(size) for x in range(size)
+            if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1.0}
+
+
+def _paint(cv, ramp, pixels, base, lvl, kind="body", wobble=0.5):
+    """Fills pixels with `base` at tone `lvl` (float, ordered-dithered into the ramp). `lvl` may be a callable (x, y)."""
+    for (x, y) in pixels:
+        v = lvl(x, y) if callable(lvl) else lvl
+        cv.put(x, y, ramp(base, math.floor(v + 0.25 + bayer(x, y) * wobble)), 255, kind)
+
+
+def _dome(cx, cy, r, hx=-0.35, hy=-0.45, peak=1.9, low=-1.7):
+    """Tone of a lit sphere / dome: bright toward (hx, hy) of the radius, dark on the far side."""
+    def f(x, y):
+        d = math.hypot((x + 0.5 - cx) / r - hx, (y + 0.5 - cy) / r - hy)
+        return peak + (low - peak) * min(1.0, d / 1.55)
+    return f
+
+
+def _star(cv, cx, cy, arm, col):
+    for i in range(-arm, arm + 1):
+        cv.put(cx + i, cy, col, 255, "detail")
+        cv.put(cx, cy + i, col, 255, "detail")
+
+
+def _glint(cv, x, y, col=(250, 250, 250)):
+    cv.put(x, y, col, 255, "detail")
+    cv.put(x + 1, y, col, 255, "detail")
+    cv.put(x, y + 1, col, 255, "detail")
+
+
+def _frame_levels(outer, inner, cx, cy, light=1.4):
+    """Quads between two same-length polygons, each with a tone from its direction (light from the top left)."""
+    out = []
+    n = len(outer)
+    for k in range(n):
+        quad = [outer[k], outer[(k + 1) % n], inner[(k + 1) % n], inner[k]]
+        mx = sum(p[0] for p in quad) / 4 - cx
+        my = sum(p[1] for p in quad) / 4 - cy
+        d = math.hypot(mx, my) or 1.0
+        out.append((quad, -(mx / d * 0.55 + my / d * 0.85) * light + 0.2))
+    return out
+
+
+def _gem(cv, ramp, cols, shape, size, seed):
+    b = cols["back"]
+    if shape == "brilliant":
+        A, B, C, D, E = (4, 12), (10, 4), (22, 4), (28, 12), (16, 29)
+        T1, T2 = (11, 12), (21, 12)
+        for pts, v in (((A, B, C, D, E), 0.0), ((B, C, T2, T1), 1.9), ((B, T1, A), 0.4), ((C, D, T2), -0.4),
+                       ((A, T1, E), -0.7), ((T1, T2, E), 0.9), ((T2, D, E), -1.5)):
+            _paint(cv, ramp, _poly(size, pts), b, v, wobble=0.25)
+        _glint(cv, 12, 6)
+    elif shape == "emerald":
+        cx = cy = 16
+        def octo(m, w=None):
+            w = m if w is None else w
+            return [(cx - w + 3 * 0, cy - m), (cx + w, cy - m), (cx + m, cy - w), (cx + m, cy + w),
+                    (cx + w, cy + m), (cx - w, cy + m), (cx - m, cy + w), (cx - m, cy - w)]
+        o1, o2, o3 = octo(12, 7), octo(8, 4), octo(4, 2)
+        _paint(cv, ramp, _poly(size, o1), b, 0.0)
+        for quad, v in _frame_levels(o1, o2, cx, cy) + _frame_levels(o2, o3, cx, cy, 1.0):
+            _paint(cv, ramp, _poly(size, quad), b, v, wobble=0.2)
+        _paint(cv, ramp, _poly(size, o3), b, 1.6, wobble=0.2)
+        _glint(cv, 13, 13)
+    elif shape == "pear":
+        pix = _ellipse(size, 16, 19, 9, 9) | _poly(size, [(16, 2), (8, 16), (24, 16)])
+        _paint(cv, ramp, pix, b, _dome(16, 17, 12, peak=1.7, low=-1.6), wobble=0.3)
+        for y in range(5, 28):                      # centre cut line
+            if (16, y) in pix:
+                cv.put(16, y, ramp(b, -1 if y > 12 else 0), 255, "body")
+        for (x, y) in ((11, 20), (12, 21), (21, 20), (20, 21)):
+            cv.put(x, y, ramp(b, -1), 255, "body")
+        _glint(cv, 11, 15)
+    elif shape == "cabochon":
+        pix = _ellipse(size, 16, 17, 12, 10)
+        _paint(cv, ramp, pix, b, _dome(16, 17, 12, hy=-0.5), wobble=0.3)
+        for y in range(8, 27):
+            for x in range(4, 29):
+                if (x, y) in pix and abs((x + 0.5 - 16) / 12) ** 2 + abs((y + 0.5 - 17) / 10) ** 2 > 0.45 and \
+                        abs((x + 0.5 - 16) / 12) ** 2 + abs((y + 0.5 - 17) / 10) ** 2 < 0.55:
+                    cv.put(x, y, ramp(b, 1), 255, "body")
+        _star(cv, 16, 17, 4, cols["accent"])
+        _glint(cv, 10, 11)
+    elif shape == "pearl":
+        pix = _ellipse(size, 16, 17, 11, 11)
+        _paint(cv, ramp, pix, b, _dome(16, 17, 11, peak=2.0, low=-1.5), wobble=0.5)
+        for (x, y) in pix:                          # oily sheen in the lower right
+            if (x - 16) + (y - 17) > 6 and bayer(x + 1, y) > 0.55:
+                cv.put(x, y, ramp(cols["accent"], 0 if (x + y) % 3 else 1), 255, "body")
+        _glint(cv, 10, 10)
+        cv.put(11, 12, (250, 250, 250), 255, "detail")
+    elif shape == "cluster":
+        rock = _poly(size, [(3, 29), (5, 24), (11, 22), (22, 23), (28, 25), (29, 29)])
+        _paint(cv, ramp, rock, cols["fin"], lambda x, y: -0.6 - (y - 23) * 0.08, wobble=0.6)
+        for cx, base_y, w, top in ((16, 25, 5, 3), (8, 25, 3, 12), (24, 26, 3, 13)):
+            left = _poly(size, [(cx - w, base_y), (cx - w, top + w), (cx, top), (cx, base_y)])
+            right = _poly(size, [(cx, base_y), (cx, top), (cx + w, top + w), (cx + w, base_y)])
+            tipl = _poly(size, [(cx - w, top + w), (cx, top), (cx, top + w + 1)])
+            _paint(cv, ramp, left, b, 0.5, wobble=0.3)
+            _paint(cv, ramp, right, b, -0.9, wobble=0.3)
+            _paint(cv, ramp, tipl, b, 1.7, wobble=0.2)
+            cv.put(cx - w + 1, top + w + 2, ramp(b, 2), 255, "detail")
+    else:
+        raise ValueError(f"unknown gem shape {shape!r}")
+
+
+def _relic(cv, ramp, cols, shape, size, seed):
+    b, light, dark, acc = cols["back"], cols["belly"], cols["fin"], cols["accent"]
+    if shape == "disc":
+        cx = cy = 16
+        _paint(cv, ramp, _ellipse(size, cx, cy, 13, 13), b, _dome(cx, cy, 13, hy=-0.5, peak=1.3, low=-1.5), wobble=0.4)
+        inner = _ellipse(size, cx, cy, 9, 9)
+        _paint(cv, ramp, inner, dark, _dome(cx, cy, 9, hx=0.3, hy=0.4, peak=0.6, low=-1.6), wobble=0.4)
+        for i in range(12):
+            a = i * math.pi / 6
+            cv.put(int(cx + math.cos(a) * 11.3 - 0.5 + 0.5), int(cy + math.sin(a) * 11.3), ramp(acc, 0), 255, "detail")
+        for i in range(-5, 6):                      # compass / sun glyph
+            cv.put(cx + i, cy, ramp(acc, 0 if abs(i) > 1 else 1), 255, "detail")
+            cv.put(cx - 1, cy + i, ramp(acc, 0 if abs(i) > 1 else 1), 255, "detail")
+        for d in (-3, 3):
+            cv.put(cx - 1 + d, cy + d, ramp(acc, -1), 255, "detail")
+            cv.put(cx - 1 - d, cy + d, ramp(acc, -1), 255, "detail")
+        _glint(cv, 8, 8, ramp(light, 2))
+    elif shape == "tablet":
+        pix = _poly(size, [(8, 28), (8, 12)] + [(16 - 8 * math.cos(a), 12 - 8 * math.sin(a)) for a in
+                                                  [i * math.pi / 8 for i in range(1, 8)]] + [(24, 12), (24, 28)])
+        _paint(cv, ramp, pix, b, lambda x, y: 1.0 - (x - 8) * 0.14 - (y - 4) * 0.015, wobble=0.5)
+        for row in range(4):                        # carved glyph rows
+            y = 11 + row * 4
+            for gx in range(10, 22, 3):
+                h = hash01(seed, "glyph", row, gx)
+                if h < 0.75:
+                    for k in range(2 if h > 0.3 else 1):
+                        cv.put(gx, y + k, ramp(dark, -1), 255, "detail")
+                    cv.put(gx + 1, y + int(h * 3) % 2, ramp(dark, -1), 255, "detail")
+        for i in range(7):                          # crack
+            cv.put(18 + (i % 2), 19 + i, ramp(dark, -2), 255, "detail")
+        cv.put(10, 24, ramp(acc, 0), 255, "detail")
+        cv.put(21, 6, ramp(acc, 0), 255, "detail")
+    elif shape == "urn":
+        prof = [(3, 3.5), (6, 3.5), (8, 2.6), (10, 5.5), (15, 9.5), (20, 10.5), (25, 8), (28, 5.5), (28, 5.5)]
+
+        def radius(y):
+            for (y0, r0), (y1, r1) in zip(prof, prof[1:]):
+                if y0 <= y <= y1:
+                    return r0 if y1 == y0 else r0 + (r1 - r0) * (y - y0) / (y1 - y0)
+            return -1
+        pix = set()
+        for y in range(size):
+            r = radius(y + 0.5)
+            for x in range(size):
+                if r > 0 and abs(x + 0.5 - 16) <= r:
+                    pix.add((x, y))
+        _paint(cv, ramp, pix, b, lambda x, y: 1.5 - 3.0 * ((x + 0.5 - 16) / max(1.0, radius(y + 0.5)) + 1) / 2, wobble=0.4)
+        for (x, y) in pix:
+            if y in (12, 13, 24) or (17 <= y <= 19 and (x + y) % 4 < 2):
+                cv.put(x, y, ramp(acc, 0 if y != 13 else -1), 255, "body")
+        for sx in (-1, 1):                           # handles
+            for y in range(8, 15):
+                x = int(16 + sx * (radius(y + 0.5) + (1.5 if y in (9, 10, 11, 12) else 0.5))) - (1 if sx < 0 else 0)
+                cv.put(x, y, ramp(dark, 0), 255, "body")
+        cv.put(13, 14, ramp(light, 2), 255, "detail")
+    elif shape == "idol":
+        blocks = ((21, 28, 9, 23), (13, 21, 10, 22), (3, 13, 8, 24))
+        for i, (y0, y1, x0, x1) in enumerate(blocks):
+            pix = {(x, y) for y in range(y0, y1) for x in range(x0, x1)}
+            _paint(cv, ramp, pix, b, lambda x, y, x0=x0, x1=x1, y0=y0: 1.1 - (x - x0) / (x1 - x0) * 2.2 + (0.5 if y == y0 else 0), wobble=0.5)
+            for (x, y) in pix:
+                if hash01(seed, "moss", x // 2, y // 2) > 0.82:
+                    cv.put(x, y, ramp(light, -1), 255, "body")
+        for ex in (12, 18):                          # glowing eyes and mouth
+            cv.put(ex, 7, acc, 255, "detail")
+            cv.put(ex + 1, 7, acc, 255, "detail")
+            cv.put(ex, 8, ramp(acc, -1), 255, "detail")
+            cv.put(ex + 1, 8, ramp(acc, -1), 255, "detail")
+        for x in range(12, 20):
+            cv.put(x, 11, ramp(dark, -2), 255, "detail")
+        for y in (15, 17):
+            for x in range(13, 19):
+                cv.put(x, y, ramp(dark, -1), 255, "detail")
+        for x in range(11, 21, 2):
+            cv.put(x, 24, ramp(acc, -1), 255, "detail")
+    else:
+        raise ValueError(f"unknown relic shape {shape!r}")
+
+
+def _fragment(cv, ramp, cols, shape, size, seed):
+    b, light, dark, acc = cols["back"], cols["belly"], cols["fin"], cols["accent"]
+    if shape == "shard":
+        base = [(18, 2), (25, 11), (22, 21), (13, 29), (6, 19), (10, 8)]
+        pts = [(x + (hash01(seed, "sx", i) - 0.5) * 3, y + (hash01(seed, "sy", i) - 0.5) * 3) for i, (x, y) in enumerate(base)]
+        centre = (15.5 + (hash01(seed, "cx") - 0.5) * 3, 15.5)
+        _paint(cv, ramp, _poly(size, pts), b, 0.0)
+        for i in range(len(pts)):
+            tri = [pts[i], pts[(i + 1) % len(pts)], centre]
+            mx = (tri[0][0] + tri[1][0]) / 2 - centre[0]
+            my = (tri[0][1] + tri[1][1]) / 2 - centre[1]
+            d = math.hypot(mx, my) or 1.0
+            v = -(mx / d * 0.5 + my / d * 0.85) * 1.5 + (hash01(seed, "f", i) - 0.5) * 0.8
+            _paint(cv, ramp, _poly(size, tri), b, v, wobble=0.25)
+        for t in (0.0, 0.18, 0.36, 0.54):             # glowing vein
+            x = int(centre[0] - 2 + t * 6)
+            y = int(centre[1] - 6 + t * 18)
+            cv.put(x, y, acc, 255, "detail")
+            cv.put(x + 1, y, ramp(acc, -1), 255, "detail")
+        cv.put(int(pts[0][0]) - 1, int(pts[0][1]) + 3, ramp(light, 2), 255, "detail")
+    elif shape == "chunk":
+        pix = {(x, y) for y in range(size) for x in range(size)
+               if math.hypot(x + 0.5 - 16, y + 0.5 - 17) <= 10.5 - 3.2 * hash01(seed, "r", int(math.atan2(y - 17, x - 16) * 2))}
+        _paint(cv, ramp, pix, b, _dome(16, 17, 11, peak=1.4, low=-1.5), wobble=0.6)
+        for (x, y) in pix:
+            if hash01(seed, "dark", x // 2, y // 2) > 0.8:
+                cv.put(x, y, ramp(dark, 0), 255, "body")
+        x, y = 12, 10                                  # glowing crack
+        for i in range(12):
+            cv.put(x, y, acc, 255, "detail")
+            if i % 3 == 1:
+                cv.put(x + 1, y, ramp(acc, -1), 255, "detail")
+            x += 1 if i % 3 else 0
+            y += 1
+        for q in ((6, 26), (25, 25), (27, 21)):         # chips
+            cv.put(q[0], q[1], ramp(b, -1), 255, "body")
+            cv.put(q[0] + 1, q[1], ramp(b, 0), 255, "body")
+    else:
+        raise ValueError(f"unknown fragment shape {shape!r}")
+
+
+def _seed(cv, ramp, cols, shape, size, seed):
+    b, light, dark, acc = cols["back"], cols["belly"], cols["fin"], cols["accent"]
+    if shape == "oval":
+        pix = _ellipse(size, 16, 19, 7.5, 10)
+        _paint(cv, ramp, pix, b, _dome(16, 19, 10, hx=-0.3, hy=-0.35, peak=1.5, low=-1.6), wobble=0.4)
+        for k in (-3, 0, 3):
+            for y in range(11, 28):
+                x = int(16 + k * math.sqrt(max(0.0, 1 - ((y + 0.5 - 19) / 10) ** 2))) - (1 if k < 0 else 0)
+                if (x, y) in pix:
+                    cv.put(x, y, ramp(dark, 0 if k else -1), 255, "body")
+        for y in range(9, 3, -1):                    # sprout
+            cv.put(16 + (9 - y) // 3, y, acc, 255, "detail")
+        for (x, y) in ((14, 4), (15, 4), (19, 3), (20, 3), (20, 4)):
+            cv.put(x, y, ramp(acc, 1), 255, "detail")
+        _glint(cv, 12, 12, ramp(light, 2))
+    elif shape == "round":
+        pix = _ellipse(size, 16, 18, 10, 10)
+        _paint(cv, ramp, pix, b, _dome(16, 18, 10, peak=1.6, low=-1.6), wobble=0.4)
+        for (x, y) in pix:
+            if hash01(seed, "speck", x, y) > 0.9:
+                cv.put(x, y, ramp(light, 0), 255, "body")
+        for i in range(24):                          # spiral groove
+            a = i * 0.42
+            r = 1.5 + i * 0.32
+            q = (int(16 + math.cos(a) * r), int(18 + math.sin(a) * r * 0.9))
+            if q in pix:
+                cv.put(q[0], q[1], ramp(dark, -1), 255, "body")
+        for (x, y) in ((16, 6), (17, 5), (18, 5), (18, 4), (14, 5), (13, 5), (13, 4)):
+            cv.put(x, y, acc, 255, "detail")
+        _glint(cv, 11, 12, ramp(light, 2))
+    elif shape == "pod":
+        def inside(x, y):
+            t = (x + 0.5 - 4) / 24.0
+            if not 0 <= t <= 1:
+                return None
+            cy = 22 - 10 * t - 4 * math.sin(math.pi * t)
+            w = 1.2 + 5.2 * math.sin(math.pi * min(1, t * 1.05 + 0.0))
+            return (cy, w) if abs(y + 0.5 - cy) <= w else None
+        pix = {(x, y) for y in range(size) for x in range(size) if inside(x, y)}
+        for (x, y) in pix:
+            cy, w = inside(x, y)
+            v = 0.9 - 2.0 * (y + 0.5 - cy + w) / (2 * w)
+            cv.put(x, y, ramp(b, math.floor(v + 0.2 + bayer(x, y) * 0.5)), 255, "body")
+        for (sx, t) in ((10, 0.3), (15, 0.5), (20, 0.7)):   # seeds in the slit
+            cy = 22 - 10 * t - 4 * math.sin(math.pi * t)
+            for (x, y) in _ellipse(size, sx + 0.5, cy, 2.6, 2.6):
+                cv.put(x, int(y), ramp(acc, 1 if (x, y) == (sx - 1, int(cy) - 1) else 0), 255, "detail")
+        for i in range(5):                             # stem
+            cv.put(26 + i // 2, 8 - i, ramp(dark, 0), 255, "detail")
+    else:
+        raise ValueError(f"unknown seed shape {shape!r}")
+
+
+def draw_item(fish, cfg):
+    """Gemstone / relic / fragment / seed icon: `kind: item` templates with `item: {type: gem|relic|fragment|seed, shape: ...}`."""
+    size = int(cfg["output"]["sprite_size"])
+    style = cfg["style"]
+    tpl = deep_merge(cfg["templates"][fish["template"]], fish.get("shape", {}))
+    spec = tpl["item"]
+    ramp = Ramp(style)
+    cols = make_cols(fish, style)
+    cv = Canvas(size)
+    seed = fish["id"]
+    {"gem": _gem, "relic": _relic, "fragment": _fragment, "seed": _seed}[spec["type"]](
+        cv, ramp, cols, spec["shape"], size, seed)
+    outline(cv, style, ramp)
+    sparkle(cv, fish, cfg, seed)
+    img = cv.image()
+    if cfg["output"].get("facing", "left") == "right":
+        img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    return img
+
+
 # ----------------------------------------------------------------------------- output
 
 def write_fish(fish, img, cfg, pack: Path):
@@ -1025,6 +1337,16 @@ def contact_sheet(rows, cfg, path: Path, labels=None):
 
 def load_config(path: Path):
     cfg = yaml.safe_load(path.read_text())
+    tpls = cfg.get("templates") or {}
+    for name in list(tpls):                       # `extends: other` = other's entries, deep-merged under this one
+        chain, t = [], tpls[name]
+        while isinstance(t, dict) and t.get("extends"):
+            chain.append(t)
+            t = tpls[t["extends"]]
+        for child in reversed(chain):
+            merged = deep_merge(tpls[child["extends"]], {k: v for k, v in child.items() if k != "extends"})
+            child.clear()
+            child.update(merged)
     for key in ("output", "style", "templates", "rarities", "fish"):
         if key not in cfg:
             raise SystemExit(f"{path}: missing top-level key {key!r}")
@@ -1060,7 +1382,7 @@ def main(argv=None):
         if a.only and fish["id"] not in a.only:
             continue
         shape_kind = cfg["templates"][fish["template"]].get("kind", "fish")
-        img = {"ray": draw_ray, "path": draw_path}.get(shape_kind, draw_fish)(fish, cfg)
+        img = {"ray": draw_ray, "path": draw_path, "item": draw_item}.get(shape_kind, draw_fish)(fish, cfg)
         if not a.no_write:
             write_fish(fish, img, cfg, a.pack_dir)
         rows.append((fish, img))

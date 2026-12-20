@@ -4,7 +4,7 @@
 # Species are real-world fish (common names are not owned by anyone). `rarity`, `habitat`
 # and `weight_kg` are data for the plugin side (ArgentumRevamped); the sprite generator
 # reads only `rarity` (sparkle overlay). Add a fish by appending an entry; add a body shape
-# by adding a template.
+# by adding a template. `kind: gemstone|relic|fragment|seed` on a species makes it a non-fish catch (see README).
 
 output:
   namespace: argentum
@@ -43,6 +43,8 @@ rarities:                         # sparkles = number of glint pixels around the
   rare:      {label: "#5fb4ff", sparkles: 1, sparkle_color: "#cfe9ff"}
   legendary: {label: "#ffb347", sparkles: 2, sparkle_color: "#fff0b0"}
   mythical:  {label: "#e07fff", sparkles: 3, sparkle_color: "#f6d0ff"}
+  exotic:    {label: "#ff5f6f", sparkles: 4, sparkle_color: "#ffd0d6"}
+  secret:    {label: "#3ff0d8", sparkles: 5, sparkle_color: "#d0fff6"}
 
 sheet:
   scale: 4
@@ -233,6 +235,89 @@ templates:
   seahorse:
     kind: path
     path: [[12, 5.5, 2.5], [14, 8, 2.4], [15, 11, 3.4], [15.2, 15, 3.4], [15.8, 19, 2.6], [17.5, 22.5, 2.0], [20, 25, 1.7], [23, 25, 1.4], [24.5, 22.5, 1.2], [23, 20.5, 1.0]]
+
+  # ---- shapes added with the large bestiary (resolved by `extends`: the named template's entries, deep-merged under these)
+  hammerhead:     # hammerhead sharks
+    extends: shark
+    snout: {length: 3, thick: 4.8, taper: 0.0, join: 0.12}
+    eyes: [[1.1, 0.72], [1.1, -0.72]]
+    mouth_n: 0.5
+    mouth_dy: 3.2
+    fins: {dorsal: {height: 6.5}}
+  thresher:       # thresher sharks: tail with a very long upper lobe
+    extends: shark
+    body: {height: 4.6}
+    tail: {type: fork, length: 13, spread: 5, notch: 0.5, upper_bias: 0.85, lower_len: 0.45}
+    fins: {dorsal: {height: 4.5}}
+  skate:          # skates: diamond disc, pointed snout, short tail
+    kind: ray
+    ray: {half_width: 11, half_length: 10, nose: 1.15, trail: 0.55, lead_exp: 1.0, trail_exp: 1.0, tail: 9, eye_dx: 2}
+  guitarfish:     # guitarfish, sawfish-like rays: narrow disc
+    kind: ray
+    ray: {half_width: 7, half_length: 13, nose: 1.1, trail: 0.9, lead_exp: 1.1, trail_exp: 1.0, tail: 8, eye_dx: 1.5}
+  stingray:       # round disc, long whip tail
+    kind: ray
+    ray: {half_width: 12, half_length: 10, nose: 0.85, trail: 0.8, lead_exp: 1.8, trail_exp: 1.4, tail: 12, eye_dx: 2}
+  manta:          # mantas and eagle-ray like wings with cephalic lobes
+    kind: ray
+    ray: {half_width: 15, half_length: 7, roundness: 0.9, tail: 6, nose: 0.75, horns: true, eye_y: 0.3, eye_dx: 4, trail_exp: 1.8}
+  flat_round:     # turbot, dab: a round flatfish
+    extends: flat
+    body: {length: 16, height: 8.6}
+  needle:         # needlefish, pipefish, trumpetfish, sand lance
+    body: {length: 28, height: 1.9, peak: 0.5, front_exp: 1.6, back_exp: 1.8, stalk: 1.0}
+    snout: {length: 4, thick: 0.7, taper: 0.4, fit_weight: 0.6}
+    tail: {type: fork, length: 4.5, spread: 3.2, notch: 0.4}
+    fins:
+      dorsal: {start: 0.08, end: 0.2, height: 2.0, profile: mid}
+      anal: {start: 0.08, end: 0.2, height: 2.0, profile: mid}
+    pectoral: {t: 0.7, n: 0.3, length: 2.5}
+    eye_t: 0.88
+    eye_size: 2
+    mouth_len: 0
+    gill_t: 0.8
+  goby:           # gobies, snailfish, blennies: stubby body, big head, high eyes
+    extends: round
+    body: {length: 15, height: 5.0, peak: 0.7, front_exp: 2.4, back_exp: 1.4, stalk: 1.2}
+    tail: {type: round, length: 5, spread: 4}
+    fins: {dorsal: {start: 0.15, end: 0.55, height: 3, profile: flat}, dorsal2: null, anal: {start: 0.1, end: 0.35, height: 2.4, profile: flat}}
+    eye_t: 0.85
+    eye_n: 0.55
+    eye_size: 3
+  sturgeon:       # sturgeons: snout, barbels, shark-like tail
+    extends: catfish
+    body: {length: 23, height: 4.8, front_exp: 1.6}
+    snout: {length: 3.5, thick: 1.6, taper: 0.4}
+    tail: {type: fork, length: 6, spread: 4.8, upper_bias: 0.4, lower_len: 0.75, notch: 0.3}
+    fins:
+      dorsal: {start: 0.12, end: 0.26, height: 3.0, profile: front}
+      dorsal2: null
+      anal: {start: 0.1, end: 0.22, height: 2.8, profile: front}
+    barbels: {count: 2, length: 3, angle: 40, light: true}
+    eye_size: 2
+    mouth_len: 0
+  box:            # boxfish, cowfish: a rigid block
+    extends: puffer
+    body: {length: 14, height: 7.2, peak: 0.5, front_exp: 4.0, back_exp: 3.5, stalk: 2.6}
+    tail: {type: round, length: 4, spread: 3.2}
+    fins: {dorsal: {start: 0.2, end: 0.3, height: 3.0, profile: mid}, anal: {start: 0.2, end: 0.3, height: 3.0, profile: mid}}
+  # ---- non-fish catches (kind: item). item.type gem|relic|fragment|seed, item.shape see fish_sprites.py draw_item.
+  # Colours: back = main material, belly = light accent, fin = dark / rock, accent = glow, sprout, glyphs.
+  gem_brilliant:  {kind: item, item: {type: gem, shape: brilliant}}
+  gem_emerald:    {kind: item, item: {type: gem, shape: emerald}}
+  gem_pear:       {kind: item, item: {type: gem, shape: pear}}
+  gem_cabochon:   {kind: item, item: {type: gem, shape: cabochon}}
+  gem_pearl:      {kind: item, item: {type: gem, shape: pearl}}
+  gem_cluster:    {kind: item, item: {type: gem, shape: cluster}}
+  relic_disc:     {kind: item, item: {type: relic, shape: disc}}
+  relic_tablet:   {kind: item, item: {type: relic, shape: tablet}}
+  relic_urn:      {kind: item, item: {type: relic, shape: urn}}
+  relic_idol:     {kind: item, item: {type: relic, shape: idol}}
+  frag_shard:     {kind: item, item: {type: fragment, shape: shard}}
+  frag_chunk:     {kind: item, item: {type: fragment, shape: chunk}}
+  seed_oval:      {kind: item, item: {type: seed, shape: oval}}
+  seed_round:     {kind: item, item: {type: seed, shape: round}}
+  seed_pod:       {kind: item, item: {type: seed, shape: pod}}
 
 fish:
   # ---------------------------------------------------------------- ocean
@@ -626,3 +711,946 @@ fish:
   - {id: phoenix_koi, name: Phoenix Koi, template: deep, rarity: mythical, habitat: nether, weight_kg: [15, 70],
      shape: {tail: {type: fork, length: 8, spread: 8, notch: 0.4}},
      colors: {back: "#ff7a1a", belly: "#ffe27a", fin: "#ffb02a", accent: "#fff6c8"}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.3}]}
+  # ---------------------------------------------------------------- ocean
+  - {id: pacific_cod, name: Pacific Cod, template: round, rarity: common, habitat: ocean, weight_kg: [1, 15], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'},
+       pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: whiting, name: Whiting, template: round, rarity: common, habitat: ocean, weight_kg: [0.3, 1.5], shape: {body: {height: 5.0}}, colors: {back: '#7a828a', belly: '#d4d9dd',
+         fin: '#636b73', accent: '#3c4248'}, pattern: [{type: lateral, color: accent, row: 0.0, width: 0.1}]}
+  - {id: sprat, name: European Sprat, template: forked, rarity: junk, habitat: ocean, weight_kg: [0.01, 0.04], shape: {body: {height: 3.0, length: 15.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: horse_mackerel, name: Atlantic Horse Mackerel, template: torpedo, rarity: common, habitat: ocean, weight_kg: [0.2, 1], colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080',
+         accent: '#22303a'}, pattern: [{type: lateral, color: accent, row: 0.0, width: 0.1}]}
+  - {id: garfish, name: Garfish, template: needle, rarity: common, habitat: ocean, weight_kg: [0.2, 1], colors: {back: '#2f6f78', belly: '#dfeae8', fin: '#3f7d85', accent: '#183c44'}}
+  - {id: red_mullet, name: Red Mullet, template: round, rarity: uncommon, habitat: ocean, weight_kg: [0.2, 0.8], shape: {body: {height: 5.5}}, colors: {back: '#e8604a', belly: '#ffd0b0',
+         fin: '#d04a38', accent: '#8a2418'}, pattern: [{type: lateral, color: '#f2d24a', row: 0.0, width: 0.1}]}
+  - {id: tub_gurnard, name: Tub Gurnard, template: spiny, rarity: common, habitat: ocean, weight_kg: [0.5, 2], colors: {back: '#c93a32', belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'},
+       pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: european_flounder, name: European Flounder, template: flat, rarity: common, habitat: ocean, weight_kg: [0.3, 3], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: lemon_sole, name: Lemon Sole, template: flat, rarity: uncommon, habitat: ocean, weight_kg: [0.3, 1.5], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'},
+       pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: ling, name: Common Ling, template: slender, rarity: uncommon, habitat: ocean, weight_kg: [3, 30], shape: {body: {height: 4.5}}, colors: {back: '#5f6b3f', belly: '#d3d3a8',
+         fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: bluefish, name: Bluefish, template: torpedo, rarity: uncommon, habitat: ocean, weight_kg: [1, 10], colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080', accent: '#22303a'}}
+  - {id: turbot, name: Turbot, template: flat_round, rarity: uncommon, habitat: ocean, weight_kg: [2, 25], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'},
+       pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: undulate_ray, name: Undulate Ray, template: skate, rarity: uncommon, habitat: ocean, weight_kg: [3, 9], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'},
+       pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: flapper_skate, name: Flapper Skate, template: skate, rarity: rare, habitat: ocean, weight_kg: [30, 100], colors: {back: '#7a828a', belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'},
+       pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: smooth_hound, name: Smooth-hound, template: shark, rarity: uncommon, habitat: ocean, weight_kg: [3, 15], colors: {back: '#7a828a', belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}}
+  - {id: porbeagle, name: Porbeagle, template: shark, rarity: rare, habitat: ocean, weight_kg: [50, 230], colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: bigeye_tuna, name: Bigeye Tuna, template: torpedo, rarity: rare, habitat: ocean, weight_kg: [20, 200], shape: {body: {height: 6.4}}, colors: {back: '#1d2f5a', belly: '#d0d8e6',
+         fin: '#2a3f70', accent: '#0c1630'}, pattern: [{type: lateral, color: '#e8cf52', row: 0.0, width: 0.1}]}
+  - {id: striped_marlin, name: Striped Marlin, template: billfish, rarity: legendary, habitat: ocean, weight_kg: [50, 200], colors: {back: '#2c6fb8', belly: '#dfeaf6', fin: '#2459a0',
+         accent: '#12305f'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: southern_bluefin_tuna, name: Southern Bluefin Tuna, template: torpedo, rarity: legendary, habitat: ocean, weight_kg: [50, 260], shape: {body: {height: 6.4}}, colors: {
+         back: '#1d2f5a', belly: '#d0d8e6', fin: '#2a3f70', accent: '#0c1630'}, pattern: [{type: lateral, color: '#e8cf52', row: 0.0, width: 0.1}]}
+  - {id: thresher_shark, name: Common Thresher Shark, template: thresher, rarity: legendary, habitat: ocean, weight_kg: [80, 350], colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e',
+         accent: '#262d34'}}
+  - {id: oceanic_whitetip, name: Oceanic Whitetip Shark, template: shark, rarity: legendary, habitat: ocean, weight_kg: [40, 170], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}, pattern: [{type: patch, color: '#f4f4f4', t_min: 0.0, t_max: 0.12, n_min: -1.5, n_max: 1.5}]}
+  - {id: basking_shark, name: Basking Shark, template: shark, rarity: legendary, habitat: ocean, weight_kg: [1000, 5000], shape: {body: {height: 6.5}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: xiphactinus, name: Xiphactinus, template: slender, rarity: exotic, habitat: ocean, weight_kg: [300, 500], shape: {body: {height: 6.0, length: 26.0}, mouth_len: 5}, colors: {
+         back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080', accent: '#22303a'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: otodus_megalodon, name: Otodus Megalodon, template: shark, rarity: secret, habitat: ocean, weight_kg: [15000, 50000], shape: {body: {height: 7.5, length: 24.0}}, colors: {
+         back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}, pattern: [{type: lateral, color: '#f0f0f0', row: 0.0, width: 0.1}]}
+  # ---------------------------------------------------------------- warm ocean
+  - {id: wahoo, name: Wahoo, template: torpedo, rarity: rare, habitat: warm_ocean, weight_kg: [10, 80], shape: {body: {height: 4.8}}, colors: {back: '#2f6f78', belly: '#dfeae8',
+         fin: '#3f7d85', accent: '#183c44'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: king_mackerel, name: King Mackerel, template: torpedo, rarity: uncommon, habitat: warm_ocean, weight_kg: [3, 35], colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080',
+         accent: '#22303a'}}
+  - {id: cobia, name: Cobia, template: slender, rarity: uncommon, habitat: warm_ocean, weight_kg: [5, 60], shape: {body: {height: 4.4}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: lateral, color: '#f0f0f0', row: 0.0, width: 0.1}]}
+  - {id: greater_amberjack, name: Greater Amberjack, template: round, rarity: rare, habitat: warm_ocean, weight_kg: [10, 80], shape: {body: {height: 5.6}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: lateral, color: '#e0b030', row: 0.0, width: 0.1}]}
+  - {id: crevalle_jack, name: Crevalle Jack, template: deep, rarity: uncommon, habitat: warm_ocean, weight_kg: [2, 25], shape: {body: {height: 7.5}}, colors: {back: '#c89a3a',
+         belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}}
+  - {id: permit, name: Permit, template: deep, rarity: uncommon, habitat: warm_ocean, weight_kg: [2, 25], shape: {body: {height: 8.5}}, colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: florida_pompano, name: Florida Pompano, template: deep, rarity: common, habitat: warm_ocean, weight_kg: [0.5, 3], shape: {body: {height: 7.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: yellowtail_snapper, name: Yellowtail Snapper, template: round, rarity: common, habitat: warm_ocean, weight_kg: [0.5, 3], colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080',
+         accent: '#22303a'}, pattern: [{type: lateral, color: '#f0d030', row: 0.0, width: 0.1}]}
+  - {id: mutton_snapper, name: Mutton Snapper, template: round, rarity: uncommon, habitat: warm_ocean, weight_kg: [1, 12], shape: {body: {height: 6.6}}, colors: {back: '#e8604a',
+         belly: '#ffd0b0', fin: '#d04a38', accent: '#8a2418'}}
+  - {id: black_grouper, name: Black Grouper, template: round, rarity: rare, habitat: warm_ocean, weight_kg: [10, 100], shape: {body: {height: 7.5, length: 21.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: nassau_grouper, name: Nassau Grouper, template: round, rarity: uncommon, habitat: warm_ocean, weight_kg: [2, 25], shape: {body: {height: 7.0}}, colors: {back: '#b8a070',
+         belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: atlantic_spadefish, name: Atlantic Spadefish, template: deep, rarity: common, habitat: warm_ocean, weight_kg: [0.5, 4], shape: {body: {height: 9.5}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: sheepshead, name: Sheepshead, template: deep, rarity: common, habitat: warm_ocean, weight_kg: [0.5, 6], shape: {body: {height: 8.0}}, colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: blackfin_tuna, name: Blackfin Tuna, template: torpedo, rarity: uncommon, habitat: warm_ocean, weight_kg: [2, 20], colors: {back: '#1d2f5a', belly: '#d0d8e6', fin: '#2a3f70',
+         accent: '#0c1630'}, pattern: [{type: lateral, color: '#e8cf52', row: 0.0, width: 0.1}]}
+  - {id: spanish_mackerel, name: Spanish Mackerel, template: torpedo, rarity: common, habitat: warm_ocean, weight_kg: [0.5, 4], colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080',
+         accent: '#22303a'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: shortbill_spearfish, name: Shortbill Spearfish, template: billfish, rarity: rare, habitat: warm_ocean, weight_kg: [20, 50], colors: {back: '#1d2f5a', belly: '#d0d8e6',
+         fin: '#2a3f70', accent: '#0c1630'}}
+  - {id: white_marlin, name: White Marlin, template: billfish, rarity: legendary, habitat: warm_ocean, weight_kg: [20, 80], colors: {back: '#2c6fb8', belly: '#dfeaf6', fin: '#2459a0',
+         accent: '#12305f'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: black_marlin, name: Black Marlin, template: billfish, rarity: legendary, habitat: warm_ocean, weight_kg: [100, 700], colors: {back: '#1d2f5a', belly: '#d0d8e6', fin: '#2a3f70',
+         accent: '#0c1630'}}
+  - {id: bull_shark, name: Bull Shark, template: shark, rarity: rare, habitat: warm_ocean, weight_kg: [50, 300], shape: {body: {height: 5.8}}, colors: {back: '#7a828a', belly: '#d4d9dd',
+         fin: '#636b73', accent: '#3c4248'}}
+  - {id: lemon_shark, name: Lemon Shark, template: shark, rarity: rare, habitat: warm_ocean, weight_kg: [40, 180], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}}
+  - {id: nurse_shark, name: Nurse Shark, template: shark, rarity: uncommon, habitat: warm_ocean, weight_kg: [30, 110], shape: {body: {height: 5.0}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: blacktip_shark, name: Blacktip Shark, template: shark, rarity: uncommon, habitat: warm_ocean, weight_kg: [20, 100], colors: {back: '#7a828a', belly: '#d4d9dd', fin: '#636b73',
+         accent: '#3c4248'}, pattern: [{type: patch, color: '#202020', t_min: 0.0, t_max: 0.12, n_min: -1.5, n_max: 1.5}]}
+  - {id: cownose_ray, name: Cownose Ray, template: stingray, rarity: common, habitat: warm_ocean, weight_kg: [5, 20], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33',
+         accent: '#3a2e20'}}
+  - {id: giant_guitarfish, name: Giant Guitarfish, template: guitarfish, rarity: rare, habitat: warm_ocean, weight_kg: [50, 200], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: giant_trevally, name: Giant Trevally, template: deep, rarity: rare, habitat: warm_ocean, weight_kg: [10, 80], shape: {body: {height: 8.0}}, colors: {back: '#4c5f6e', belly: '#dfe6ea',
+         fin: '#5d7080', accent: '#22303a'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: megamouth_shark, name: Megamouth Shark, template: shark, rarity: exotic, habitat: warm_ocean, weight_kg: [600, 1200], shape: {body: {height: 6.2}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: helicoprion, name: Helicoprion, template: shark, rarity: secret, habitat: warm_ocean, weight_kg: [300, 600], shape: {body: {height: 5.0}, snout: {length: 2, thick: 2.5,
+           taper: 0.0, join: 0.2}}, colors: {back: '#7a828a', belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  # ---------------------------------------------------------------- deep ocean
+  - {id: roundnose_grenadier, name: Roundnose Grenadier, template: eel, rarity: common, habitat: deep_ocean, weight_kg: [1, 5], shape: {body: {height: 3.4, wave_amp: 1.2}}, colors: {
+         back: '#7a828a', belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}}
+  - {id: giant_grenadier, name: Giant Grenadier, template: eel, rarity: uncommon, habitat: deep_ocean, weight_kg: [5, 20], shape: {body: {height: 3.8, wave_amp: 1.0}}, colors: {
+         back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: orange_roughy, name: Orange Roughy, template: round, rarity: uncommon, habitat: deep_ocean, weight_kg: [2, 7], shape: {body: {height: 7.0}}, colors: {back: '#e0702a',
+         belly: '#f6d09a', fin: '#d86020', accent: '#8a3a10'}}
+  - {id: patagonian_toothfish, name: Patagonian Toothfish, template: round, rarity: rare, habitat: deep_ocean, weight_kg: [10, 100], shape: {body: {height: 6.5, length: 23.0}},
+       colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: black_scabbardfish, name: Black Scabbardfish, template: eel, rarity: uncommon, habitat: deep_ocean, weight_kg: [1, 4], shape: {body: {height: 2.4, wave_amp: 0.5}}, colors: {
+         back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}}
+  - {id: tusk, name: Tusk, template: round, rarity: common, habitat: deep_ocean, weight_kg: [1, 8], shape: {body: {height: 5.0}}, colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33',
+         accent: '#3a2e20'}, pattern: [{type: lateral, color: '#e8d0a0', row: 0.0, width: 0.1}]}
+  - {id: blue_ling, name: Blue Ling, template: slender, rarity: uncommon, habitat: deep_ocean, weight_kg: [5, 30], shape: {body: {height: 4.0}}, colors: {back: '#4a5560', belly: '#b8c0c8',
+         fin: '#3a444e', accent: '#262d34'}}
+  - {id: northern_lanternfish, name: Northern Lanternfish, template: forked, rarity: common, habitat: deep_ocean, weight_kg: [0.01, 0.05], shape: {body: {height: 3.4, length: 16.0}},
+       colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: dots, color: '#7fe0d0', rows: [-0.6, 0.5], spacing: 3}]}
+  - {id: marine_hatchetfish, name: Marine Hatchetfish, template: deep, rarity: common, habitat: deep_ocean, weight_kg: [0.01, 0.05], shape: {body: {height: 8.5, length: 14.0}},
+       colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: dots, color: '#7fe0d0', rows: [-0.6, 0.5], spacing: 3}]}
+  - {id: fangtooth, name: Fangtooth, template: round, rarity: rare, habitat: deep_ocean, weight_kg: [0.1, 0.2], shape: {body: {height: 7.5, length: 15.0}, mouth_len: 6, teeth: {
+           count: 4, long: true}, eye_size: 3}, colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}}
+  - {id: pacific_blackdragon, name: Pacific Blackdragon, template: slender, rarity: uncommon, habitat: deep_ocean, weight_kg: [0.03, 0.2], shape: {barbels: {count: 1, length: 6,
+           angle: 60, light: true}}, colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}}
+  - {id: gulper_eel, name: Gulper Eel, template: eel, rarity: rare, habitat: deep_ocean, weight_kg: [0.5, 1], shape: {mouth_len: 9, mouth_n: 0.3}, colors: {back: '#25252c', belly: '#4a4a54',
+         fin: '#1a1a20', accent: '#aaaab4'}}
+  - {id: barreleye, name: Barreleye, template: round, rarity: rare, habitat: deep_ocean, weight_kg: [0.02, 0.1], shape: {body: {height: 4.5, length: 16.0}, eye_size: 3}, colors: {
+         back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: black_seadevil, name: Black Seadevil, template: puffer, rarity: rare, habitat: deep_ocean, weight_kg: [0.1, 0.4], shape: {lure: {t: 0.75, height: 5, reach: 3}, mouth_len: 6,
+         teeth: {count: 3, long: true}, eye_size: 2}, colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}}
+  - {id: goblin_shark, name: Goblin Shark, template: shark, rarity: legendary, habitat: deep_ocean, weight_kg: [50, 210], shape: {snout: {length: 5, thick: 1.4, taper: 0.5}}, colors: {
+         back: '#e8909a', belly: '#f8d6d8', fin: '#d6707c', accent: '#9a4050'}}
+  - {id: frilled_shark, name: Frilled Shark, template: eel, rarity: legendary, habitat: deep_ocean, weight_kg: [50, 90], shape: {body: {height: 3.6, wave_amp: 1.0}, tail: {type: round,
+           length: 5, spread: 3}}, colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: bluntnose_sixgill_shark, name: Bluntnose Sixgill Shark, template: shark, rarity: legendary, habitat: deep_ocean, weight_kg: [200, 600], shape: {body: {height: 5.6}}, colors: {
+         back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: spotted_ratfish, name: Spotted Ratfish, template: round, rarity: uncommon, habitat: deep_ocean, weight_kg: [1, 3], shape: {body: {height: 6.0}, tail: {type: none}}, colors: {
+         back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080', accent: '#22303a'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: tripod_fish, name: Tripodfish, template: slender, rarity: uncommon, habitat: deep_ocean, weight_kg: [0.2, 0.5], shape: {body: {height: 3.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: cookiecutter_shark, name: Cookiecutter Shark, template: shark, rarity: rare, habitat: deep_ocean, weight_kg: [0.5, 1], shape: {body: {height: 4.4, length: 18.0}}, colors: {
+         back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: abyssal_snailfish, name: Abyssal Snailfish, template: goby, rarity: uncommon, habitat: deep_ocean, weight_kg: [0.1, 0.5], colors: {back: '#e8909a', belly: '#f8d6d8', fin: '#d6707c',
+         accent: '#9a4050'}}
+  - {id: mariana_snailfish, name: Hadal Snailfish, template: goby, rarity: mythical, habitat: deep_ocean, weight_kg: [0.02, 0.1], colors: {back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4',
+         accent: '#8a909c'}}
+  - {id: stoplight_loosejaw, name: Stoplight Loosejaw, template: eel, rarity: rare, habitat: deep_ocean, weight_kg: [0.05, 0.2], shape: {body: {height: 2.2}}, colors: {back: '#25252c',
+         belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}, pattern: [{type: spots, color: '#c83030', density: 0.2, max_n: 0.6}]}
+  - {id: bristlemouth, name: Bristlemouth, template: forked, rarity: common, habitat: deep_ocean, weight_kg: [0.005, 0.02], shape: {body: {height: 3.0, length: 14.0}}, colors: {
+         back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: dots, color: '#7fe0d0', rows: [-0.6, 0.5], spacing: 3}]}
+  - {id: deepwater_slickhead, name: Slickhead, template: round, rarity: common, habitat: deep_ocean, weight_kg: [0.3, 1], shape: {body: {height: 5.0}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: leedsichthys, name: Leedsichthys, template: round, rarity: exotic, habitat: deep_ocean, weight_kg: [1500, 5000], shape: {body: {height: 7.0, length: 27.0}, mouth_len: 2},
+       colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080', accent: '#22303a'}}
+  - {id: nightmaw_leviathan, name: Nightmaw Leviathan, template: puffer, rarity: secret, habitat: deep_ocean, weight_kg: [1500, 4000], shape: {lure: {t: 0.7, height: 8, reach: 6},
+         mouth_len: 10, teeth: {count: 5, long: true}, eye_size: 3}, colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: spots, color: '#8ad0ff',
+           density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- cold ocean
+  - {id: pacific_herring, name: Pacific Herring, template: forked, rarity: common, habitat: cold_ocean, weight_kg: [0.2, 0.5], colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080',
+         accent: '#22303a'}}
+  - {id: greenland_halibut, name: Greenland Halibut, template: flat, rarity: uncommon, habitat: cold_ocean, weight_kg: [2, 30], colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e',
+         accent: '#262d34'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: pacific_halibut, name: Pacific Halibut, template: flat, rarity: rare, habitat: cold_ocean, weight_kg: [20, 250], shape: {body: {height: 9.0}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: alaska_pollock, name: Alaska Pollock, template: round, rarity: common, habitat: cold_ocean, weight_kg: [1, 3], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35',
+         accent: '#2e3620'}}
+  - {id: sand_lance, name: Sand Lance, template: needle, rarity: junk, habitat: cold_ocean, weight_kg: [0.02, 0.05], colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa',
+         accent: '#2b3b44'}}
+  - {id: northern_wolffish, name: Northern Wolffish, template: round, rarity: uncommon, habitat: cold_ocean, weight_kg: [3, 18], shape: {body: {length: 24.0, height: 5.0}}, colors: {
+         back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: cusk, name: Cusk, template: round, rarity: uncommon, habitat: cold_ocean, weight_kg: [2, 12], shape: {body: {height: 5.0}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: saithe, name: Saithe, template: round, rarity: common, habitat: cold_ocean, weight_kg: [2, 10], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: american_plaice, name: American Plaice, template: flat, rarity: common, habitat: cold_ocean, weight_kg: [0.5, 2], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}}
+  - {id: yellowtail_flounder, name: Yellowtail Flounder, template: flat, rarity: common, habitat: cold_ocean, weight_kg: [0.5, 1.5], colors: {back: '#b8a070', belly: '#ece0bc',
+         fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: spots, color: '#f0c040', density: 0.2, max_n: 0.6}]}
+  - {id: winter_flounder, name: Winter Flounder, template: flat, rarity: common, habitat: cold_ocean, weight_kg: [0.5, 2], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33',
+         accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: kelp_greenling, name: Kelp Greenling, template: round, rarity: common, habitat: cold_ocean, weight_kg: [0.5, 2], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35',
+         accent: '#2e3620'}, pattern: [{type: spots, color: '#e07030', density: 0.2, max_n: 0.6}]}
+  - {id: chum_salmon, name: Chum Salmon, template: salmonid, rarity: uncommon, habitat: cold_ocean, weight_kg: [3, 15], colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080',
+         accent: '#22303a'}}
+  - {id: pink_salmon, name: Pink Salmon, template: salmonid, rarity: common, habitat: cold_ocean, weight_kg: [1, 3], colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa',
+         accent: '#2b3b44'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: steelhead, name: Steelhead, template: salmonid, rarity: uncommon, habitat: cold_ocean, weight_kg: [2, 10], colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080',
+         accent: '#22303a'}, pattern: [{type: lateral, color: '#e07080', row: 0.0, width: 0.1}]}
+  - {id: pacific_sleeper_shark, name: Pacific Sleeper Shark, template: shark, rarity: legendary, habitat: cold_ocean, weight_kg: [300, 900], shape: {body: {height: 6.0}}, colors: {
+         back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: salmon_shark, name: Salmon Shark, template: shark, rarity: rare, habitat: cold_ocean, weight_kg: [100, 250], shape: {body: {height: 6.0}}, colors: {back: '#7a828a', belly: '#d4d9dd',
+         fin: '#636b73', accent: '#3c4248'}}
+  - {id: ocean_pout, name: Ocean Pout, template: eel, rarity: common, habitat: cold_ocean, weight_kg: [0.5, 3], shape: {body: {height: 3.2}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: thorny_skate, name: Thorny Skate, template: skate, rarity: uncommon, habitat: cold_ocean, weight_kg: [3, 11], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33',
+         accent: '#3a2e20'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: sea_raven, name: Sea Raven, template: spiny, rarity: uncommon, habitat: cold_ocean, weight_kg: [0.5, 3], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'},
+       pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: tautog, name: Tautog, template: round, rarity: uncommon, habitat: cold_ocean, weight_kg: [1, 10], shape: {body: {height: 6.6}}, colors: {back: '#4a5560', belly: '#b8c0c8',
+         fin: '#3a444e', accent: '#262d34'}}
+  - {id: atlantic_poacher, name: Atlantic Poacher, template: slender, rarity: junk, habitat: cold_ocean, weight_kg: [0.02, 0.1], shape: {body: {height: 3.0}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: aurora_ribbon_eel, name: Aurora Ribbon Eel, template: eel, rarity: exotic, habitat: cold_ocean, weight_kg: [8, 30], shape: {body: {height: 3.0}, fins: {dorsal: {height: 3}}},
+       colors: {back: '#28a0a0', belly: '#d8f0ee', fin: '#1f8888', accent: '#0f4a4a'}, pattern: [{type: lateral, color: '#b8f0d8', row: 0.0, width: 0.1}]}
+  # ---------------------------------------------------------------- frozen ocean
+  - {id: antarctic_toothfish, name: Antarctic Toothfish, template: round, rarity: rare, habitat: frozen_ocean, weight_kg: [20, 135], shape: {body: {height: 6.8, length: 24.0}},
+       colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: antarctic_silverfish, name: Antarctic Silverfish, template: forked, rarity: common, habitat: frozen_ocean, weight_kg: [0.05, 0.15], shape: {body: {height: 3.2, length: 15.0}},
+       colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: emerald_rockcod, name: Emerald Rockcod, template: round, rarity: common, habitat: frozen_ocean, weight_kg: [0.5, 1.5], shape: {body: {height: 5.0}}, colors: {back: '#3f8a4a',
+         belly: '#c8e0b8', fin: '#2f7038', accent: '#1a4422'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: blackfin_icefish, name: Blackfin Icefish, template: slender, rarity: rare, habitat: frozen_ocean, weight_kg: [0.5, 3], shape: {body: {height: 4.0}}, colors: {back: '#a8d4ea',
+         belly: '#f0fafc', fin: '#88bcd6', accent: '#4a7a96'}, pattern: [{type: lateral, color: '#a0a8b8', row: 0.0, width: 0.1}]}
+  - {id: mackerel_icefish, name: Mackerel Icefish, template: torpedo, rarity: uncommon, habitat: frozen_ocean, weight_kg: [0.2, 0.5], colors: {back: '#a8d4ea', belly: '#f0fafc',
+         fin: '#88bcd6', accent: '#4a7a96'}}
+  - {id: bald_notothen, name: Bald Notothen, template: round, rarity: common, habitat: frozen_ocean, weight_kg: [0.5, 2], colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e',
+         accent: '#262d34'}}
+  - {id: arctic_staghorn_sculpin, name: Arctic Staghorn Sculpin, template: spiny, rarity: uncommon, habitat: frozen_ocean, weight_kg: [0.2, 1], colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: arctic_skate, name: Arctic Skate, template: skate, rarity: uncommon, habitat: frozen_ocean, weight_kg: [2, 10], colors: {back: '#7a828a', belly: '#d4d9dd', fin: '#636b73',
+         accent: '#3c4248'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: arctic_lamprey, name: Arctic Lamprey, template: eel, rarity: common, habitat: frozen_ocean, weight_kg: [0.05, 0.1], shape: {body: {height: 2.0}}, colors: {back: '#7a828a',
+         belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}}
+  - {id: greenland_cod, name: Greenland Cod, template: round, rarity: common, habitat: frozen_ocean, weight_kg: [0.5, 3], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33',
+         accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: antarctic_eelpout, name: Antarctic Eelpout, template: eel, rarity: uncommon, habitat: frozen_ocean, weight_kg: [0.5, 1], shape: {body: {height: 3.0}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: plunderfish, name: Plunderfish, template: goby, rarity: uncommon, habitat: frozen_ocean, weight_kg: [0.1, 0.3], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33',
+         accent: '#3a2e20'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: rainbow_smelt, name: Rainbow Smelt, template: forked, rarity: junk, habitat: frozen_ocean, weight_kg: [0.05, 0.2], shape: {body: {height: 3.4, length: 17.0}}, colors: {
+         back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: glacial_marlin, name: Glacial Marlin, template: billfish, rarity: legendary, habitat: frozen_ocean, weight_kg: [100, 400], colors: {back: '#a8d4ea', belly: '#f0fafc',
+         fin: '#88bcd6', accent: '#4a7a96'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: boreal_wyrmfish, name: Boreal Wyrmfish, template: eel, rarity: mythical, habitat: frozen_ocean, weight_kg: [60, 300], shape: {body: {height: 3.6}, fins: {dorsal: {height: 3.2}},
+         eye_size: 3}, colors: {back: '#28a0a0', belly: '#d8f0ee', fin: '#1f8888', accent: '#0f4a4a'}, pattern: [{type: bars, color: '#e0f8ff', period: 4, width: 1, max_n: 0.45}]}
+  - {id: hoarfrost_wyrm, name: Hoarfrost Wyrm, template: eel, rarity: exotic, habitat: frozen_ocean, weight_kg: [400, 1200], shape: {body: {height: 4.4}, fins: {dorsal: {height: 4}},
+         eye_size: 3}, colors: {back: '#a8d4ea', belly: '#f0fafc', fin: '#88bcd6', accent: '#4a7a96'}, pattern: [{type: spots, color: '#ffffff', density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- reef
+  - {id: bluestriped_grunt, name: Bluestriped Grunt, template: round, rarity: common, habitat: reef, weight_kg: [0.3, 1], colors: {back: '#f0d030', belly: '#fff0a0', fin: '#e0b820',
+         accent: '#8a6a10'}, pattern: [{type: lateral, color: '#3f78c8', row: 0.0, width: 0.1}]}
+  - {id: french_grunt, name: French Grunt, template: round, rarity: common, habitat: reef, weight_kg: [0.2, 0.5], colors: {back: '#f0d030', belly: '#fff0a0', fin: '#e0b820', accent: '#8a6a10'},
+       pattern: [{type: lateral, color: '#3f78c8', row: 0.0, width: 0.1}]}
+  - {id: sergeant_major, name: Sergeant Major, template: deep, rarity: common, habitat: reef, weight_kg: [0.05, 0.15], shape: {body: {height: 8.0}}, colors: {back: '#f0d030', belly: '#fff0a0',
+         fin: '#e0b820', accent: '#8a6a10'}, pattern: [{type: bars, color: '#202428', period: 4, width: 1, max_n: 0.45}]}
+  - {id: royal_gramma, name: Royal Gramma, template: round, rarity: uncommon, habitat: reef, weight_kg: [0.01, 0.03], shape: {body: {height: 5.0, length: 14.0}}, colors: {back: '#7a4ab0',
+         belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}}
+  - {id: blue_chromis, name: Blue Chromis, template: forked, rarity: common, habitat: reef, weight_kg: [0.02, 0.05], shape: {body: {height: 5.0, length: 15.0}}, colors: {back: '#2c6fb8',
+         belly: '#dfeaf6', fin: '#2459a0', accent: '#12305f'}}
+  - {id: powder_blue_tang, name: Powder Blue Tang, template: deep, rarity: rare, habitat: reef, weight_kg: [0.2, 0.6], shape: {body: {height: 9.0}}, colors: {back: '#2c6fb8', belly: '#dfeaf6',
+         fin: '#2459a0', accent: '#12305f'}, pattern: [{type: patch, color: '#f0e83a', t_min: 0.7, t_max: 0.8, n_min: -1.5, n_max: 1.5}]}
+  - {id: raccoon_butterflyfish, name: Raccoon Butterflyfish, template: deep, rarity: uncommon, habitat: reef, weight_kg: [0.05, 0.2], shape: {body: {height: 9.0}}, colors: {back: '#f0d030',
+         belly: '#fff0a0', fin: '#e0b820', accent: '#8a6a10'}, pattern: [{type: patch, color: '#202428', t_min: 0.7, t_max: 0.8, n_min: -1.5, n_max: 1.5}]}
+  - {id: copperband_butterflyfish, name: Copperband Butterflyfish, template: deep, rarity: uncommon, habitat: reef, weight_kg: [0.1, 0.3], shape: {body: {height: 9.0}, snout: {
+           length: 4, thick: 0.9, taper: 0.4, fit_weight: 0.4}}, colors: {back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4', accent: '#8a909c'}, pattern: [{type: bars, color: '#e8a030',
+           period: 4, width: 1, max_n: 0.45}]}
+  - {id: emperor_angelfish, name: Emperor Angelfish, template: deep, rarity: rare, habitat: reef, weight_kg: [0.5, 1], shape: {body: {height: 8.0}}, colors: {back: '#2c6fb8', belly: '#dfeaf6',
+         fin: '#2459a0', accent: '#12305f'}, pattern: [{type: lateral, color: '#f0d030', row: 0.0, width: 0.1}]}
+  - {id: french_angelfish, name: French Angelfish, template: deep, rarity: uncommon, habitat: reef, weight_kg: [1, 2], shape: {body: {height: 9.5}}, colors: {back: '#25252c', belly: '#4a4a54',
+         fin: '#1a1a20', accent: '#aaaab4'}, pattern: [{type: spots, color: '#e8d040', density: 0.2, max_n: 0.6}]}
+  - {id: stoplight_parrotfish, name: Stoplight Parrotfish, template: round, rarity: uncommon, habitat: reef, weight_kg: [1, 2], shape: {body: {height: 6.6}}, colors: {back: '#3f8a4a',
+         belly: '#c8e0b8', fin: '#2f7038', accent: '#1a4422'}, pattern: [{type: spots, color: '#f0d030', density: 0.2, max_n: 0.6}]}
+  - {id: bluehead_wrasse, name: Bluehead Wrasse, template: round, rarity: common, habitat: reef, weight_kg: [0.02, 0.1], shape: {body: {height: 4.2, length: 16.0}}, colors: {back: '#3f8a4a',
+         belly: '#c8e0b8', fin: '#2f7038', accent: '#1a4422'}, pattern: [{type: patch, color: '#3f78e8', t_min: 0.72, t_max: 1.0, n_min: -1.5, n_max: 0.4}]}
+  - {id: cleaner_wrasse, name: Bluestreak Cleaner Wrasse, template: slender, rarity: uncommon, habitat: reef, weight_kg: [0.01, 0.02], shape: {body: {height: 2.4, length: 16.0}},
+       colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: lateral, color: '#3070e0', row: 0.0, width: 0.1}]}
+  - {id: spotted_scorpionfish, name: Spotted Scorpionfish, template: spiny, rarity: uncommon, habitat: reef, weight_kg: [0.2, 0.5], colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: bluespotted_ribbontail_ray, name: Bluespotted Ribbontail Ray, template: stingray, rarity: rare, habitat: reef, weight_kg: [1, 5], colors: {back: '#b8a070', belly: '#ece0bc',
+         fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: spots, color: '#3070e0', density: 0.2, max_n: 0.6}]}
+  - {id: peacock_flounder, name: Peacock Flounder, template: flat, rarity: uncommon, habitat: reef, weight_kg: [0.2, 0.5], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}, pattern: [{type: spots, color: '#3090d0', density: 0.2, max_n: 0.6}]}
+  - {id: harlequin_tuskfish, name: Harlequin Tuskfish, template: round, rarity: rare, habitat: reef, weight_kg: [1, 2], shape: {body: {height: 6.5}}, colors: {back: '#e0702a',
+         belly: '#f6d09a', fin: '#d86020', accent: '#8a3a10'}, pattern: [{type: lateral, color: '#3090d0', row: 0.0, width: 0.1}]}
+  - {id: lyretail_anthias, name: Lyretail Anthias, template: forked, rarity: common, habitat: reef, weight_kg: [0.01, 0.05], shape: {body: {height: 4.5, length: 15.0}}, colors: {
+         back: '#e8909a', belly: '#f8d6d8', fin: '#d6707c', accent: '#9a4050'}}
+  - {id: banded_pipefish, name: Banded Pipefish, template: needle, rarity: uncommon, habitat: reef, weight_kg: [0.005, 0.02], colors: {back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4',
+         accent: '#8a909c'}, pattern: [{type: bars, color: '#c84a30', period: 4, width: 1, max_n: 0.45}]}
+  - {id: ghost_pipefish, name: Ghost Pipefish, template: needle, rarity: rare, habitat: reef, weight_kg: [0.005, 0.02], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: longhorn_cowfish, name: Longhorn Cowfish, template: box, rarity: uncommon, habitat: reef, weight_kg: [0.5, 1.2], colors: {back: '#f0d030', belly: '#fff0a0', fin: '#e0b820',
+         accent: '#8a6a10'}, pattern: [{type: spots, color: '#3070e0', density: 0.2, max_n: 0.6}]}
+  - {id: yellow_boxfish, name: Yellow Boxfish, template: box, rarity: uncommon, habitat: reef, weight_kg: [0.2, 0.45], colors: {back: '#f0d030', belly: '#fff0a0', fin: '#e0b820',
+         accent: '#8a6a10'}, pattern: [{type: spots, color: '#202428', density: 0.2, max_n: 0.6}]}
+  - {id: trumpetfish, name: Trumpetfish, template: needle, rarity: common, habitat: reef, weight_kg: [0.3, 1], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}}
+  - {id: leafy_seadragon, name: Leafy Seadragon, template: seahorse, rarity: legendary, habitat: reef, weight_kg: [0.05, 0.15], colors: {back: '#3f8a4a', belly: '#c8e0b8', fin: '#2f7038',
+         accent: '#1a4422'}}
+  - {id: weedy_seadragon, name: Weedy Seadragon, template: seahorse, rarity: legendary, habitat: reef, weight_kg: [0.05, 0.1], colors: {back: '#e0702a', belly: '#f6d09a', fin: '#d86020',
+         accent: '#8a3a10'}}
+  - {id: bigbelly_seahorse, name: Big-belly Seahorse, template: seahorse, rarity: rare, habitat: reef, weight_kg: [0.05, 0.3], colors: {back: '#f0d030', belly: '#fff0a0', fin: '#e0b820',
+         accent: '#8a6a10'}}
+  - {id: snowflake_moray, name: Snowflake Moray, template: eel, rarity: uncommon, habitat: reef, weight_kg: [0.5, 1.5], colors: {back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4',
+         accent: '#8a909c'}, pattern: [{type: mottled, color: '#202428', density: 0.35, cell: 2}]}
+  - {id: giant_moray, name: Giant Moray, template: eel, rarity: legendary, habitat: reef, weight_kg: [20, 30], shape: {body: {height: 4.6}, mouth_len: 6, teeth: {count: 3}}, colors: {
+         back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: coral_trout, name: Coral Trout, template: round, rarity: rare, habitat: reef, weight_kg: [1, 20], shape: {body: {height: 6.5}}, colors: {back: '#c93a32', belly: '#f1a79a',
+         fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: spots, color: '#3070e0', density: 0.2, max_n: 0.6}]}
+  - {id: bumphead_parrotfish, name: Bumphead Parrotfish, template: round, rarity: legendary, habitat: reef, weight_kg: [20, 75], shape: {body: {height: 8.0, length: 22.0}}, colors: {
+         back: '#3f8a4a', belly: '#c8e0b8', fin: '#2f7038', accent: '#1a4422'}}
+  - {id: blacktip_reef_shark, name: Blacktip Reef Shark, template: shark, rarity: rare, habitat: reef, weight_kg: [10, 25], shape: {body: {height: 4.6, length: 20.0}}, colors: {
+         back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: patch, color: '#202020', t_min: 0.0, t_max: 0.12, n_min: -1.5, n_max: 1.5}]}
+  - {id: whitetip_reef_shark, name: Whitetip Reef Shark, template: shark, rarity: rare, habitat: reef, weight_kg: [8, 18], shape: {body: {height: 4.4, length: 20.0}}, colors: {
+         back: '#7a828a', belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}, pattern: [{type: patch, color: '#f4f4f4', t_min: 0.0, t_max: 0.12, n_min: -1.5, n_max: 1.5}]}
+  - {id: zebra_shark, name: Zebra Shark, template: shark, rarity: rare, habitat: reef, weight_kg: [20, 30], shape: {body: {height: 4.6}}, colors: {back: '#b8a070', belly: '#ece0bc',
+         fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: spots, color: '#4a3a28', density: 0.2, max_n: 0.6}]}
+  - {id: epaulette_shark, name: Epaulette Shark, template: shark, rarity: uncommon, habitat: reef, weight_kg: [5, 10], shape: {body: {height: 3.8, length: 22.0}}, colors: {back: '#b8a070',
+         belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: spots, color: '#4a3a28', density: 0.2, max_n: 0.6}]}
+  - {id: tasselled_wobbegong, name: Tasselled Wobbegong, template: catfish, rarity: rare, habitat: reef, weight_kg: [5, 60], shape: {body: {height: 5.5}, barbels: {count: 6, length: 4,
+           angle: 40, light: true}}, colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: opaline_dragonet, name: Opaline Dragonet, template: spiny, rarity: exotic, habitat: reef, weight_kg: [0.05, 0.3], colors: {back: '#28a0a0', belly: '#d8f0ee', fin: '#1f8888',
+         accent: '#0f4a4a'}, pattern: [{type: spots, color: '#f0c0ff', density: 0.2, max_n: 0.6}]}
+  - {id: coralthrone_seahorse, name: Coralthrone Seahorse, template: seahorse, rarity: secret, habitat: reef, weight_kg: [0.1, 0.5], colors: {back: '#e8604a', belly: '#ffd0b0',
+         fin: '#d04a38', accent: '#8a2418'}, pattern: [{type: spots, color: '#ffe0f0', density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- river
+  - {id: american_shad, name: American Shad, template: forked, rarity: uncommon, habitat: river, weight_kg: [1, 5], shape: {body: {height: 7.0}}, colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: spots, color: '#202830', density: 0.2, max_n: 0.6}]}
+  - {id: white_bass, name: White Bass, template: round, rarity: common, habitat: river, weight_kg: [0.3, 2], shape: {body: {height: 6.5}}, colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: lateral, color: '#4a5058', row: 0.0, width: 0.1}]}
+  - {id: yellow_bullhead, name: Yellow Bullhead, template: catfish, rarity: common, habitat: river, weight_kg: [0.2, 1], shape: {body: {height: 4.4, length: 18.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: black_bullhead, name: Black Bullhead, template: catfish, rarity: junk, habitat: river, weight_kg: [0.2, 0.7], shape: {body: {height: 4.4, length: 18.0}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: white_sucker, name: White Sucker, template: forked, rarity: junk, habitat: river, weight_kg: [0.5, 2], shape: {body: {height: 4.6}}, colors: {back: '#b8a070', belly: '#ece0bc',
+         fin: '#a08a58', accent: '#6a5838'}}
+  - {id: common_barbel, name: Common Barbel, template: catfish, rarity: uncommon, habitat: river, weight_kg: [1, 6], shape: {body: {height: 4.0}, barbels: {count: 4, length: 3,
+           angle: 30, light: true}}, colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: asp, name: Asp, template: forked, rarity: uncommon, habitat: river, weight_kg: [1, 8], shape: {body: {height: 5.0}}, colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080',
+         accent: '#22303a'}}
+  - {id: ide, name: Ide, template: forked, rarity: common, habitat: river, weight_kg: [0.5, 3], shape: {body: {height: 6.0}, fins: {anal: {height: 3}}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: common_dace, name: Common Dace, template: forked, rarity: junk, habitat: river, weight_kg: [0.05, 0.3], shape: {body: {height: 4.4, length: 17.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: starry_sturgeon, name: Starry Sturgeon, template: sturgeon, rarity: rare, habitat: river, weight_kg: [5, 50], colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e',
+         accent: '#262d34'}, pattern: [{type: dots, color: '#d8d8c8', rows: [-0.6, 0.5], spacing: 3}]}
+  - {id: smallmouth_buffalo, name: Smallmouth Buffalo, template: deep, rarity: uncommon, habitat: river, weight_kg: [2, 20], shape: {body: {height: 8.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: freshwater_drum, name: Freshwater Drum, template: deep, rarity: uncommon, habitat: river, weight_kg: [1, 20], shape: {body: {height: 7.0}}, colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: shovelnose_sturgeon, name: Shovelnose Sturgeon, template: sturgeon, rarity: uncommon, habitat: river, weight_kg: [2, 6], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}}
+  - {id: mekong_giant_catfish, name: Mekong Giant Catfish, template: catfish, rarity: mythical, habitat: river, weight_kg: [100, 300], shape: {body: {height: 6.4, length: 24.0},
+         tail: {type: fork, notch: 0.3}}, colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: giant_freshwater_stingray, name: Giant Freshwater Stingray, template: stingray, rarity: legendary, habitat: river, weight_kg: [100, 600], shape: {ray: {half_width: 14,
+           half_length: 11, tail: 8}}, colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: goonch, name: Goonch, template: catfish, rarity: rare, habitat: river, weight_kg: [10, 70], shape: {body: {height: 5.6}}, colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33',
+         accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: golden_mahseer, name: Golden Mahseer, template: forked, rarity: rare, habitat: river, weight_kg: [5, 50], shape: {body: {height: 6.4}}, colors: {back: '#c89a3a', belly: '#f0d98a',
+         fin: '#b8862e', accent: '#7a5a1a'}}
+  - {id: murray_cod, name: Murray Cod, template: round, rarity: legendary, habitat: river, weight_kg: [10, 100], shape: {body: {height: 7.2, length: 22.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: atlantic_sturgeon, name: Atlantic Sturgeon, template: sturgeon, rarity: legendary, habitat: river, weight_kg: [50, 400], shape: {body: {height: 5.6}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: chinese_paddlefish, name: Chinese Paddlefish, template: billfish, rarity: exotic, habitat: river, weight_kg: [100, 300], shape: {snout: {length: 9, thick: 1.0, taper: -0.3},
+         mouth_len: 0}, colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080', accent: '#22303a'}}
+  - {id: floodplain_dragon, name: Floodplain Dragon, template: catfish, rarity: secret, habitat: river, weight_kg: [400, 900], shape: {body: {height: 6.5, length: 26.0}, barbels: {
+           count: 6, length: 7, angle: 40, light: true}}, colors: {back: '#28a0a0', belly: '#d8f0ee', fin: '#1f8888', accent: '#0f4a4a'}, pattern: [{type: spots, color: '#f0d060',
+           density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- cold river
+  - {id: arctic_grayling, name: Arctic Grayling, template: salmonid, rarity: uncommon, habitat: cold_river, weight_kg: [0.3, 1.5], shape: {fins: {dorsal: {start: 0.4, end: 0.66,
+             height: 5.4}}}, colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}, pattern: [{type: spots, color: '#3a2a60', density: 0.2, max_n: 0.6}]}
+  - {id: golden_trout, name: Golden Trout, template: salmonid, rarity: rare, habitat: cold_river, weight_kg: [0.2, 1], colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e',
+         accent: '#7a5a1a'}, pattern: [{type: lateral, color: '#e04a30', row: 0.0, width: 0.1}]}
+  - {id: bull_trout, name: Bull Trout, template: salmonid, rarity: uncommon, habitat: cold_river, weight_kg: [2, 10], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35',
+         accent: '#2e3620'}, pattern: [{type: spots, color: '#e8d8a0', density: 0.2, max_n: 0.6}]}
+  - {id: cutthroat_trout, name: Cutthroat Trout, template: salmonid, rarity: common, habitat: cold_river, weight_kg: [0.3, 3], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35',
+         accent: '#2e3620'}, pattern: [{type: spots, color: '#202820', density: 0.2, max_n: 0.6}]}
+  - {id: dolly_varden, name: Dolly Varden, template: salmonid, rarity: uncommon, habitat: cold_river, weight_kg: [1, 6], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35',
+         accent: '#2e3620'}, pattern: [{type: spots, color: '#f06a8a', density: 0.2, max_n: 0.6}]}
+  - {id: mountain_whitefish, name: Mountain Whitefish, template: salmonid, rarity: common, habitat: cold_river, weight_kg: [0.3, 1], colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: slimy_sculpin, name: Slimy Sculpin, template: spiny, rarity: junk, habitat: cold_river, weight_kg: [0.01, 0.03], shape: {body: {height: 4.0, length: 14.0}}, colors: {
+         back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: burbot, name: Burbot, template: eel, rarity: uncommon, habitat: cold_river, weight_kg: [1, 8], shape: {body: {height: 3.4}, barbels: {count: 1, length: 3, angle: 60, light: true}},
+       colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: brook_lamprey, name: Brook Lamprey, template: eel, rarity: junk, habitat: cold_river, weight_kg: [0.005, 0.05], shape: {body: {height: 1.8, length: 26.0}}, colors: {back: '#7a828a',
+         belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}}
+  - {id: european_bullhead, name: European Bullhead, template: spiny, rarity: junk, habitat: cold_river, weight_kg: [0.02, 0.05], shape: {body: {height: 4.4, length: 15.0}}, colors: {
+         back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: stone_loach, name: Stone Loach, template: catfish, rarity: junk, habitat: cold_river, weight_kg: [0.01, 0.03], shape: {body: {height: 3.0, length: 17.0}}, colors: {back: '#b8a070',
+         belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: common_minnow, name: Common Minnow, template: forked, rarity: junk, habitat: cold_river, weight_kg: [0.005, 0.02], shape: {body: {height: 3.2, length: 14.0}}, colors: {
+         back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: lateral, color: accent, row: 0.0, width: 0.1}]}
+  - {id: landlocked_salmon, name: Landlocked Salmon, template: salmonid, rarity: rare, habitat: cold_river, weight_kg: [2, 7], colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa',
+         accent: '#2b3b44'}, pattern: [{type: spots, color: '#202830', density: 0.2, max_n: 0.6}]}
+  - {id: marble_trout, name: Marble Trout, template: salmonid, rarity: rare, habitat: cold_river, weight_kg: [1, 10], colors: {back: '#7a828a', belly: '#d4d9dd', fin: '#636b73',
+         accent: '#3c4248'}, pattern: [{type: mottled, color: '#202830', density: 0.35, cell: 2}]}
+  - {id: lenok, name: Lenok, template: salmonid, rarity: uncommon, habitat: cold_river, weight_kg: [1, 10], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'},
+       pattern: [{type: spots, color: '#802020', density: 0.2, max_n: 0.6}]}
+  - {id: siberian_sturgeon, name: Siberian Sturgeon, template: sturgeon, rarity: legendary, habitat: cold_river, weight_kg: [20, 200], colors: {back: '#4a5560', belly: '#b8c0c8',
+         fin: '#3a444e', accent: '#262d34'}}
+  - {id: huchen, name: Huchen, template: salmonid, rarity: legendary, habitat: cold_river, weight_kg: [5, 50], shape: {body: {height: 5.4}}, colors: {back: '#c93a32', belly: '#f1a79a',
+         fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: spots, color: '#202830', density: 0.2, max_n: 0.6}]}
+  - {id: taimen, name: Siberian Taimen, template: salmonid, rarity: mythical, habitat: cold_river, weight_kg: [10, 100], shape: {body: {height: 6.2, length: 24.0}}, colors: {back: '#b86a3a',
+         belly: '#ecc8a0', fin: '#a05a30', accent: '#5a2a14'}, pattern: [{type: spots, color: '#202830', density: 0.2, max_n: 0.6}]}
+  - {id: sabertooth_salmon, name: Sabertooth Salmon, template: salmonid, rarity: exotic, habitat: cold_river, weight_kg: [200, 400], shape: {body: {height: 6.6, length: 24.0},
+         mouth_len: 4, teeth: {count: 3, long: true}}, colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}, pattern: [{type: spots, color: accent, density: 0.2,
+           max_n: 0.6}]}
+  - {id: snowmelt_serpent, name: Snowmelt Serpent, template: eel, rarity: secret, habitat: cold_river, weight_kg: [80, 300], shape: {body: {height: 3.8}, fins: {dorsal: {height: 3.2}},
+         eye_size: 3}, colors: {back: '#a8d4ea', belly: '#f0fafc', fin: '#88bcd6', accent: '#4a7a96'}, pattern: [{type: bars, color: '#4a7ab0', period: 4, width: 1, max_n: 0.45}]}
+  # ---------------------------------------------------------------- jungle river
+  - {id: pacu, name: Red-bellied Pacu, template: deep, rarity: uncommon, habitat: jungle_river, weight_kg: [1, 25], shape: {body: {height: 8.5}}, colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: mottled, color: '#e06030', density: 0.4, cell: 5, salt: 3}]}
+  - {id: silver_dollar, name: Silver Dollar, template: deep, rarity: common, habitat: jungle_river, weight_kg: [0.1, 0.3], shape: {body: {height: 9.5, length: 14.0}}, colors: {
+         back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: neon_tetra, name: Neon Tetra, template: forked, rarity: junk, habitat: jungle_river, weight_kg: [0.0005, 0.002], shape: {body: {height: 3.4, length: 13.0}}, colors: {
+         back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080', accent: '#22303a'}, pattern: [{type: lateral, color: '#40c0ff', row: 0.0, width: 0.1}]}
+  - {id: cardinal_tetra, name: Cardinal Tetra, template: forked, rarity: common, habitat: jungle_river, weight_kg: [0.001, 0.003], shape: {body: {height: 3.4, length: 13.0}}, colors: {
+         back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080', accent: '#22303a'}, pattern: [{type: lateral, color: '#ff3030', row: 0.0, width: 0.1}]}
+  - {id: oscar, name: Oscar, template: deep, rarity: common, habitat: jungle_river, weight_kg: [0.3, 1.5], shape: {body: {height: 7.5}}, colors: {back: '#4a5560', belly: '#b8c0c8',
+         fin: '#3a444e', accent: '#262d34'}, pattern: [{type: mottled, color: '#e06020', density: 0.4, cell: 5, salt: 3}]}
+  - {id: silver_arowana, name: Silver Arowana, template: slender, rarity: rare, habitat: jungle_river, weight_kg: [2, 6], shape: {body: {height: 5.0}, fins: {dorsal: {start: 0.08,
+             end: 0.26, height: 3}}, barbels: {count: 2, length: 2, angle: 30, light: true}}, colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: asian_arowana, name: Asian Arowana, template: slender, rarity: legendary, habitat: jungle_river, weight_kg: [2, 7], shape: {body: {height: 5.0}, barbels: {count: 2, length: 3,
+           angle: 30, light: true}}, colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}}
+  - {id: payara, name: Payara, template: slender, rarity: rare, habitat: jungle_river, weight_kg: [5, 20], shape: {body: {height: 5.0}, mouth_len: 5, teeth: {count: 2, long: true}},
+       colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: redtail_catfish, name: Redtail Catfish, template: catfish, rarity: rare, habitat: jungle_river, weight_kg: [20, 80], shape: {body: {height: 5.4}, tail: {type: fork, notch: 0.3}},
+       colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}, pattern: [{type: lateral, color: '#f0f0f0', row: 0.0, width: 0.1}]}
+  - {id: piraiba, name: Piraiba, template: catfish, rarity: legendary, habitat: jungle_river, weight_kg: [50, 200], shape: {body: {height: 6.0, length: 24.0}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: black_piranha, name: Black Piranha, template: deep, rarity: rare, habitat: jungle_river, weight_kg: [2, 20], shape: {body: {height: 8.0}, mouth_len: 3, teeth: {count: 3}},
+       colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}}
+  - {id: common_pleco, name: Common Pleco, template: catfish, rarity: common, habitat: jungle_river, weight_kg: [0.1, 0.5], shape: {body: {height: 4.2, length: 18.0}}, colors: {
+         back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: black_ghost_knifefish, name: Black Ghost Knifefish, template: eel, rarity: uncommon, habitat: jungle_river, weight_kg: [0.3, 1], shape: {body: {height: 4.4, length: 24.0,
+           wave_amp: 0.6}}, colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}, pattern: [{type: lateral, color: '#f0f0f0', row: 0.0, width: 0.1}]}
+  - {id: giant_snakehead, name: Giant Snakehead, template: slender, rarity: rare, habitat: jungle_river, weight_kg: [5, 30], shape: {body: {height: 4.4}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: siamese_fighting_fish, name: Siamese Fighting Fish, template: forked, rarity: uncommon, habitat: jungle_river, weight_kg: [0.005, 0.01], shape: {body: {height: 5.0, length: 15.0},
+         tail: {type: round, length: 9, spread: 8}}, colors: {back: '#c93a32', belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}}
+  - {id: nile_perch, name: Nile Perch, template: round, rarity: legendary, habitat: jungle_river, weight_kg: [20, 200], shape: {body: {height: 7.0, length: 23.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: giant_gourami, name: Giant Gourami, template: deep, rarity: uncommon, habitat: jungle_river, weight_kg: [3, 10], shape: {body: {height: 8.0, length: 18.0}}, colors: {
+         back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: elephantnose_fish, name: Elephantnose Fish, template: slender, rarity: uncommon, habitat: jungle_river, weight_kg: [0.1, 0.3], shape: {body: {height: 4.0, length: 17.0},
+         snout: {length: 3, thick: 0.9, taper: 0.3}}, colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: megapiranha, name: Megapiranha, template: deep, rarity: exotic, habitat: jungle_river, weight_kg: [10, 30], shape: {body: {height: 8.5}, mouth_len: 4, teeth: {count: 4,
+           long: true}}, colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: jade_basilisk_eel, name: Jade Basilisk Eel, template: eel, rarity: secret, habitat: jungle_river, weight_kg: [60, 200], shape: {body: {height: 3.8}, fins: {dorsal: {height: 3}},
+         eye_size: 3}, colors: {back: '#3f8a4a', belly: '#c8e0b8', fin: '#2f7038', accent: '#1a4422'}, pattern: [{type: bars, color: '#e0d060', period: 4, width: 1, max_n: 0.45}]}
+  # ---------------------------------------------------------------- lake
+  - {id: lake_whitefish, name: Lake Whitefish, template: salmonid, rarity: common, habitat: lake, weight_kg: [1, 5], colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa',
+         accent: '#2b3b44'}}
+  - {id: cisco, name: Cisco, template: forked, rarity: common, habitat: lake, weight_kg: [0.2, 0.7], shape: {body: {height: 4.6}}, colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa',
+         accent: '#2b3b44'}}
+  - {id: lake_sturgeon, name: Lake Sturgeon, template: sturgeon, rarity: legendary, habitat: lake, weight_kg: [10, 90], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35',
+         accent: '#2e3620'}}
+  - {id: rock_bass, name: Rock Bass, template: deep, rarity: common, habitat: lake, weight_kg: [0.2, 0.5], shape: {body: {height: 7.5, length: 15.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: spots, color: '#302818', density: 0.2, max_n: 0.6}]}
+  - {id: green_sunfish, name: Green Sunfish, template: deep, rarity: junk, habitat: lake, weight_kg: [0.05, 0.2], shape: {body: {height: 7.0, length: 14.0}}, colors: {back: '#3f8a4a',
+         belly: '#c8e0b8', fin: '#2f7038', accent: '#1a4422'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: redear_sunfish, name: Redear Sunfish, template: deep, rarity: common, habitat: lake, weight_kg: [0.2, 1], shape: {body: {height: 8.0, length: 15.0}}, colors: {back: '#f0d030',
+         belly: '#fff0a0', fin: '#e0b820', accent: '#8a6a10'}, pattern: [{type: spots, color: '#e03030', density: 0.2, max_n: 0.6}]}
+  - {id: white_perch, name: White Perch, template: round, rarity: common, habitat: lake, weight_kg: [0.2, 0.5], shape: {body: {height: 6.5, length: 16.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: chain_pickerel, name: Chain Pickerel, template: slender, rarity: uncommon, habitat: lake, weight_kg: [0.5, 3], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35',
+         accent: '#2e3620'}, pattern: [{type: mottled, color: '#202818', density: 0.35, cell: 2}]}
+  - {id: tiger_muskellunge, name: Tiger Muskellunge, template: slender, rarity: rare, habitat: lake, weight_kg: [3, 20], shape: {body: {height: 4.2}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: bars, color: '#202818', period: 4, width: 1, max_n: 0.45}]}
+  - {id: saugeye, name: Saugeye, template: round, rarity: uncommon, habitat: lake, weight_kg: [0.5, 3], shape: {body: {height: 5.0}}, colors: {back: '#5f6b3f', belly: '#d3d3a8',
+         fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: saddles, color: accent, period: 5, width: 2, max_n: 0.1}]}
+  - {id: sauger, name: Sauger, template: round, rarity: common, habitat: lake, weight_kg: [0.3, 1.5], shape: {body: {height: 4.8}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: saddles, color: accent, period: 5, width: 2, max_n: 0.1}]}
+  - {id: spotted_bass, name: Spotted Bass, template: round, rarity: common, habitat: lake, weight_kg: [0.5, 2], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'},
+       pattern: [{type: lateral, color: '#202818', row: 0.0, width: 0.1}]}
+  - {id: kokanee, name: Kokanee Salmon, template: salmonid, rarity: common, habitat: lake, weight_kg: [0.2, 0.8], colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'},
+       pattern: [{type: lateral, color: '#d04a38', row: 0.0, width: 0.1}]}
+  - {id: brown_bullhead, name: Brown Bullhead, template: catfish, rarity: common, habitat: lake, weight_kg: [0.2, 1], shape: {body: {height: 4.6, length: 18.0}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: bigmouth_buffalo, name: Bigmouth Buffalo, template: deep, rarity: uncommon, habitat: lake, weight_kg: [2, 30], shape: {body: {height: 8.5}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: bighead_carp, name: Bighead Carp, template: forked, rarity: rare, habitat: lake, weight_kg: [5, 40], shape: {body: {height: 7.0}, eye_t: 0.8, eye_n: 0.1}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: crucian_carp, name: Crucian Carp, template: forked, rarity: common, habitat: lake, weight_kg: [0.2, 1.5], shape: {body: {height: 7.5, length: 17.0}}, colors: {back: '#c89a3a',
+         belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}}
+  - {id: rudd, name: Rudd, template: forked, rarity: common, habitat: lake, weight_kg: [0.2, 1], shape: {body: {height: 6.0}}, colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e',
+         accent: '#7a5a1a'}}
+  - {id: ruffe, name: Ruffe, template: round, rarity: junk, habitat: lake, weight_kg: [0.02, 0.1], shape: {body: {height: 5.0, length: 15.0}}, colors: {back: '#5f6b3f', belly: '#d3d3a8',
+         fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: spots, color: '#302818', density: 0.2, max_n: 0.6}]}
+  - {id: vendace, name: Vendace, template: forked, rarity: uncommon, habitat: lake, weight_kg: [0.1, 0.3], shape: {body: {height: 4.2, length: 17.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: nile_tilapia, name: Nile Tilapia, template: deep, rarity: common, habitat: lake, weight_kg: [0.5, 4], shape: {body: {height: 8.0}}, colors: {back: '#7a828a', belly: '#d4d9dd',
+         fin: '#636b73', accent: '#3c4248'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: african_catfish, name: African Sharptooth Catfish, template: catfish, rarity: uncommon, habitat: lake, weight_kg: [1, 20], shape: {body: {height: 5.0, length: 23.0}},
+       colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: moonmere_pike, name: Moonmere Pike, template: slender, rarity: exotic, habitat: lake, weight_kg: [10, 60], shape: {body: {height: 4.6}, mouth_len: 5}, colors: {back: '#a8d4ea',
+         belly: '#f0fafc', fin: '#88bcd6', accent: '#4a7a96'}, pattern: [{type: spots, color: '#ffffff', density: 0.2, max_n: 0.6}]}
+  - {id: deepmere_behemoth, name: Deepmere Behemoth, template: catfish, rarity: secret, habitat: lake, weight_kg: [300, 900], shape: {body: {height: 7.0, length: 26.0}, barbels: {
+           count: 6, length: 7, angle: 40, light: true}}, colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: spots, color: '#7fe0d0',
+           density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- pond
+  - {id: kohaku_koi, name: Kohaku Koi, template: forked, rarity: rare, habitat: pond, weight_kg: [2, 12], shape: {body: {height: 6.6}}, colors: {back: '#e8eaee', belly: '#ffffff',
+         fin: '#c8ccd4', accent: '#8a909c'}, pattern: [{type: mottled, color: '#e03030', density: 0.4, cell: 5, salt: 3}]}
+  - {id: showa_koi, name: Showa Koi, template: forked, rarity: rare, habitat: pond, weight_kg: [2, 12], shape: {body: {height: 6.6}}, colors: {back: '#25252c', belly: '#4a4a54',
+         fin: '#1a1a20', accent: '#aaaab4'}, pattern: [{type: mottled, color: '#e03030', density: 0.4, cell: 5, salt: 3}]}
+  - {id: ogon_koi, name: Ogon Koi, template: forked, rarity: legendary, habitat: pond, weight_kg: [3, 15], shape: {body: {height: 6.6}}, colors: {back: '#c89a3a', belly: '#f0d98a',
+         fin: '#b8862e', accent: '#7a5a1a'}}
+  - {id: comet_goldfish, name: Comet Goldfish, template: forked, rarity: common, habitat: pond, weight_kg: [0.1, 0.4], shape: {body: {height: 5.4}, tail: {type: fork, length: 9,
+           spread: 6}}, colors: {back: '#e0702a', belly: '#f6d09a', fin: '#d86020', accent: '#8a3a10'}}
+  - {id: oranda, name: Oranda, template: deep, rarity: uncommon, habitat: pond, weight_kg: [0.2, 0.6], shape: {body: {height: 8.5, length: 15.0}, tail: {type: fork, length: 8,
+           spread: 8}}, colors: {back: '#e0702a', belly: '#f6d09a', fin: '#d86020', accent: '#8a3a10'}}
+  - {id: ryukin, name: Ryukin, template: deep, rarity: uncommon, habitat: pond, weight_kg: [0.2, 0.5], shape: {body: {height: 9.0, length: 14.0}, tail: {type: fork, length: 8,
+           spread: 8}, fins: {dorsal: {height: 6}}}, colors: {back: '#c93a32', belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}}
+  - {id: shubunkin, name: Shubunkin, template: forked, rarity: common, habitat: pond, weight_kg: [0.1, 0.4], shape: {body: {height: 5.4}}, colors: {back: '#2c6fb8', belly: '#dfeaf6',
+         fin: '#2459a0', accent: '#12305f'}, pattern: [{type: spots, color: '#e04a30', density: 0.2, max_n: 0.6}]}
+  - {id: black_moor, name: Black Moor, template: deep, rarity: uncommon, habitat: pond, weight_kg: [0.2, 0.5], shape: {body: {height: 8.5, length: 15.0}, tail: {type: fork, length: 8,
+           spread: 8}, eye_size: 3}, colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}}
+  - {id: fathead_minnow, name: Fathead Minnow, template: forked, rarity: junk, habitat: pond, weight_kg: [0.002, 0.01], shape: {body: {height: 4.0, length: 13.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: golden_shiner, name: Golden Shiner, template: forked, rarity: common, habitat: pond, weight_kg: [0.02, 0.1], shape: {body: {height: 5.2, length: 16.0}}, colors: {back: '#c89a3a',
+         belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}}
+  - {id: mosquitofish, name: Mosquitofish, template: forked, rarity: junk, habitat: pond, weight_kg: [0.001, 0.005], shape: {body: {height: 3.0, length: 12.0}}, colors: {back: '#7a828a',
+         belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}}
+  - {id: weather_loach, name: Weather Loach, template: catfish, rarity: uncommon, habitat: pond, weight_kg: [0.1, 0.3], shape: {body: {height: 3.4, length: 20.0}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: paradise_fish, name: Paradise Fish, template: forked, rarity: common, habitat: pond, weight_kg: [0.01, 0.02], shape: {body: {height: 5.4, length: 15.0}, tail: {type: fork,
+           length: 8, spread: 7}}, colors: {back: '#e0702a', belly: '#f6d09a', fin: '#d86020', accent: '#8a3a10'}, pattern: [{type: bars, color: '#3070c0', period: 4, width: 1,
+           max_n: 0.45}]}
+  - {id: bitterling, name: Bitterling, template: deep, rarity: junk, habitat: pond, weight_kg: [0.002, 0.01], shape: {body: {height: 6.0, length: 12.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: lateral, color: '#40c0b0', row: 0.0, width: 0.1}]}
+  - {id: three_spined_stickleback, name: Three-spined Stickleback, template: spiny, rarity: junk, habitat: pond, weight_kg: [0.002, 0.005], shape: {body: {height: 3.6, length: 13.0},
+         spines: {start: 0.35, end: 0.6, count: 3, height: 2}}, colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: golden_orfe, name: Golden Orfe, template: forked, rarity: uncommon, habitat: pond, weight_kg: [0.5, 2], shape: {body: {height: 5.4}}, colors: {back: '#e0702a', belly: '#f6d09a',
+         fin: '#d86020', accent: '#8a3a10'}}
+  - {id: sterlet, name: Sterlet, template: sturgeon, rarity: rare, habitat: pond, weight_kg: [1, 16], colors: {back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: blossom_koi, name: Blossom Koi, template: forked, rarity: legendary, habitat: pond, weight_kg: [3, 15], shape: {body: {height: 6.6}}, colors: {back: '#e8909a', belly: '#f8d6d8',
+         fin: '#d6707c', accent: '#9a4050'}, pattern: [{type: mottled, color: '#ffffff', density: 0.4, cell: 5, salt: 3}]}
+  - {id: imperial_dragon_koi, name: Imperial Dragon Koi, template: forked, rarity: exotic, habitat: pond, weight_kg: [10, 40], shape: {body: {height: 7.0}, barbels: {count: 2,
+           length: 5, angle: 30, light: true}, tail: {type: fork, length: 9, spread: 7}}, colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}, pattern: [
+         {type: spots, color: '#d03020', density: 0.2, max_n: 0.6}]}
+  - {id: lotusbloom_koi, name: Lotusbloom Koi, template: forked, rarity: secret, habitat: pond, weight_kg: [15, 50], shape: {body: {height: 7.0}, tail: {type: fork, length: 10,
+           spread: 8}}, colors: {back: '#e8909a', belly: '#f8d6d8', fin: '#d6707c', accent: '#9a4050'}, pattern: [{type: spots, color: '#ffffff', density: 0.2, max_n: 0.6}]}
+  - {id: white_cloud_minnow, name: White Cloud Mountain Minnow, template: forked, rarity: junk, habitat: pond, weight_kg: [0.001, 0.004], shape: {body: {height: 3.0, length: 12.0}},
+       colors: {back: '#4c5f6e', belly: '#dfe6ea', fin: '#5d7080', accent: '#22303a'}, pattern: [{type: lateral, color: '#e04a30', row: 0.0, width: 0.1}]}
+  # ---------------------------------------------------------------- swamp
+  - {id: spotted_gar, name: Spotted Gar, template: gar, rarity: uncommon, habitat: swamp, weight_kg: [1, 4], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'},
+       pattern: [{type: spots, color: '#202818', density: 0.2, max_n: 0.6}]}
+  - {id: shortnose_gar, name: Shortnose Gar, template: gar, rarity: common, habitat: swamp, weight_kg: [1, 3], shape: {body: {length: 18.0}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: florida_gar, name: Florida Gar, template: gar, rarity: uncommon, habitat: swamp, weight_kg: [1, 4], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'},
+       pattern: [{type: spots, color: '#202818', density: 0.2, max_n: 0.6}]}
+  - {id: flier, name: Flier, template: deep, rarity: common, habitat: swamp, weight_kg: [0.1, 0.3], shape: {body: {height: 7.5, length: 15.0}}, colors: {back: '#5f6b3f', belly: '#d3d3a8',
+         fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: banded_sunfish, name: Banded Sunfish, template: deep, rarity: junk, habitat: swamp, weight_kg: [0.01, 0.04], shape: {body: {height: 6.0, length: 13.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: swamp_eel, name: Asian Swamp Eel, template: eel, rarity: uncommon, habitat: swamp, weight_kg: [0.3, 1.5], shape: {body: {height: 2.6}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: northern_snakehead, name: Northern Snakehead, template: slender, rarity: rare, habitat: swamp, weight_kg: [1, 8], shape: {body: {height: 4.2}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: mottled, color: '#302818', density: 0.35, cell: 2}]}
+  - {id: walking_catfish, name: Walking Catfish, template: catfish, rarity: common, habitat: swamp, weight_kg: [0.2, 1.5], shape: {body: {height: 3.6, length: 22.0}}, colors: {
+         back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: climbing_perch, name: Climbing Perch, template: round, rarity: junk, habitat: swamp, weight_kg: [0.02, 0.1], shape: {body: {height: 5.0, length: 15.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: african_lungfish, name: West African Lungfish, template: eel, rarity: rare, habitat: swamp, weight_kg: [2, 7], shape: {body: {height: 3.4}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: south_american_lungfish, name: South American Lungfish, template: eel, rarity: rare, habitat: swamp, weight_kg: [3, 10], shape: {body: {height: 3.8}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}, pattern: [{type: spots, color: accent, density: 0.2, max_n: 0.6}]}
+  - {id: australian_lungfish, name: Australian Lungfish, template: round, rarity: legendary, habitat: swamp, weight_kg: [10, 40], shape: {body: {height: 6.6, length: 25.0}, tail: {
+           type: round, length: 7, spread: 3.5}}, colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: senegal_bichir, name: Senegal Bichir, template: eel, rarity: uncommon, habitat: swamp, weight_kg: [0.1, 0.5], shape: {body: {height: 3.0, length: 22.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: reedfish, name: Reedfish, template: eel, rarity: uncommon, habitat: swamp, weight_kg: [0.1, 0.3], shape: {body: {height: 1.8, length: 28.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: pirate_perch, name: Pirate Perch, template: round, rarity: junk, habitat: swamp, weight_kg: [0.01, 0.03], shape: {body: {height: 5.0, length: 14.0}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: central_mudminnow, name: Central Mudminnow, template: round, rarity: junk, habitat: swamp, weight_kg: [0.005, 0.02], shape: {body: {height: 4.2, length: 14.0}}, colors: {
+         back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: tadpole_madtom, name: Tadpole Madtom, template: catfish, rarity: junk, habitat: swamp, weight_kg: [0.005, 0.02], shape: {body: {height: 3.4, length: 14.0}}, colors: {
+         back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: electric_catfish, name: Electric Catfish, template: catfish, rarity: rare, habitat: swamp, weight_kg: [3, 20], shape: {body: {height: 5.5}}, colors: {back: '#7a828a',
+         belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: marsh_killifish, name: Marsh Killifish, template: forked, rarity: junk, habitat: swamp, weight_kg: [0.003, 0.01], shape: {body: {height: 4.0, length: 13.0}}, colors: {
+         back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: mud_sunfish, name: Mud Sunfish, template: deep, rarity: common, habitat: swamp, weight_kg: [0.02, 0.1], shape: {body: {height: 7.0, length: 14.0}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: rhizodus, name: Rhizodus, template: gar, rarity: exotic, habitat: swamp, weight_kg: [300, 500], shape: {body: {height: 6.0, length: 26.0}}, colors: {back: '#5f6b3f', belly: '#d3d3a8',
+         fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: mirewraith_gar, name: Mirewraith Gar, template: gar, rarity: secret, habitat: swamp, weight_kg: [200, 700], shape: {body: {height: 6.0, length: 27.0}}, colors: {back: '#14181f',
+         belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: spots, color: '#7ff0a0', density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- mangrove
+  - {id: common_snook, name: Common Snook, template: slender, rarity: uncommon, habitat: mangrove, weight_kg: [1, 20], shape: {body: {height: 4.2}}, colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: lateral, color: '#202828', row: 0.0, width: 0.1}]}
+  - {id: barramundi, name: Barramundi, template: round, rarity: uncommon, habitat: mangrove, weight_kg: [2, 30], shape: {body: {height: 7.4, length: 22.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: gray_snapper, name: Gray Snapper, template: round, rarity: common, habitat: mangrove, weight_kg: [0.5, 5], shape: {body: {height: 6.4}}, colors: {back: '#7a828a', belly: '#d4d9dd',
+         fin: '#636b73', accent: '#3c4248'}, pattern: [{type: lateral, color: '#803020', row: 0.0, width: 0.1}]}
+  - {id: archerfish, name: Archerfish, template: deep, rarity: common, habitat: mangrove, weight_kg: [0.05, 0.2], shape: {body: {height: 7.6, length: 14.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: four_eyed_fish, name: Four-eyed Fish, template: slender, rarity: uncommon, habitat: mangrove, weight_kg: [0.05, 0.3], shape: {body: {height: 3.2, length: 16.0}}, colors: {
+         back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: lateral, color: '#e8d890', row: 0.0, width: 0.1}]}
+  - {id: striped_mullet, name: Striped Mullet, template: forked, rarity: common, habitat: mangrove, weight_kg: [0.5, 3], shape: {body: {height: 5.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: lateral, color: '#606870', row: 0.0, width: 0.1}]}
+  - {id: milkfish, name: Milkfish, template: forked, rarity: uncommon, habitat: mangrove, weight_kg: [2, 14], shape: {body: {height: 5.8, length: 22.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: ladyfish, name: Ladyfish, template: slender, rarity: common, habitat: mangrove, weight_kg: [0.5, 2], shape: {body: {height: 3.6}}, colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: red_drum, name: Red Drum, template: round, rarity: uncommon, habitat: mangrove, weight_kg: [2, 20], shape: {body: {height: 6.4}}, colors: {back: '#b86a3a', belly: '#ecc8a0',
+         fin: '#a05a30', accent: '#5a2a14'}, pattern: [{type: spots, color: '#202020', density: 0.2, max_n: 0.6}]}
+  - {id: black_drum, name: Black Drum, template: deep, rarity: uncommon, habitat: mangrove, weight_kg: [3, 50], shape: {body: {height: 8.0}}, colors: {back: '#4a5560', belly: '#b8c0c8',
+         fin: '#3a444e', accent: '#262d34'}, pattern: [{type: bars, color: accent, period: 4, width: 1, max_n: 0.45}]}
+  - {id: spotted_seatrout, name: Spotted Seatrout, template: round, rarity: common, habitat: mangrove, weight_kg: [0.5, 4], colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa',
+         accent: '#2b3b44'}, pattern: [{type: spots, color: '#303838', density: 0.2, max_n: 0.6}]}
+  - {id: southern_flounder, name: Southern Flounder, template: flat, rarity: uncommon, habitat: mangrove, weight_kg: [0.5, 4], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33',
+         accent: '#3a2e20'}, pattern: [{type: spots, color: '#303020', density: 0.2, max_n: 0.6}]}
+  - {id: bonnethead_shark, name: Bonnethead, template: hammerhead, rarity: uncommon, habitat: mangrove, weight_kg: [3, 10], colors: {back: '#7a828a', belly: '#d4d9dd', fin: '#636b73',
+         accent: '#3c4248'}}
+  - {id: atlantic_stingray, name: Atlantic Stingray, template: stingray, rarity: common, habitat: mangrove, weight_kg: [1, 3], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}}
+  - {id: largetooth_sawfish, name: Largetooth Sawfish, template: billfish, rarity: legendary, habitat: mangrove, weight_kg: [100, 600], shape: {snout: {length: 8, thick: 1.5, taper: 0.1},
+         tail: {type: fork, upper_bias: 0.3, lower_len: 0.8}}, colors: {back: '#7a828a', belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}}
+  - {id: checkered_puffer, name: Checkered Puffer, template: puffer, rarity: uncommon, habitat: mangrove, weight_kg: [0.2, 0.7], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}, pattern: [{type: mottled, color: '#403820', density: 0.35, cell: 2}]}
+  - {id: giant_threadfin, name: Giant Threadfin, template: slender, rarity: common, habitat: mangrove, weight_kg: [0.5, 2], shape: {body: {height: 4.4}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: rootweaver_eel, name: Rootweaver Eel, template: eel, rarity: exotic, habitat: mangrove, weight_kg: [8, 40], shape: {body: {height: 3.6}, fins: {dorsal: {height: 2.6}}},
+       colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}, pattern: [{type: bars, color: '#c8a050', period: 4, width: 1, max_n: 0.45}]}
+  - {id: brackwater_sovereign, name: Brackwater Sovereign, template: round, rarity: secret, habitat: mangrove, weight_kg: [120, 400], shape: {body: {height: 8.6, length: 24.0}},
+       colors: {back: '#b86a3a', belly: '#ecc8a0', fin: '#a05a30', accent: '#5a2a14'}, pattern: [{type: spots, color: '#f0e0a0', density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- cave
+  - {id: mexican_tetra, name: Blind Cave Tetra, template: forked, rarity: common, habitat: cave, weight_kg: [0.005, 0.02], shape: {body: {height: 4.0, length: 14.0}}, colors: {
+         back: '#e8909a', belly: '#f8d6d8', fin: '#d6707c', accent: '#9a4050'}}
+  - {id: northern_cavefish, name: Northern Cavefish, template: round, rarity: uncommon, habitat: cave, weight_kg: [0.02, 0.05], shape: {body: {height: 4.0, length: 15.0}}, colors: {
+         back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4', accent: '#8a909c'}}
+  - {id: southern_cavefish, name: Southern Cavefish, template: round, rarity: common, habitat: cave, weight_kg: [0.02, 0.05], shape: {body: {height: 4.0, length: 15.0}}, colors: {
+         back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4', accent: '#8a909c'}}
+  - {id: ozark_cavefish, name: Ozark Cavefish, template: round, rarity: rare, habitat: cave, weight_kg: [0.02, 0.05], shape: {body: {height: 4.0, length: 15.0}}, colors: {back: '#e8909a',
+         belly: '#f8d6d8', fin: '#d6707c', accent: '#9a4050'}}
+  - {id: blind_cave_eel, name: Blind Cave Eel, template: eel, rarity: uncommon, habitat: cave, weight_kg: [0.02, 0.05], shape: {body: {height: 1.6, length: 24.0}}, colors: {back: '#e8909a',
+         belly: '#f8d6d8', fin: '#d6707c', accent: '#9a4050'}}
+  - {id: cave_loach, name: Cave Loach, template: catfish, rarity: common, habitat: cave, weight_kg: [0.01, 0.03], shape: {body: {height: 2.8, length: 18.0}}, colors: {back: '#e8909a',
+         belly: '#f8d6d8', fin: '#d6707c', accent: '#9a4050'}}
+  - {id: blind_barb, name: Blind Barb, template: forked, rarity: uncommon, habitat: cave, weight_kg: [0.01, 0.03], shape: {body: {height: 3.6, length: 15.0}}, colors: {back: '#e8909a',
+         belly: '#f8d6d8', fin: '#d6707c', accent: '#9a4050'}}
+  - {id: somalian_cavefish, name: Somalian Cavefish, template: slender, rarity: rare, habitat: cave, weight_kg: [0.01, 0.03], shape: {body: {height: 2.6, length: 18.0}}, colors: {
+         back: '#e8909a', belly: '#f8d6d8', fin: '#d6707c', accent: '#9a4050'}}
+  - {id: golden_line_barbel, name: Golden-line Barbel, template: deep, rarity: common, habitat: cave, weight_kg: [0.02, 0.05], shape: {body: {height: 6.0, length: 16.0}}, colors: {
+         back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}}
+  - {id: texas_blind_catfish, name: Texas Blind Catfish, template: catfish, rarity: rare, habitat: cave, weight_kg: [0.01, 0.05], shape: {body: {height: 3.4, length: 17.0}}, colors: {
+         back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4', accent: '#8a909c'}}
+  - {id: blind_cave_catfish, name: Blind Cave Catfish, template: catfish, rarity: uncommon, habitat: cave, weight_kg: [0.01, 0.04], shape: {body: {height: 3.2, length: 18.0}},
+       colors: {back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4', accent: '#8a909c'}}
+  - {id: glowvein_cavefish, name: Glowvein Cavefish, template: forked, rarity: rare, habitat: cave, weight_kg: [0.1, 0.4], shape: {body: {height: 4.6}}, colors: {back: '#14181f',
+         belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: lateral, color: '#7fe0d0', row: 0.0, width: 0.1}]}
+  - {id: stalactite_pike, name: Stalactite Pike, template: slender, rarity: legendary, habitat: cave, weight_kg: [5, 30], shape: {body: {height: 4.2}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}, pattern: [{type: bars, color: '#d8d0c0', period: 4, width: 1, max_n: 0.45}]}
+  - {id: geode_lurker, name: Geode Lurker, template: goby, rarity: mythical, habitat: cave, weight_kg: [2, 12], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'},
+       pattern: [{type: spots, color: '#e0b0ff', density: 0.2, max_n: 0.6}]}
+  - {id: echoless_lurker, name: Echoless Lurker, template: eel, rarity: exotic, habitat: cave, weight_kg: [15, 60], shape: {body: {height: 3.4}, eye_size: 3}, colors: {back: '#14181f',
+         belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: spots, color: '#40a0b0', density: 0.2, max_n: 0.6}]}
+  - {id: lanternless_warden, name: Lanternless Warden, template: catfish, rarity: secret, habitat: cave, weight_kg: [200, 600], shape: {body: {height: 6.6, length: 25.0}, barbels: {
+           count: 6, length: 7, angle: 40, light: true}}, colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: spots, color: '#40d0e0',
+           density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- desert
+  - {id: desert_pupfish, name: Desert Pupfish, template: forked, rarity: uncommon, habitat: desert, weight_kg: [0.002, 0.005], shape: {body: {height: 4.4, length: 12.0}}, colors: {
+         back: '#2c6fb8', belly: '#dfeaf6', fin: '#2459a0', accent: '#12305f'}}
+  - {id: devils_hole_pupfish, name: Devils Hole Pupfish, template: forked, rarity: junk, habitat: desert, weight_kg: [0.001, 0.003], shape: {body: {height: 4.2, length: 12.0}},
+       colors: {back: '#2c6fb8', belly: '#dfeaf6', fin: '#2459a0', accent: '#12305f'}}
+  - {id: blue_tilapia, name: Blue Tilapia, template: deep, rarity: common, habitat: desert, weight_kg: [0.5, 3], shape: {body: {height: 8.0}}, colors: {back: '#4c5f6e', belly: '#dfe6ea',
+         fin: '#5d7080', accent: '#22303a'}}
+  - {id: gila_trout, name: Gila Trout, template: salmonid, rarity: rare, habitat: desert, weight_kg: [0.3, 1], colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'},
+       pattern: [{type: spots, color: '#302818', density: 0.2, max_n: 0.6}]}
+  - {id: colorado_pikeminnow, name: Colorado Pikeminnow, template: slender, rarity: legendary, habitat: desert, weight_kg: [10, 40], shape: {body: {height: 4.4}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: razorback_sucker, name: Razorback Sucker, template: deep, rarity: rare, habitat: desert, weight_kg: [1, 5], shape: {body: {height: 7.0}, fins: {dorsal: {start: 0.5, end: 0.62,
+             height: 6, profile: front}}}, colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}}
+  - {id: bonytail_chub, name: Bonytail Chub, template: forked, rarity: rare, habitat: desert, weight_kg: [0.5, 1], shape: {body: {height: 4.2, length: 20.0}}, colors: {back: '#4a5560',
+         belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: humpback_chub, name: Humpback Chub, template: forked, rarity: uncommon, habitat: desert, weight_kg: [0.3, 1], shape: {body: {height: 5.6}}, colors: {back: '#4a5560', belly: '#b8c0c8',
+         fin: '#3a444e', accent: '#262d34'}}
+  - {id: red_shiner, name: Red Shiner, template: forked, rarity: junk, habitat: desert, weight_kg: [0.003, 0.01], shape: {body: {height: 4.0, length: 13.0}}, colors: {back: '#c93a32',
+         belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}}
+  - {id: desert_sucker, name: Desert Sucker, template: deep, rarity: common, habitat: desert, weight_kg: [0.2, 0.8], shape: {body: {height: 6.2}}, colors: {back: '#b8a070', belly: '#ece0bc',
+         fin: '#a08a58', accent: '#6a5838'}}
+  - {id: sharptooth_catfish, name: Sharptooth Catfish, template: catfish, rarity: uncommon, habitat: desert, weight_kg: [3, 30], shape: {body: {height: 5.2, length: 24.0}}, colors: {
+         back: '#4a5560', belly: '#b8c0c8', fin: '#3a444e', accent: '#262d34'}}
+  - {id: redbelly_tilapia, name: Redbelly Tilapia, template: deep, rarity: common, habitat: desert, weight_kg: [0.2, 1], shape: {body: {height: 7.5}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: oasis_killifish, name: Oasis Killifish, template: forked, rarity: common, habitat: desert, weight_kg: [0.002, 0.006], shape: {body: {height: 4.0, length: 12.0}}, colors: {
+         back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}}
+  - {id: mirage_catfish, name: Mirage Catfish, template: catfish, rarity: exotic, habitat: desert, weight_kg: [40, 150], shape: {body: {height: 5.8}, barbels: {count: 4, length: 6,
+           angle: 30, light: true}}, colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: spots, color: '#f0d880', density: 0.2, max_n: 0.6}]}
+  - {id: sunken_sphinxfish, name: Sunken Sphinxfish, template: catfish, rarity: secret, habitat: desert, weight_kg: [300, 800], shape: {body: {height: 6.8, length: 25.0}, barbels: {
+           count: 4, length: 7, angle: 30, light: true}}, colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}, pattern: [{type: spots, color: '#40a0c0',
+           density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- mushroom
+  - {id: puffcap_minnow, name: Puffcap Minnow, template: forked, rarity: junk, habitat: mushroom, weight_kg: [0.005, 0.02], shape: {body: {height: 3.6, length: 14.0}}, colors: {
+         back: '#c93a32', belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: spots, color: '#f4f0e0', density: 0.2, max_n: 0.6}]}
+  - {id: chanterelle_goby, name: Chanterelle Goby, template: goby, rarity: common, habitat: mushroom, weight_kg: [0.02, 0.1], colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e',
+         accent: '#7a5a1a'}}
+  - {id: spore_carp, name: Spore Carp, template: forked, rarity: common, habitat: mushroom, weight_kg: [0.5, 3], shape: {body: {height: 6.2}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: spots, color: '#e8e0d0', density: 0.2, max_n: 0.6}]}
+  - {id: mycelium_loach, name: Mycelium Loach, template: catfish, rarity: common, habitat: mushroom, weight_kg: [0.1, 0.5], shape: {body: {height: 3.4, length: 18.0}}, colors: {
+         back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: mottled, color: '#d8c0e0', density: 0.35, cell: 2}]}
+  - {id: toadstool_bream, name: Toadstool Bream, template: deep, rarity: uncommon, habitat: mushroom, weight_kg: [0.5, 2], shape: {body: {height: 8.6}}, colors: {back: '#c93a32',
+         belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: spots, color: '#f4f0e0', density: 0.2, max_n: 0.6}]}
+  - {id: gillcap_trout, name: Gillcap Trout, template: salmonid, rarity: uncommon, habitat: mushroom, weight_kg: [1, 5], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}, pattern: [{type: lateral, color: '#a04030', row: 0.0, width: 0.1}]}
+  - {id: shroomscale_perch, name: Shroomscale Perch, template: round, rarity: uncommon, habitat: mushroom, weight_kg: [0.3, 1], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a',
+         accent: '#3a1c60'}, pattern: [{type: spots, color: '#f0e0f0', density: 0.2, max_n: 0.6}]}
+  - {id: glowcap_eel, name: Glowcap Eel, template: eel, rarity: rare, habitat: mushroom, weight_kg: [1, 5], shape: {body: {height: 3.0}}, colors: {back: '#7a4ab0', belly: '#e0cdf0',
+         fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#a0f0c0', density: 0.2, max_n: 0.6}]}
+  - {id: fairy_ring_koi, name: Fairy Ring Koi, template: forked, rarity: rare, habitat: mushroom, weight_kg: [2, 10], shape: {body: {height: 6.6}}, colors: {back: '#e8eaee', belly: '#ffffff',
+         fin: '#c8ccd4', accent: '#8a909c'}, pattern: [{type: spots, color: '#c03030', density: 0.2, max_n: 0.6}]}
+  - {id: truffle_pike, name: Truffle Pike, template: slender, rarity: legendary, habitat: mushroom, weight_kg: [5, 30], shape: {body: {height: 4.6}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: '#d8c8a0', density: 0.35, cell: 2}]}
+  - {id: sporelord_sturgeon, name: Sporelord Sturgeon, template: sturgeon, rarity: mythical, habitat: mushroom, weight_kg: [50, 300], colors: {back: '#7a4ab0', belly: '#e0cdf0',
+         fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#f4f0e0', density: 0.2, max_n: 0.6}]}
+  - {id: mycelial_leviathan, name: Mycelial Leviathan, template: catfish, rarity: exotic, habitat: mushroom, weight_kg: [300, 900], shape: {body: {height: 6.6, length: 25.0}, barbels: {
+           count: 6, length: 7, angle: 40, light: true}}, colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#f0e0f0',
+           density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- end
+  - {id: chorus_minnow, name: Chorus Minnow, template: forked, rarity: junk, habitat: end, weight_kg: [0.005, 0.02], shape: {body: {height: 3.4, length: 14.0}}, colors: {back: '#7a4ab0',
+         belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}}
+  - {id: endstone_darter, name: Endstone Darter, template: forked, rarity: common, habitat: end, weight_kg: [0.05, 0.3], shape: {body: {height: 4.4}}, colors: {back: '#b8a070',
+         belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: spots, color: '#f0e8a0', density: 0.2, max_n: 0.6}]}
+  - {id: purpur_carp, name: Purpur Carp, template: forked, rarity: uncommon, habitat: end, weight_kg: [1, 6], shape: {body: {height: 6.0}}, colors: {back: '#7a4ab0', belly: '#e0cdf0',
+         fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: lateral, color: '#e0b0f0', row: 0.0, width: 0.1}]}
+  - {id: enderling_eel, name: Enderling Eel, template: eel, rarity: uncommon, habitat: end, weight_kg: [1, 8], shape: {body: {height: 3.0}}, colors: {back: '#14181f', belly: '#2a3340',
+         fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: spots, color: '#c050f0', density: 0.2, max_n: 0.6}]}
+  - {id: voidgazer, name: Voidgazer, template: puffer, rarity: rare, habitat: end, weight_kg: [0.5, 3], shape: {eye_size: 4}, colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116',
+         accent: '#60e0d0'}, pattern: [{type: spots, color: '#d090ff', density: 0.2, max_n: 0.6}]}
+  - {id: starless_pike, name: Starless Pike, template: slender, rarity: rare, habitat: end, weight_kg: [5, 30], shape: {body: {height: 4.2}}, colors: {back: '#14181f', belly: '#2a3340',
+         fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: lateral, color: '#b070e0', row: 0.0, width: 0.1}]}
+  - {id: rift_ray, name: Rift Ray, template: ray, rarity: rare, habitat: end, weight_kg: [20, 120], colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'},
+       pattern: [{type: spots, color: '#c070f0', density: 0.2, max_n: 0.6}]}
+  - {id: nullfin_tuna, name: Nullfin Tuna, template: torpedo, rarity: legendary, habitat: end, weight_kg: [80, 400], shape: {body: {height: 6.4}}, colors: {back: '#14181f', belly: '#2a3340',
+         fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: lateral, color: '#c070f0', row: 0.0, width: 0.1}]}
+  - {id: eclipse_sturgeon, name: Eclipse Sturgeon, template: sturgeon, rarity: legendary, habitat: end, weight_kg: [100, 500], colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116',
+         accent: '#60e0d0'}, pattern: [{type: dots, color: '#e0b0ff', rows: [-0.6, 0.5], spacing: 3}]}
+  - {id: stardust_koi, name: Stardust Koi, template: forked, rarity: mythical, habitat: end, weight_kg: [5, 25], shape: {body: {height: 6.8}}, colors: {back: '#7a4ab0', belly: '#e0cdf0',
+         fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#fff0a0', density: 0.2, max_n: 0.6}]}
+  - {id: dragonscale_marlin, name: Dragonscale Marlin, template: billfish, rarity: exotic, habitat: end, weight_kg: [200, 900], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a',
+         accent: '#3a1c60'}, pattern: [{type: bars, color: '#e0b0ff', period: 4, width: 1, max_n: 0.45}]}
+  - {id: voidmother_leviathan, name: Voidmother Leviathan, template: shark, rarity: secret, habitat: end, weight_kg: [5000, 20000], shape: {body: {height: 7.0, length: 24.0}},
+       colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: spots, color: '#d090ff', density: 0.2, max_n: 0.6}]}
+  # ---------------------------------------------------------------- lava
+  - {id: pumice_darter, name: Pumice Darter, template: forked, rarity: junk, habitat: lava, weight_kg: [0.01, 0.03], shape: {body: {height: 3.4, length: 14.0}}, colors: {back: '#7a828a',
+         belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}}
+  - {id: slag_loach, name: Slag Loach, template: catfish, rarity: common, habitat: lava, weight_kg: [0.05, 0.3], shape: {body: {height: 3.6, length: 18.0}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: spots, color: '#e8873a', density: 0.2, max_n: 0.6}]}
+  - {id: magma_bass, name: Magma Bass, template: round, rarity: common, habitat: lava, weight_kg: [1, 5], shape: {body: {height: 6.4}}, colors: {back: '#c93a32', belly: '#f1a79a',
+         fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: spots, color: '#ffc040', density: 0.2, max_n: 0.6}]}
+  - {id: scorch_perch, name: Scorch Perch, template: round, rarity: common, habitat: lava, weight_kg: [0.3, 1.5], shape: {body: {height: 6.8}}, colors: {back: '#e0702a', belly: '#f6d09a',
+         fin: '#d86020', accent: '#8a3a10'}, pattern: [{type: bars, color: '#301810', period: 4, width: 1, max_n: 0.45}]}
+  - {id: emberjaw_gar, name: Emberjaw Gar, template: gar, rarity: uncommon, habitat: lava, weight_kg: [3, 20], colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'},
+       pattern: [{type: lateral, color: '#ff7a1a', row: 0.0, width: 0.1}]}
+  - {id: lavaglass_sturgeon, name: Lavaglass Sturgeon, template: sturgeon, rarity: rare, habitat: lava, weight_kg: [30, 200], colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20',
+         accent: '#aaaab4'}, pattern: [{type: dots, color: '#ff8a2a', rows: [-0.6, 0.5], spacing: 3}]}
+  - {id: caldera_pike, name: Caldera Pike, template: slender, rarity: rare, habitat: lava, weight_kg: [5, 35], shape: {body: {height: 4.4}}, colors: {back: '#c93a32', belly: '#f1a79a',
+         fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: bars, color: '#301810', period: 4, width: 1, max_n: 0.45}]}
+  - {id: volcanic_stingray, name: Volcanic Stingray, template: stingray, rarity: rare, habitat: lava, weight_kg: [10, 60], colors: {back: '#25252c', belly: '#4a4a54', fin: '#1a1a20',
+         accent: '#aaaab4'}, pattern: [{type: spots, color: '#ff7a1a', density: 0.2, max_n: 0.6}]}
+  - {id: magma_tuna, name: Magma Tuna, template: torpedo, rarity: legendary, habitat: lava, weight_kg: [60, 300], shape: {body: {height: 6.4}}, colors: {back: '#c93a32', belly: '#f1a79a',
+         fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: lateral, color: '#ffc040', row: 0.0, width: 0.1}]}
+  - {id: furnace_leviathan, name: Furnace Leviathan, template: shark, rarity: exotic, habitat: lava, weight_kg: [1000, 4000], shape: {body: {height: 7.0, length: 24.0}}, colors: {
+         back: '#25252c', belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}, pattern: [{type: lateral, color: '#ff6a1a', row: 0.0, width: 0.1}]}
+  - {id: forgeheart_wyrm, name: Forgeheart Wyrm, template: eel, rarity: secret, habitat: lava, weight_kg: [300, 1200], shape: {body: {height: 4.4}, fins: {dorsal: {height: 4}},
+         eye_size: 3}, colors: {back: '#c93a32', belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: bars, color: '#ffd060', period: 4, width: 1, max_n: 0.45}]}
+  # ---------------------------------------------------------------- nether
+  - {id: wisp_minnow, name: Wisp Minnow, template: forked, rarity: junk, habitat: nether, weight_kg: [0.005, 0.02], shape: {body: {height: 3.2, length: 14.0}}, colors: {back: '#a8d4ea',
+         belly: '#f0fafc', fin: '#88bcd6', accent: '#4a7a96'}}
+  - {id: crimson_darter, name: Crimson Darter, template: forked, rarity: common, habitat: nether, weight_kg: [0.05, 0.3], shape: {body: {height: 4.4}}, colors: {back: '#c93a32',
+         belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: spots, color: '#301018', density: 0.2, max_n: 0.6}]}
+  - {id: warped_tetra, name: Warped Tetra, template: forked, rarity: common, habitat: nether, weight_kg: [0.01, 0.1], shape: {body: {height: 4.0}}, colors: {back: '#28a0a0', belly: '#d8f0ee',
+         fin: '#1f8888', accent: '#0f4a4a'}, pattern: [{type: lateral, color: '#30d0c0', row: 0.0, width: 0.1}]}
+  - {id: soulsand_eel, name: Soulsand Eel, template: eel, rarity: uncommon, habitat: nether, weight_kg: [1, 6], shape: {body: {height: 2.8}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+         fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: spots, color: '#60d0f0', density: 0.2, max_n: 0.6}]}
+  - {id: gilded_piranha, name: Gilded Piranha, template: deep, rarity: uncommon, habitat: nether, weight_kg: [1, 5], shape: {body: {height: 8.0}, mouth_len: 3, teeth: {count: 3}},
+       colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}, pattern: [{type: spots, color: '#f8e070', density: 0.2, max_n: 0.6}]}
+  - {id: netherrack_pike, name: Netherrack Pike, template: slender, rarity: rare, habitat: nether, weight_kg: [8, 40], shape: {body: {height: 4.4}}, colors: {back: '#c93a32', belly: '#f1a79a',
+         fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: mottled, color: '#301010', density: 0.35, cell: 2}]}
+  - {id: shroomlight_puffer, name: Shroomlight Puffer, template: puffer, rarity: rare, habitat: nether, weight_kg: [1, 6], colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e',
+         accent: '#7a5a1a'}, pattern: [{type: spots, color: '#fff0a0', density: 0.2, max_n: 0.6}]}
+  - {id: bastion_catfish, name: Bastion Catfish, template: catfish, rarity: rare, habitat: nether, weight_kg: [10, 60], shape: {body: {height: 5.6}}, colors: {back: '#25252c',
+         belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}, pattern: [{type: spots, color: '#f0c040', density: 0.2, max_n: 0.6}]}
+  - {id: lavafall_marlin, name: Lavafall Marlin, template: billfish, rarity: legendary, habitat: nether, weight_kg: [80, 350], colors: {back: '#c93a32', belly: '#f1a79a', fin: '#b82e28',
+         accent: '#6a1410'}, pattern: [{type: bars, color: '#ffc040', period: 4, width: 1, max_n: 0.45}]}
+  - {id: soulfire_manta, name: Soulfire Manta, template: manta, rarity: mythical, habitat: nether, weight_kg: [300, 1200], colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116',
+         accent: '#60e0d0'}, pattern: [{type: spots, color: '#40d0f0', density: 0.2, max_n: 0.6}]}
+  - {id: hellmaw_behemoth, name: Hellmaw Behemoth, template: shark, rarity: exotic, habitat: nether, weight_kg: [800, 3000], shape: {body: {height: 7.0}, mouth_len: 5, teeth: {
+           count: 4, long: true}}, colors: {back: '#c93a32', belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: lateral, color: '#ffc040', row: 0.0, width: 0.1}]}
+  - {id: ash_archon, name: Archon of Ash, template: eel, rarity: secret, habitat: nether, weight_kg: [200, 800], shape: {body: {height: 4.4}, fins: {dorsal: {height: 4}}, eye_size: 3},
+       colors: {back: '#7a828a', belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}, pattern: [{type: bars, color: '#ff6a1a', period: 4, width: 1, max_n: 0.45}]}
+  # ---------------------------------------------------------------- specials: gemstone / relic / fragment / seed
+  - {id: brine_pearl, name: Brine Pearl, kind: gemstone, template: gem_pearl, rarity: rare, habitat: ocean, weight_kg: [0.005, 0.02], colors: {back: '#e8e6ee', belly: '#ffffff',
+         fin: '#b8b8c8', accent: '#c8d8f0'}}
+  - {id: blackwater_pearl, name: Blackwater Pearl, kind: gemstone, template: gem_pearl, rarity: legendary, habitat: swamp, weight_kg: [0.005, 0.03], colors: {back: '#2a2a36', belly: '#6a6a80',
+         fin: '#14141c', accent: '#6a8aa8'}}
+  - {id: stormtide_pearl, name: Stormtide Pearl, kind: gemstone, template: gem_pearl, rarity: mythical, habitat: warm_ocean, weight_kg: [0.01, 0.05], colors: {back: '#6a8ab8',
+         belly: '#e0f0ff', fin: '#36507a', accent: '#ffe890'}}
+  - {id: kelp_beryl, name: Kelp Beryl, kind: gemstone, template: gem_emerald, rarity: rare, habitat: lake, weight_kg: [0.01, 0.1], colors: {back: '#48b890', belly: '#b8f0d8', fin: '#1e7058',
+         accent: '#e8fff4'}}
+  - {id: geode_heart, name: Geode Heart, kind: gemstone, template: gem_cluster, rarity: rare, habitat: cave, weight_kg: [0.1, 1.5], colors: {back: '#9a5ad0', belly: '#e8c8ff',
+         fin: '#5a3a78', accent: '#f0e0ff'}}
+  - {id: glowvein_carbuncle, name: Glowvein Carbuncle, kind: gemstone, template: gem_cabochon, rarity: legendary, habitat: cave, weight_kg: [0.01, 0.2], colors: {back: '#d04a58',
+         belly: '#ff9aa0', fin: '#801830', accent: '#ffe0c0'}}
+  - {id: mirage_topaz, name: Mirage Topaz, kind: gemstone, template: gem_brilliant, rarity: rare, habitat: desert, weight_kg: [0.01, 0.1], colors: {back: '#f0b030', belly: '#ffe890',
+         fin: '#b87818', accent: '#fff8d0'}}
+  - {id: emberglass, name: Emberglass, kind: gemstone, template: gem_pear, rarity: legendary, habitat: lava, weight_kg: [0.01, 0.1], colors: {back: '#f0602a', belly: '#ffc070',
+         fin: '#902a10', accent: '#fff0a0'}}
+  - {id: soulfire_garnet, name: Soulfire Garnet, kind: gemstone, template: gem_brilliant, rarity: mythical, habitat: nether, weight_kg: [0.01, 0.1], colors: {back: '#30b8d8', belly: '#b0f4ff',
+         fin: '#1a5a8a', accent: '#e8ffff'}}
+  - {id: rimeglass_diamond, name: Rimeglass Diamond, kind: gemstone, template: gem_brilliant, rarity: legendary, habitat: frozen_ocean, weight_kg: [0.01, 0.1], colors: {back: '#a8d4ea',
+         belly: '#f0fafc', fin: '#88bcd6', accent: '#4a7a96'}}
+  - {id: starless_onyx, name: Starless Onyx, kind: gemstone, template: gem_emerald, rarity: mythical, habitat: end, weight_kg: [0.01, 0.2], colors: {back: '#1c1a28', belly: '#4a4260',
+         fin: '#0c0a14', accent: '#b070f0'}}
+  - {id: honeyroot_amber, name: Honeyroot Amber, kind: gemstone, template: gem_cabochon, rarity: rare, habitat: mangrove, weight_kg: [0.01, 0.1], colors: {back: '#e8a020', belly: '#ffd870',
+         fin: '#a86a10', accent: '#fff0b0'}}
+  - {id: pressure_sapphire, name: Pressure Sapphire, kind: gemstone, template: gem_pear, rarity: legendary, habitat: deep_ocean, weight_kg: [0.01, 0.15], colors: {back: '#2a58c8',
+         belly: '#90b8ff', fin: '#14307a', accent: '#e0f0ff'}}
+  - {id: sporeglow_quartz, name: Sporeglow Quartz, kind: gemstone, template: gem_cluster, rarity: rare, habitat: mushroom, weight_kg: [0.1, 1], colors: {back: '#c8a0e0', belly: '#f4e8ff',
+         fin: '#7a5a98', accent: '#ffffff'}}
+  - {id: mariners_astrolabe, name: Mariner's Astrolabe, kind: relic, template: relic_disc, rarity: legendary, habitat: ocean, weight_kg: [0.5, 2], colors: {back: '#c8a048', belly: '#f0d890',
+         fin: '#8a6a28', accent: '#48d0c0'}}
+  - {id: sunken_votive_idol, name: Sunken Votive Idol, kind: relic, template: relic_idol, rarity: legendary, habitat: swamp, weight_kg: [2, 8], colors: {back: '#6a7a5a', belly: '#a8b890',
+         fin: '#444e3a', accent: '#e0d070'}}
+  - {id: weathered_tide_tablet, name: Weathered Tide Tablet, kind: relic, template: relic_tablet, rarity: rare, habitat: river, weight_kg: [3, 12], colors: {back: '#8a8e90', belly: '#c0c4c6',
+         fin: '#565a5c', accent: '#a0e0f0'}}
+  - {id: barnacled_amphora, name: Barnacled Amphora, kind: relic, template: relic_urn, rarity: rare, habitat: warm_ocean, weight_kg: [2, 8], colors: {back: '#c0683a', belly: '#e8a878',
+         fin: '#804020', accent: '#f0d8a0'}}
+  - {id: jungle_jade_totem, name: Jungle Jade Totem, kind: relic, template: relic_idol, rarity: legendary, habitat: jungle_river, weight_kg: [3, 10], colors: {back: '#3aa070',
+         belly: '#a0e8c0', fin: '#1e6a48', accent: '#f0e8a0'}}
+  - {id: sandwrit_stele, name: Sandwrit Stele, kind: relic, template: relic_tablet, rarity: legendary, habitat: desert, weight_kg: [5, 20], colors: {back: '#d0b078', belly: '#f0dca8',
+         fin: '#9a7a48', accent: '#40a0c0'}}
+  - {id: caravan_signet_disc, name: Caravan Signet Disc, kind: relic, template: relic_disc, rarity: rare, habitat: desert, weight_kg: [0.2, 1], colors: {back: '#c89a3a', belly: '#f0d98a',
+         fin: '#b8862e', accent: '#7a5a1a'}}
+  - {id: sporecourt_seal, name: Sporecourt Seal, kind: relic, template: relic_disc, rarity: legendary, habitat: mushroom, weight_kg: [0.3, 1.5], colors: {back: '#b88ad0', belly: '#ecd0f8',
+         fin: '#6a4a88', accent: '#f4f0e0'}}
+  - {id: voidscript_tablet, name: Voidscript Tablet, kind: relic, template: relic_tablet, rarity: exotic, habitat: end, weight_kg: [5, 20], colors: {back: '#2a2038', belly: '#5a4a78',
+         fin: '#140e20', accent: '#c070f0'}}
+  - {id: whalers_frozen_compass, name: Whaler's Frozen Compass, kind: relic, template: relic_disc, rarity: legendary, habitat: frozen_ocean, weight_kg: [0.3, 1], colors: {back: '#88a0b0',
+         belly: '#d0e8f4', fin: '#506878', accent: '#f0fcff'}}
+  - {id: leviathan_funerary_urn, name: Leviathan Funerary Urn, kind: relic, template: relic_urn, rarity: exotic, habitat: deep_ocean, weight_kg: [10, 40], colors: {back: '#4a6a98',
+         belly: '#98b8e0', fin: '#283e60', accent: '#e8d880'}}
+  - {id: drowned_king_signet, name: Drowned King's Signet, kind: relic, template: relic_disc, rarity: secret, habitat: deep_ocean, weight_kg: [0.2, 0.6], colors: {back: '#e0b838',
+         belly: '#fff0a0', fin: '#907018', accent: '#40a0f0'}}
+  - {id: wavecut_shard, name: Wavecut Shard, kind: fragment, template: frag_shard, rarity: legendary, habitat: ocean, weight_kg: [0.1, 1], colors: {back: '#48a8c8', belly: '#b8ecf8',
+         fin: '#20607a', accent: '#f0ffff'}}
+  - {id: magmaglass_splinter, name: Magmaglass Splinter, kind: fragment, template: frag_shard, rarity: legendary, habitat: lava, weight_kg: [0.1, 1], colors: {back: '#c8381a',
+         belly: '#ff9040', fin: '#501408', accent: '#ffe080'}}
+  - {id: hellfire_splinter, name: Hellfire Splinter, kind: fragment, template: frag_shard, rarity: mythical, habitat: nether, weight_kg: [0.1, 1], colors: {back: '#a81830', belly: '#f06040',
+         fin: '#400810', accent: '#ffd060'}}
+  - {id: iceheart_splinter, name: Iceheart Splinter, kind: fragment, template: frag_shard, rarity: legendary, habitat: frozen_ocean, weight_kg: [0.1, 1], colors: {back: '#90d0f0',
+         belly: '#e8fcff', fin: '#4a88b0', accent: '#ffffff'}}
+  - {id: voidglass_shard, name: Voidglass Shard, kind: fragment, template: frag_shard, rarity: exotic, habitat: end, weight_kg: [0.1, 1], colors: {back: '#3a2060', belly: '#8a60c8',
+         fin: '#180c30', accent: '#e0a0ff'}}
+  - {id: pressurebound_shard, name: Pressurebound Shard, kind: fragment, template: frag_shard, rarity: mythical, habitat: deep_ocean, weight_kg: [0.1, 1], colors: {back: '#28508a',
+         belly: '#6aa0d8', fin: '#101e40', accent: '#80f0e0'}}
+  - {id: stalagmite_core, name: Stalagmite Core, kind: fragment, template: frag_chunk, rarity: legendary, habitat: cave, weight_kg: [1, 6], colors: {back: '#7a6a5a', belly: '#b8a890',
+         fin: '#484038', accent: '#60f0c0'}}
+  - {id: sporeglass_chip, name: Sporeglass Chip, kind: fragment, template: frag_chunk, rarity: legendary, habitat: mushroom, weight_kg: [0.3, 2], colors: {back: '#a070b8', belly: '#e0b8f0',
+         fin: '#583870', accent: '#b0ffd0'}}
+  - {id: starfall_sliver, name: Starfall Sliver, kind: fragment, template: frag_shard, rarity: secret, habitat: end, weight_kg: [0.05, 0.5], colors: {back: '#e8d870', belly: '#fffcc0',
+         fin: '#907830', accent: '#ffffff'}}
+  - {id: lilypad_kernel, name: Lilypad Kernel, kind: seed, template: seed_round, rarity: rare, habitat: pond, weight_kg: [0.001, 0.01], colors: {back: '#5a8a3a', belly: '#b8d890',
+         fin: '#36561e', accent: '#f0b8d0'}}
+  - {id: mangrove_propagule, name: Mangrove Propagule, kind: seed, template: seed_pod, rarity: rare, habitat: mangrove, weight_kg: [0.01, 0.1], colors: {back: '#6a8a2a', belly: '#c0d870',
+         fin: '#3e5214', accent: '#e8f090'}}
+  - {id: glowberry_pip, name: Glowberry Pip, kind: seed, template: seed_round, rarity: rare, habitat: cave, weight_kg: [0.001, 0.01], colors: {back: '#e0a020', belly: '#fff0a0',
+         fin: '#8a5a10', accent: '#60d060'}}
+  - {id: sporebloom_kernel, name: Sporebloom Kernel, kind: seed, template: seed_oval, rarity: legendary, habitat: mushroom, weight_kg: [0.001, 0.01], colors: {back: '#b86ae0',
+         belly: '#f0c8ff', fin: '#6a3a88', accent: '#80ff90'}}
+  - {id: peatwater_acorn, name: Peatwater Acorn, kind: seed, template: seed_oval, rarity: rare, habitat: swamp, weight_kg: [0.005, 0.03], colors: {back: '#7a5a3a', belly: '#c8a878',
+         fin: '#483220', accent: '#70b040'}}
+  - {id: strangler_fig_pip, name: Strangler Fig Pip, kind: seed, template: seed_pod, rarity: legendary, habitat: jungle_river, weight_kg: [0.001, 0.01], colors: {back: '#8a4a5a',
+         belly: '#e0a0b0', fin: '#52283a', accent: '#60b840'}}
+  - {id: blossom_stone_pit, name: Blossom Stone Pit, kind: seed, template: seed_round, rarity: legendary, habitat: pond, weight_kg: [0.005, 0.03], colors: {back: '#f0a0b8', belly: '#ffe0ea',
+         fin: '#b8607a', accent: '#80c060'}}
+  - {id: drifted_coconut, name: Drifted Coconut, kind: seed, template: seed_round, rarity: rare, habitat: warm_ocean, weight_kg: [0.5, 2], colors: {back: '#7a5230', belly: '#c8a070',
+         fin: '#48301a', accent: '#70b848'}}
+  - {id: cactus_pad_pip, name: Cactus Pad Pip, kind: seed, template: seed_pod, rarity: rare, habitat: desert, weight_kg: [0.001, 0.01], colors: {back: '#7aa05a', belly: '#d8e8a8',
+         fin: '#48683a', accent: '#f0a0c0'}}
+  - {id: chorus_pip, name: Chorus Pip, kind: seed, template: seed_oval, rarity: mythical, habitat: end, weight_kg: [0.001, 0.01], colors: {back: '#a878d0', belly: '#e8d0f8', fin: '#603a88',
+         accent: '#e8f078'}}
+  # ---------------------------------------------------------------- more depth for thin pools
+  - {id: tiger_trout, name: Tiger Trout, template: salmonid, rarity: rare, habitat: lake, weight_kg: [1, 5], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'},
+       pattern: [{type: mottled, color: '#e8d8a0', density: 0.35, cell: 2}]}
+  - {id: wiper, name: Wiper, template: round, rarity: rare, habitat: lake, weight_kg: [1, 8], shape: {body: {height: 7.0}}, colors: {back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa',
+         accent: '#2b3b44'}, pattern: [{type: lateral, color: '#4a5058', row: 0.0, width: 0.1}]}
+  - {id: splake, name: Splake, template: salmonid, rarity: rare, habitat: lake, weight_kg: [1, 6], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'},
+       pattern: [{type: spots, color: '#e8d8a0', density: 0.2, max_n: 0.6}]}
+  - {id: tanganyika_giant_lates, name: Giant Lates, template: round, rarity: legendary, habitat: lake, weight_kg: [20, 100], shape: {body: {height: 7.0, length: 23.0}}, colors: {
+         back: '#6d8794', belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: mistmere_titan_carp, name: Mistmere Titan Carp, template: forked, rarity: mythical, habitat: lake, weight_kg: [80, 300], shape: {body: {height: 8.0, length: 24.0}}, colors: {
+         back: '#a8d4ea', belly: '#f0fafc', fin: '#88bcd6', accent: '#4a7a96'}, pattern: [{type: spots, color: '#ffffff', density: 0.2, max_n: 0.6}]}
+  - {id: kujaku_koi, name: Kujaku Koi, template: forked, rarity: rare, habitat: pond, weight_kg: [2, 10], shape: {body: {height: 6.6}}, colors: {back: '#6d8794', belly: '#e8eef0',
+         fin: '#8aa0aa', accent: '#2b3b44'}, pattern: [{type: mottled, color: '#e8a030', density: 0.35, cell: 2}]}
+  - {id: tancho_koi, name: Tancho Koi, template: forked, rarity: rare, habitat: pond, weight_kg: [2, 10], shape: {body: {height: 6.6}}, colors: {back: '#e8eaee', belly: '#ffffff',
+         fin: '#c8ccd4', accent: '#8a909c'}, pattern: [{type: spots, color: '#d02828', density: 0.2, max_n: 0.6}]}
+  - {id: butterfly_koi, name: Butterfly Koi, template: forked, rarity: uncommon, habitat: pond, weight_kg: [1, 8], shape: {body: {height: 6.4}, tail: {type: fork, length: 10, spread: 8}},
+       colors: {back: '#e0702a', belly: '#f6d09a', fin: '#d86020', accent: '#8a3a10'}, pattern: [{type: mottled, color: '#ffffff', density: 0.4, cell: 5, salt: 3}]}
+  - {id: asagi_koi, name: Asagi Koi, template: forked, rarity: uncommon, habitat: pond, weight_kg: [1, 8], shape: {body: {height: 6.6}}, colors: {back: '#2c6fb8', belly: '#dfeaf6',
+         fin: '#2459a0', accent: '#12305f'}, pattern: [{type: lateral, color: '#e04a30', row: 0.0, width: 0.1}]}
+  - {id: heavenscale_koi, name: Heavenscale Koi, template: forked, rarity: mythical, habitat: pond, weight_kg: [8, 30], shape: {body: {height: 7.0}, tail: {type: fork, length: 10,
+           spread: 8}}, colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}, pattern: [{type: spots, color: '#ffffff', density: 0.2, max_n: 0.6}]}
+  - {id: aurelian_angelfish, name: Aurelian Angelfish, template: deep, rarity: mythical, habitat: reef, weight_kg: [1, 3], shape: {body: {height: 9.5}, tail: {type: fork, length: 7,
+           spread: 7}}, colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: lateral, color: '#f0d040', row: 0.0, width: 0.1}]}
+  - {id: reef_sprite_goby, name: Reef Sprite Goby, template: goby, rarity: common, habitat: reef, weight_kg: [0.01, 0.03], colors: {back: '#28a0a0', belly: '#d8f0ee', fin: '#1f8888',
+         accent: '#0f4a4a'}, pattern: [{type: spots, color: '#f0e8a0', density: 0.2, max_n: 0.6}]}
+  - {id: oasiskeeper_arowana, name: Oasiskeeper Arowana, template: slender, rarity: mythical, habitat: desert, weight_kg: [10, 40], shape: {body: {height: 5.4}, barbels: {count: 2,
+           length: 3, angle: 30, light: true}}, colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}, pattern: [{type: bars, color: '#40a0c0', period: 4,
+           width: 1, max_n: 0.45}]}
+  - {id: pecos_pupfish, name: Pecos Pupfish, template: forked, rarity: common, habitat: desert, weight_kg: [0.002, 0.005], shape: {body: {height: 4.4, length: 12.0}}, colors: {
+         back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}}
+  - {id: owens_pupfish, name: Owens Pupfish, template: forked, rarity: uncommon, habitat: desert, weight_kg: [0.002, 0.005], shape: {body: {height: 4.4, length: 12.0}}, colors: {
+         back: '#2c6fb8', belly: '#dfeaf6', fin: '#2459a0', accent: '#12305f'}}
+  - {id: gila_chub, name: Gila Chub, template: forked, rarity: uncommon, habitat: desert, weight_kg: [0.1, 0.3], shape: {body: {height: 5.0, length: 16.0}}, colors: {back: '#5f6b3f',
+         belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'}}
+  - {id: moltenmaw_arowana, name: Moltenmaw Arowana, template: slender, rarity: mythical, habitat: lava, weight_kg: [40, 160], shape: {body: {height: 5.2}, mouth_len: 4, barbels: {
+           count: 2, length: 3, angle: 30, light: true}}, colors: {back: '#c93a32', belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: bars, color: '#ffd060',
+           period: 4, width: 1, max_n: 0.45}]}
+  - {id: ashscale_loach, name: Ashscale Loach, template: catfish, rarity: common, habitat: lava, weight_kg: [0.05, 0.3], shape: {body: {height: 3.4, length: 18.0}}, colors: {back: '#7a828a',
+         belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}, pattern: [{type: mottled, color: '#a0a0a8', density: 0.35, cell: 2}]}
+  - {id: clinker_darter, name: Clinker Darter, template: forked, rarity: common, habitat: lava, weight_kg: [0.02, 0.1], shape: {body: {height: 4.0, length: 14.0}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: spots, color: '#e8873a', density: 0.2, max_n: 0.6}]}
+  - {id: mangrove_jack, name: Mangrove Jack, template: round, rarity: rare, habitat: mangrove, weight_kg: [1, 10], shape: {body: {height: 6.6}}, colors: {back: '#c93a32', belly: '#f1a79a',
+         fin: '#b82e28', accent: '#6a1410'}}
+  - {id: oxeye_tarpon, name: Oxeye Tarpon, template: forked, rarity: rare, habitat: mangrove, weight_kg: [5, 30], shape: {body: {height: 6.8, length: 22.0}}, colors: {back: '#6d8794',
+         belly: '#e8eef0', fin: '#8aa0aa', accent: '#2b3b44'}}
+  - {id: smalltooth_sawfish, name: Smalltooth Sawfish, template: billfish, rarity: legendary, habitat: mangrove, weight_kg: [100, 500], shape: {snout: {length: 8, thick: 1.4, taper: 0.1},
+         tail: {type: fork, upper_bias: 0.3, lower_len: 0.8}}, colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}}
+  - {id: mangrove_monarch, name: Mangrove Monarch, template: forked, rarity: mythical, habitat: mangrove, weight_kg: [100, 300], shape: {body: {height: 8.0, length: 23.0}}, colors: {
+         back: '#b86a3a', belly: '#ecc8a0', fin: '#a05a30', accent: '#5a2a14'}, pattern: [{type: spots, color: '#f0e0a0', density: 0.2, max_n: 0.6}]}
+  - {id: inkcap_minnow, name: Inkcap Minnow, template: forked, rarity: common, habitat: mushroom, weight_kg: [0.005, 0.03], shape: {body: {height: 3.6, length: 14.0}}, colors: {
+         back: '#7a828a', belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}, pattern: [{type: spots, color: '#202028', density: 0.2, max_n: 0.6}]}
+  - {id: oyster_darter, name: Oyster Darter, template: forked, rarity: common, habitat: mushroom, weight_kg: [0.02, 0.1], shape: {body: {height: 4.4}}, colors: {back: '#b8a070',
+         belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: bars, color: '#806850', period: 4, width: 1, max_n: 0.45}]}
+  - {id: morel_loach, name: Morel Loach, template: catfish, rarity: uncommon, habitat: mushroom, weight_kg: [0.1, 0.4], shape: {body: {height: 3.4, length: 18.0}}, colors: {back: '#6b5a3f',
+         belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: '#d8c8a0', density: 0.35, cell: 2}]}
+  - {id: mycelium_heart_carp, name: Mycelium Heart Carp, template: forked, rarity: secret, habitat: mushroom, weight_kg: [40, 200], shape: {body: {height: 8.0, length: 22.0}},
+       colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#a0f0c0', density: 0.2, max_n: 0.6}]}
+  - {id: endwater_tetra, name: Endwater Tetra, template: forked, rarity: common, habitat: end, weight_kg: [0.005, 0.03], shape: {body: {height: 3.6, length: 13.0}}, colors: {back: '#7a4ab0',
+         belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: lateral, color: '#e0b0f0', row: 0.0, width: 0.1}]}
+  - {id: pearlfin_minnow, name: Pearlfin Minnow, template: forked, rarity: common, habitat: end, weight_kg: [0.005, 0.03], shape: {body: {height: 3.2, length: 13.0}}, colors: {
+         back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4', accent: '#8a909c'}}
+  - {id: chorus_goby, name: Chorus Goby, template: goby, rarity: common, habitat: end, weight_kg: [0.02, 0.1], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}}
+  - {id: obsidian_darter, name: Obsidian Darter, template: forked, rarity: uncommon, habitat: end, weight_kg: [0.1, 0.6], shape: {body: {height: 4.4}}, colors: {back: '#25252c',
+         belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}, pattern: [{type: spots, color: '#c070f0', density: 0.2, max_n: 0.6}]}
+  - {id: polar_night_serpent, name: Polar Night Serpent, template: eel, rarity: secret, habitat: frozen_ocean, weight_kg: [300, 900], shape: {body: {height: 4.4}, fins: {dorsal: {
+             height: 4}}, eye_size: 3}, colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: bars, color: '#a0e8ff', period: 4, width: 1,
+           max_n: 0.45}]}
+  - {id: borealis_oarfish, name: Borealis Oarfish, template: eel, rarity: secret, habitat: cold_ocean, weight_kg: [200, 600], shape: {body: {height: 3.4}, fins: {dorsal: {height: 3.4}},
+         eye_size: 3}, colors: {back: '#28a0a0', belly: '#d8f0ee', fin: '#1f8888', accent: '#0f4a4a'}, pattern: [{type: lateral, color: '#e0ffd0', row: 0.0, width: 0.1}]}
+  - {id: pacific_sand_dab, name: Pacific Sanddab, template: flat, rarity: common, habitat: cold_ocean, weight_kg: [0.1, 0.4], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+         accent: '#6a5838'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}
+  - {id: bering_flounder, name: Bering Flounder, template: flat, rarity: uncommon, habitat: frozen_ocean, weight_kg: [0.3, 1], colors: {back: '#6b5a3f', belly: '#cdb98f', fin: '#5a4a33',
+         accent: '#3a2e20'}, pattern: [{type: mottled, color: accent, density: 0.35, cell: 2}]}

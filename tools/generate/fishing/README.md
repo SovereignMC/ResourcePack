@@ -20,6 +20,25 @@ or `fin_edge`. The legend at the top of the `templates:` block and the module do
 drawing model. `--sheet` writes a 4x contact sheet of all fish (15 columns, sorted by id; `--labels`
 adds the ids) before you write the pack; output is deterministic.
 
+Bestiary size: 606 entries (561 fish, 45 non-fish items) in 19 habitats (ocean, warm_ocean, deep_ocean, cold_ocean,
+frozen_ocean, reef, river, cold_river, jungle_river, lake, pond, swamp, mangrove, cave, desert, mushroom, end, lava,
+nether). Rarities: junk, common, uncommon, rare, legendary, mythical, exotic, secret (the last two are the tiers above
+mythical; see `docs/fishing/fishing_proposal.md` 4.1 in ArgentumRevamped).
+
+Templates can `extends: <other template>` (the named template's entries, deep-merged under the new ones), which is how
+`hammerhead`, `thresher`, `flat_round`, `goby`, `sturgeon` and `box` are built. Ray-type templates (`kind: ray`):
+`ray`, `skate`, `guitarfish`, `stingray`, `manta`; `needle` (pipefish, needlefish), `seahorse` (path).
+
+### Non-fish catches (`kind:` on a species)
+
+A species with `kind: gemstone | relic | fragment | seed` is a catchable item, not a fish. It is a normal entry
+(`rarity`, `habitat`, `weight_kg` in kg, `colors`) whose template has `kind: item` and an `item:` block drawn by
+`draw_item` (`gem_brilliant|emerald|pear|cabochon|pearl|cluster`, `relic_disc|tablet|urn|idol`,
+`frag_shard|chunk`, `seed_oval|round|pod`). Colours: `back` the main material, `belly` the light tone, `fin` the dark
+tone / rock, `accent` the glow, sprout or glyph colour. The plugin generator reads `kind` (default `fish`) and gives
+the item a non-edible material and a "Type" lore line. All names of these items are original to this mod.
+
+
 ## Rod viewmodels (core shader, not BetterModel)
 
 Rods are modelled and animated in Blockbench and saved under `tools/art/fishing/` (never

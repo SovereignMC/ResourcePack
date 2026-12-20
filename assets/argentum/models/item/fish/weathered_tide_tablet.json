@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "argentum:item/fish/weathered_tide_tablet"
+  }
+}

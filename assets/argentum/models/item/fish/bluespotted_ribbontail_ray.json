@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "argentum:item/fish/bluespotted_ribbontail_ray"
+  }
+}

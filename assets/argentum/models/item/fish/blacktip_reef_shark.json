@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "argentum:item/fish/blacktip_reef_shark"
+  }
+}
