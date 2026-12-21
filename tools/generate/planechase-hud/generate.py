@@ -25,6 +25,14 @@ BIG_SYMBOL_BASE, STRIPE_BASE = 0xE510, 0xE580
 STRIPE_ON, STRIPE_OFF = (255, 255, 255, 153), (0, 0, 0, 89)
 TRANSLUCENT_ALPHA = 160
 
+# Movecraft craft icons (contract with SovereignSvs): index order, big U+E790 + i (32x32 cells, advance 33),
+# small U+E780 + i (16x16 cells, advance 17). Sources are 32x48 white/grey silhouettes with all ink in the top 32 rows.
+ICON_SRC = ROOT / "assets" / "sovereignmc" / "textures" / "font" / "plate"
+ICON_NAMES = ["generic", "corvette", "destroyer", "light_cruiser", "heavy_cruiser", "battlecruiser", "battleship",
+              "freighter", "ifv", "mbt", "truck", "train", "shipyard", "turret", "fighter", "cargoplane"]
+ICON_SMALL_BASE, ICON_BIG_BASE = 0xE780, 0xE790
+ICON_BIG_CELL, ICON_SMALL_CELL = 32, 16
+
 GLYPHS = {
     " ": ["     "] * 7,
     "!": ["  #  ", "  #  ", "  #  ", "  #  ", "  #  ", "     ", "  #  "],
@@ -210,6 +218,55 @@ def rect_sheets(h):
     return sheets
 
 
+def icon_source(name):
+    path = ICON_SRC / ("generic.png" if name == "generic" else f"craft_{name}.png")
+    img = Image.open(path).convert("RGBA")
+    assert img.size == (32, 48), f"{path}: expected 32x48, got {img.size}"
+    assert img.crop((0, ICON_BIG_CELL, 32, 48)).getchannel("A").getbbox() is None, f"{path}: ink below row 32"
+    return img.crop((0, 0, ICON_BIG_CELL, ICON_BIG_CELL))
+
+
+def big_cell(name):
+    """The top 32 rows of the source with hard alpha (0 or 255) and the alpha-1 width pin at column 31, row 31 (the row
+    is empty in every source), so the advance is 32 + 1 = 33 whatever the ink width."""
+    src = icon_source(name)
+    cell = Image.new("RGBA", src.size, (0, 0, 0, 0))
+    for y in range(src.height):
+        for x in range(src.width):
+            r, g, b, a = src.getpixel((x, y))
+            if a >= 128:
+                cell.putpixel((x, y), (r, g, b, 255))
+    assert cell.getpixel((31, 31))[3] == 0, f"{name}: pin pixel is on ink"
+    cell.putpixel((31, 31), (255, 255, 255, 1))
+    return cell
+
+
+def small_cell(big):
+    """2x downscale of a big cell: a pixel is on when any of its 2x2 box is (keeps thin hulls and masts), taking the
+    brightest colour of the box; the width pin sits at column 15, row 15 (advance 16 + 1 = 17)."""
+    cell = Image.new("RGBA", (ICON_SMALL_CELL, ICON_SMALL_CELL), (0, 0, 0, 0))
+    for y in range(ICON_SMALL_CELL):
+        for x in range(ICON_SMALL_CELL):
+            box = [big.getpixel((2 * x + dx, 2 * y + dy)) for dy in (0, 1) for dx in (0, 1)]
+            box = [p for p in box if p[3] == 255]
+            if box:
+                cell.putpixel((x, y), max(box))
+    assert cell.getpixel((15, 15))[3] == 0, "small icon: pin pixel is on ink"
+    cell.putpixel((15, 15), (255, 255, 255, 1))
+    return cell
+
+
+def icon_sheets():
+    """(big sheet 512x32, small sheet 256x16), one cell per icon in ICON_NAMES order."""
+    big = Image.new("RGBA", (ICON_BIG_CELL * len(ICON_NAMES), ICON_BIG_CELL), (0, 0, 0, 0))
+    small = Image.new("RGBA", (ICON_SMALL_CELL * len(ICON_NAMES), ICON_SMALL_CELL), (0, 0, 0, 0))
+    for i, name in enumerate(ICON_NAMES):
+        cell = big_cell(name)
+        big.paste(cell, (i * ICON_BIG_CELL, 0))
+        small.paste(small_cell(cell), (i * ICON_SMALL_CELL, 0))
+    return big, small
+
+
 SHEETS = {h: rect_sheets(h) for h in HEIGHTS}
 
 
@@ -228,6 +285,10 @@ def font_json(y):
     for h in HEIGHTS:
         for name, _, height, chars in SHEETS[h]:
             providers.append(provider(f"planechase:font/hud/{name}", height, a, [chars]))
+    for file, height, base in (("craft_icons.png", ICON_BIG_CELL, ICON_BIG_BASE),
+                               ("craft_icons_small.png", ICON_SMALL_CELL, ICON_SMALL_BASE)):
+        providers.append(provider(f"planechase:font/hud/{file}", height, a,
+                                  ["".join(chr(base + i) for i in range(len(ICON_NAMES)))]))
     sym = "".join(chr(SYMBOL_BASE + i) for i in range(16))
     providers.append(provider("planechase:font/hud/symbols.png", 8, a, [sym]))
     big_sym = "".join(chr(BIG_SYMBOL_BASE + i) for i in range(16))
@@ -251,6 +312,10 @@ def main():
         for name, img, _, _ in SHEETS[h]:
             write_png(TEX / name, img)
             textures.add(name)
+    big, small = icon_sheets()
+    write_png(TEX / "craft_icons.png", big)
+    write_png(TEX / "craft_icons_small.png", small)
+    textures |= {"craft_icons.png", "craft_icons_small.png"}
     FONT.mkdir(parents=True, exist_ok=True)
     wanted = set()
     for y in range(MIN_Y, MAX_Y + 1, ROW_STEP):

@@ -10,14 +10,14 @@ python3 tools/generate/planechase-hud/generate.py   # from the pack root; needs 
 ```
 
 Deterministic and idempotent. Writes `assets/planechase/textures/font/hud/` (`text.png`, `symbols.png`, their 2x `text_big.png` and `symbols_big.png`, and three rect sheets
-per rect height: `rect_<H>_n.png`, `rect_<H>_w.png`, `rect_<H>_s.png`; 52 PNGs) and
+per rect height: `rect_<H>_n.png`, `rect_<H>_w.png`, `rect_<H>_s.png`; `craft_icons.png`, `craft_icons_small.png`; 54 PNGs) and
 `assets/planechase/font/hud/y010.json`, `y074.json`, `y138.json`, `y202.json`, and removes stale `y*.json` / `u*.json` / textures there. Fonts
 are the same in every pack format, so no overlay is used. PlaneChase mirrors the contract below in
 `steer/hud/HudGlyphs.java`.
 
 ## Contract (shared with the plugin, never change a codepoint or size)
 
-Every font (`y` band font) has the same 53 providers (52 bitmap plus one space provider) and the same code points and advances; only the ascent differs.
+Every font (`y` band font) has the same 55 providers (54 bitmap plus one space provider) and the same code points and advances; only the ascent differs.
 
 | Class | Code points | Meaning | Advance |
 |---|---|---|---|
@@ -28,9 +28,17 @@ Every font (`y` band font) has the same 53 providers (52 bitmap plus one space p
 | Stripe rect | U+E580 + hi*8 + wi, U+E580..U+E5FF | 45 degree bands, pixel (x, y) is "on" when ((x + y) div 2) is even: white alpha 153 (60%), else black alpha 89 (35%); the on bands tint with the text colour | W + 1 |
 | Symbols | U+E500..U+E50F | 16 symbols in `symbols.png`, 8x8 cells | 9 |
 | Big symbols | U+E510..U+E51F | the same 16 symbols at 2x (height 16) | 18 |
+| Small craft icons | U+E780 + i, U+E780..U+E78F | Movecraft craft silhouettes, 16x16 cells (`craft_icons_small.png`, 256x16, height 16, scale 1), 2x2 max-alpha downscale of the big cell, alpha-1 width pin at column 15, row 15 | 17 |
+| Big craft icons | U+E790 + i, U+E790..U+E79F | the same silhouettes, 32x32 cells (`craft_icons.png`, 512x32, height 32, scale 1), alpha-1 width pin at column 31, row 31 | 33 |
 
 Rect heights `hi` = index into 1,2,3,4,5,6,7,8,10,12,16,20,24,32,48,64; widths `wi` = index into 1,2,4,8,16,32,64,128
 (the glyph is W px wide and H px tall).
+
+Craft icon index i (both sizes), in this order: 0 generic, 1 corvette, 2 destroyer, 3 light_cruiser, 4 heavy_cruiser,
+5 battlecruiser, 6 battleship, 7 freighter, 8 ifv, 9 mbt, 10 truck, 11 train, 12 shipyard, 13 turret, 14 fighter,
+15 cargoplane. Source: `assets/sovereignmc/textures/font/plate/craft_<name>.png` and `generic.png` (32x48, all ink in
+the top 32 rows, which the generator asserts; the generator reads them, never changes them). Ink is white/grey with
+hard alpha (0 or 255), so text colour tinting works. Ascent follows the font rule (10 - Y).
 
 Symbol indices (add to U+E500, or U+E510 for the big set):
 
@@ -67,7 +75,7 @@ Every provider is loaded once per font file, so each one is paid 4 times here, t
 - its image is decoded separately (native memory), so the sheets stay small: about 0.8 MiB decoded per font, 3.2 MiB for the four;
 - it costs a fixed chunk of Java heap (its own code point map, about 20 KiB) whatever its size, and that counts against
   the player's `-Xmx`. One provider per rect glyph (388 per font, 96,678 in all) ran 2 GiB clients out of heap on join,
-  so the rects share providers: 53 per font (52 bitmap + the jump space provider), 212 in all.
+  so the rects share providers: 55 per font (54 bitmap + the jump space provider), 220 in all.
 
 `tools/verify/font_memory.py` enforces pack-wide budgets for both (decoded MiB and provider count).
 
