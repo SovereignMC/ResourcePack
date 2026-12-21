@@ -1392,55 +1392,55 @@ fish:
            count: 4, length: 7, angle: 30, light: true}}, colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e', accent: '#7a5a1a'}, pattern: [{type: spots, color: '#40a0c0',
            density: 0.2, max_n: 0.6}]}
   # ---------------------------------------------------------------- mushroom
-  - {id: puffcap_minnow, name: Puffcap Minnow, template: forked, rarity: junk, habitat: mushroom, weight_kg: [0.005, 0.02], shape: {body: {height: 3.6, length: 14.0}}, colors: {
+  - {id: puffcap_minnow, name: Puffcap Minnow, template: forked, rarity: junk, habitat: mangrove, weight_kg: [0.005, 0.02], shape: {body: {height: 3.6, length: 14.0}}, colors: {
          back: '#c93a32', belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: spots, color: '#f4f0e0', density: 0.2, max_n: 0.6}]}
-  - {id: chanterelle_goby, name: Chanterelle Goby, template: goby, rarity: common, habitat: mushroom, weight_kg: [0.02, 0.1], colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e',
+  - {id: chanterelle_goby, name: Chanterelle Goby, template: goby, rarity: common, habitat: swamp, weight_kg: [0.02, 0.1], colors: {back: '#c89a3a', belly: '#f0d98a', fin: '#b8862e',
          accent: '#7a5a1a'}}
-  - {id: spore_carp, name: Spore Carp, template: forked, rarity: common, habitat: mushroom, weight_kg: [0.5, 3], shape: {body: {height: 6.2}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
+  - {id: spore_carp, name: Spore Carp, template: forked, rarity: common, habitat: mangrove, weight_kg: [0.5, 3], shape: {body: {height: 6.2}}, colors: {back: '#6b5a3f', belly: '#cdb98f',
          fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: spots, color: '#e8e0d0', density: 0.2, max_n: 0.6}]}
-  - {id: mycelium_loach, name: Mycelium Loach, template: catfish, rarity: common, habitat: mushroom, weight_kg: [0.1, 0.5], shape: {body: {height: 3.4, length: 18.0}}, colors: {
+  - {id: mycelium_loach, name: Mycelium Loach, template: catfish, rarity: common, habitat: cave, weight_kg: [0.1, 0.5], shape: {body: {height: 3.4, length: 18.0}}, colors: {
          back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: mottled, color: '#d8c0e0', density: 0.35, cell: 2}]}
-  - {id: toadstool_bream, name: Toadstool Bream, template: deep, rarity: uncommon, habitat: mushroom, weight_kg: [0.5, 2], shape: {body: {height: 8.6}}, colors: {back: '#c93a32',
+  - {id: toadstool_bream, name: Toadstool Bream, template: deep, rarity: uncommon, habitat: mangrove, weight_kg: [0.5, 2], shape: {body: {height: 8.6}}, colors: {back: '#c93a32',
          belly: '#f1a79a', fin: '#b82e28', accent: '#6a1410'}, pattern: [{type: spots, color: '#f4f0e0', density: 0.2, max_n: 0.6}]}
-  - {id: gillcap_trout, name: Gillcap Trout, template: salmonid, rarity: uncommon, habitat: mushroom, weight_kg: [1, 5], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
+  - {id: gillcap_trout, name: Gillcap Trout, template: salmonid, rarity: uncommon, habitat: swamp, weight_kg: [1, 5], colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58',
          accent: '#6a5838'}, pattern: [{type: lateral, color: '#a04030', row: 0.0, width: 0.1}]}
-  - {id: shroomscale_perch, name: Shroomscale Perch, template: round, rarity: uncommon, habitat: mushroom, weight_kg: [0.3, 1], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a',
+  - {id: shroomscale_perch, name: Shroomscale Perch, template: round, rarity: uncommon, habitat: swamp, weight_kg: [0.3, 1], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a',
          accent: '#3a1c60'}, pattern: [{type: spots, color: '#f0e0f0', density: 0.2, max_n: 0.6}]}
-  - {id: glowcap_eel, name: Glowcap Eel, template: eel, rarity: rare, habitat: mushroom, weight_kg: [1, 5], shape: {body: {height: 3.0}}, colors: {back: '#7a4ab0', belly: '#e0cdf0',
+  - {id: glowcap_eel, name: Glowcap Eel, template: eel, rarity: rare, habitat: cave, weight_kg: [1, 5], shape: {body: {height: 3.0}}, colors: {back: '#7a4ab0', belly: '#e0cdf0',
          fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#a0f0c0', density: 0.2, max_n: 0.6}]}
-  - {id: fairy_ring_koi, name: Fairy Ring Koi, template: forked, rarity: rare, habitat: mushroom, weight_kg: [2, 10], shape: {body: {height: 6.6}}, colors: {back: '#e8eaee', belly: '#ffffff',
+  - {id: fairy_ring_koi, name: Fairy Ring Koi, template: forked, rarity: rare, habitat: swamp, weight_kg: [2, 10], shape: {body: {height: 6.6}}, colors: {back: '#e8eaee', belly: '#ffffff',
          fin: '#c8ccd4', accent: '#8a909c'}, pattern: [{type: spots, color: '#c03030', density: 0.2, max_n: 0.6}]}
-  - {id: truffle_pike, name: Truffle Pike, template: slender, rarity: legendary, habitat: mushroom, weight_kg: [5, 30], shape: {body: {height: 4.6}}, colors: {back: '#6b5a3f',
+  - {id: truffle_pike, name: Truffle Pike, template: slender, rarity: legendary, habitat: mangrove, weight_kg: [5, 30], shape: {body: {height: 4.6}}, colors: {back: '#6b5a3f',
          belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: '#d8c8a0', density: 0.35, cell: 2}]}
-  - {id: sporelord_sturgeon, name: Sporelord Sturgeon, template: sturgeon, rarity: mythical, habitat: mushroom, weight_kg: [50, 300], colors: {back: '#7a4ab0', belly: '#e0cdf0',
+  - {id: sporelord_sturgeon, name: Sporelord Sturgeon, template: sturgeon, rarity: mythical, habitat: cave, weight_kg: [50, 300], colors: {back: '#7a4ab0', belly: '#e0cdf0',
          fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#f4f0e0', density: 0.2, max_n: 0.6}]}
-  - {id: mycelial_leviathan, name: Mycelial Leviathan, template: catfish, rarity: exotic, habitat: mushroom, weight_kg: [300, 900], shape: {body: {height: 6.6, length: 25.0}, barbels: {
+  - {id: mycelial_leviathan, name: Mycelial Leviathan, template: catfish, rarity: exotic, habitat: cave, weight_kg: [300, 900], shape: {body: {height: 6.6, length: 25.0}, barbels: {
            count: 6, length: 7, angle: 40, light: true}}, colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#f0e0f0',
            density: 0.2, max_n: 0.6}]}
   # ---------------------------------------------------------------- end
-  - {id: chorus_minnow, name: Chorus Minnow, template: forked, rarity: junk, habitat: end, weight_kg: [0.005, 0.02], shape: {body: {height: 3.4, length: 14.0}}, colors: {back: '#7a4ab0',
+  - {id: chorus_minnow, name: Chorus Minnow, template: forked, rarity: junk, habitat: desert, weight_kg: [0.005, 0.02], shape: {body: {height: 3.4, length: 14.0}}, colors: {back: '#7a4ab0',
          belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}}
-  - {id: endstone_darter, name: Endstone Darter, template: forked, rarity: common, habitat: end, weight_kg: [0.05, 0.3], shape: {body: {height: 4.4}}, colors: {back: '#b8a070',
+  - {id: endstone_darter, name: Endstone Darter, template: forked, rarity: common, habitat: desert, weight_kg: [0.05, 0.3], shape: {body: {height: 4.4}}, colors: {back: '#b8a070',
          belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: spots, color: '#f0e8a0', density: 0.2, max_n: 0.6}]}
-  - {id: purpur_carp, name: Purpur Carp, template: forked, rarity: uncommon, habitat: end, weight_kg: [1, 6], shape: {body: {height: 6.0}}, colors: {back: '#7a4ab0', belly: '#e0cdf0',
+  - {id: purpur_carp, name: Purpur Carp, template: forked, rarity: uncommon, habitat: desert, weight_kg: [1, 6], shape: {body: {height: 6.0}}, colors: {back: '#7a4ab0', belly: '#e0cdf0',
          fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: lateral, color: '#e0b0f0', row: 0.0, width: 0.1}]}
-  - {id: enderling_eel, name: Enderling Eel, template: eel, rarity: uncommon, habitat: end, weight_kg: [1, 8], shape: {body: {height: 3.0}}, colors: {back: '#14181f', belly: '#2a3340',
+  - {id: enderling_eel, name: Enderling Eel, template: eel, rarity: uncommon, habitat: cold_river, weight_kg: [1, 8], shape: {body: {height: 3.0}}, colors: {back: '#14181f', belly: '#2a3340',
          fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: spots, color: '#c050f0', density: 0.2, max_n: 0.6}]}
-  - {id: voidgazer, name: Voidgazer, template: puffer, rarity: rare, habitat: end, weight_kg: [0.5, 3], shape: {eye_size: 4}, colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116',
+  - {id: voidgazer, name: Voidgazer, template: puffer, rarity: rare, habitat: cold_river, weight_kg: [0.5, 3], shape: {eye_size: 4}, colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116',
          accent: '#60e0d0'}, pattern: [{type: spots, color: '#d090ff', density: 0.2, max_n: 0.6}]}
-  - {id: starless_pike, name: Starless Pike, template: slender, rarity: rare, habitat: end, weight_kg: [5, 30], shape: {body: {height: 4.2}}, colors: {back: '#14181f', belly: '#2a3340',
+  - {id: starless_pike, name: Starless Pike, template: slender, rarity: rare, habitat: frozen_ocean, weight_kg: [5, 30], shape: {body: {height: 4.2}}, colors: {back: '#14181f', belly: '#2a3340',
          fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: lateral, color: '#b070e0', row: 0.0, width: 0.1}]}
-  - {id: rift_ray, name: Rift Ray, template: ray, rarity: rare, habitat: end, weight_kg: [20, 120], colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'},
+  - {id: rift_ray, name: Rift Ray, template: ray, rarity: rare, habitat: desert, weight_kg: [20, 120], colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'},
        pattern: [{type: spots, color: '#c070f0', density: 0.2, max_n: 0.6}]}
-  - {id: nullfin_tuna, name: Nullfin Tuna, template: torpedo, rarity: legendary, habitat: end, weight_kg: [80, 400], shape: {body: {height: 6.4}}, colors: {back: '#14181f', belly: '#2a3340',
+  - {id: nullfin_tuna, name: Nullfin Tuna, template: torpedo, rarity: legendary, habitat: frozen_ocean, weight_kg: [80, 400], shape: {body: {height: 6.4}}, colors: {back: '#14181f', belly: '#2a3340',
          fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: lateral, color: '#c070f0', row: 0.0, width: 0.1}]}
-  - {id: eclipse_sturgeon, name: Eclipse Sturgeon, template: sturgeon, rarity: legendary, habitat: end, weight_kg: [100, 500], colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116',
+  - {id: eclipse_sturgeon, name: Eclipse Sturgeon, template: sturgeon, rarity: legendary, habitat: frozen_ocean, weight_kg: [100, 500], colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116',
          accent: '#60e0d0'}, pattern: [{type: dots, color: '#e0b0ff', rows: [-0.6, 0.5], spacing: 3}]}
-  - {id: stardust_koi, name: Stardust Koi, template: forked, rarity: mythical, habitat: end, weight_kg: [5, 25], shape: {body: {height: 6.8}}, colors: {back: '#7a4ab0', belly: '#e0cdf0',
+  - {id: stardust_koi, name: Stardust Koi, template: forked, rarity: mythical, habitat: frozen_ocean, weight_kg: [5, 25], shape: {body: {height: 6.8}}, colors: {back: '#7a4ab0', belly: '#e0cdf0',
          fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#fff0a0', density: 0.2, max_n: 0.6}]}
-  - {id: dragonscale_marlin, name: Dragonscale Marlin, template: billfish, rarity: exotic, habitat: end, weight_kg: [200, 900], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a',
+  - {id: dragonscale_marlin, name: Dragonscale Marlin, template: billfish, rarity: exotic, habitat: frozen_ocean, weight_kg: [200, 900], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a',
          accent: '#3a1c60'}, pattern: [{type: bars, color: '#e0b0ff', period: 4, width: 1, max_n: 0.45}]}
-  - {id: voidmother_leviathan, name: Voidmother Leviathan, template: shark, rarity: secret, habitat: end, weight_kg: [5000, 20000], shape: {body: {height: 7.0, length: 24.0}},
+  - {id: voidmother_leviathan, name: Voidmother Leviathan, template: shark, rarity: secret, habitat: cave, weight_kg: [5000, 20000], shape: {body: {height: 7.0, length: 24.0}},
        colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: spots, color: '#d090ff', density: 0.2, max_n: 0.6}]}
   # ---------------------------------------------------------------- lava
   - {id: pumice_darter, name: Pumice Darter, template: forked, rarity: junk, habitat: lava, weight_kg: [0.01, 0.03], shape: {body: {height: 3.4, length: 14.0}}, colors: {back: '#7a828a',
@@ -1511,13 +1511,13 @@ fish:
          fin: '#1a5a8a', accent: '#e8ffff'}}
   - {id: rimeglass_diamond, name: Rimeglass Diamond, kind: gemstone, template: gem_brilliant, rarity: legendary, habitat: frozen_ocean, weight_kg: [0.01, 0.1], colors: {back: '#a8d4ea',
          belly: '#f0fafc', fin: '#88bcd6', accent: '#4a7a96'}}
-  - {id: starless_onyx, name: Starless Onyx, kind: gemstone, template: gem_emerald, rarity: mythical, habitat: end, weight_kg: [0.01, 0.2], colors: {back: '#1c1a28', belly: '#4a4260',
+  - {id: starless_onyx, name: Starless Onyx, kind: gemstone, template: gem_emerald, rarity: mythical, habitat: frozen_ocean, weight_kg: [0.01, 0.2], colors: {back: '#1c1a28', belly: '#4a4260',
          fin: '#0c0a14', accent: '#b070f0'}}
   - {id: honeyroot_amber, name: Honeyroot Amber, kind: gemstone, template: gem_cabochon, rarity: rare, habitat: mangrove, weight_kg: [0.01, 0.1], colors: {back: '#e8a020', belly: '#ffd870',
          fin: '#a86a10', accent: '#fff0b0'}}
   - {id: pressure_sapphire, name: Pressure Sapphire, kind: gemstone, template: gem_pear, rarity: legendary, habitat: deep_ocean, weight_kg: [0.01, 0.15], colors: {back: '#2a58c8',
          belly: '#90b8ff', fin: '#14307a', accent: '#e0f0ff'}}
-  - {id: sporeglow_quartz, name: Sporeglow Quartz, kind: gemstone, template: gem_cluster, rarity: rare, habitat: mushroom, weight_kg: [0.1, 1], colors: {back: '#c8a0e0', belly: '#f4e8ff',
+  - {id: sporeglow_quartz, name: Sporeglow Quartz, kind: gemstone, template: gem_cluster, rarity: rare, habitat: cave, weight_kg: [0.1, 1], colors: {back: '#c8a0e0', belly: '#f4e8ff',
          fin: '#7a5a98', accent: '#ffffff'}}
   - {id: mariners_astrolabe, name: Mariner's Astrolabe, kind: relic, template: relic_disc, rarity: legendary, habitat: ocean, weight_kg: [0.5, 2], colors: {back: '#c8a048', belly: '#f0d890',
          fin: '#8a6a28', accent: '#48d0c0'}}
@@ -1533,9 +1533,9 @@ fish:
          fin: '#9a7a48', accent: '#40a0c0'}}
   - {id: caravan_signet_disc, name: Caravan Signet Disc, kind: relic, template: relic_disc, rarity: rare, habitat: desert, weight_kg: [0.2, 1], colors: {back: '#c89a3a', belly: '#f0d98a',
          fin: '#b8862e', accent: '#7a5a1a'}}
-  - {id: sporecourt_seal, name: Sporecourt Seal, kind: relic, template: relic_disc, rarity: legendary, habitat: mushroom, weight_kg: [0.3, 1.5], colors: {back: '#b88ad0', belly: '#ecd0f8',
+  - {id: sporecourt_seal, name: Sporecourt Seal, kind: relic, template: relic_disc, rarity: legendary, habitat: swamp, weight_kg: [0.3, 1.5], colors: {back: '#b88ad0', belly: '#ecd0f8',
          fin: '#6a4a88', accent: '#f4f0e0'}}
-  - {id: voidscript_tablet, name: Voidscript Tablet, kind: relic, template: relic_tablet, rarity: exotic, habitat: end, weight_kg: [5, 20], colors: {back: '#2a2038', belly: '#5a4a78',
+  - {id: voidscript_tablet, name: Voidscript Tablet, kind: relic, template: relic_tablet, rarity: exotic, habitat: cave, weight_kg: [5, 20], colors: {back: '#2a2038', belly: '#5a4a78',
          fin: '#140e20', accent: '#c070f0'}}
   - {id: whalers_frozen_compass, name: Whaler's Frozen Compass, kind: relic, template: relic_disc, rarity: legendary, habitat: frozen_ocean, weight_kg: [0.3, 1], colors: {back: '#88a0b0',
          belly: '#d0e8f4', fin: '#506878', accent: '#f0fcff'}}
@@ -1551,15 +1551,15 @@ fish:
          fin: '#400810', accent: '#ffd060'}}
   - {id: iceheart_splinter, name: Iceheart Splinter, kind: fragment, template: frag_shard, rarity: legendary, habitat: frozen_ocean, weight_kg: [0.1, 1], colors: {back: '#90d0f0',
          belly: '#e8fcff', fin: '#4a88b0', accent: '#ffffff'}}
-  - {id: voidglass_shard, name: Voidglass Shard, kind: fragment, template: frag_shard, rarity: exotic, habitat: end, weight_kg: [0.1, 1], colors: {back: '#3a2060', belly: '#8a60c8',
+  - {id: voidglass_shard, name: Voidglass Shard, kind: fragment, template: frag_shard, rarity: exotic, habitat: cold_river, weight_kg: [0.1, 1], colors: {back: '#3a2060', belly: '#8a60c8',
          fin: '#180c30', accent: '#e0a0ff'}}
   - {id: pressurebound_shard, name: Pressurebound Shard, kind: fragment, template: frag_shard, rarity: mythical, habitat: deep_ocean, weight_kg: [0.1, 1], colors: {back: '#28508a',
          belly: '#6aa0d8', fin: '#101e40', accent: '#80f0e0'}}
   - {id: stalagmite_core, name: Stalagmite Core, kind: fragment, template: frag_chunk, rarity: legendary, habitat: cave, weight_kg: [1, 6], colors: {back: '#7a6a5a', belly: '#b8a890',
          fin: '#484038', accent: '#60f0c0'}}
-  - {id: sporeglass_chip, name: Sporeglass Chip, kind: fragment, template: frag_chunk, rarity: legendary, habitat: mushroom, weight_kg: [0.3, 2], colors: {back: '#a070b8', belly: '#e0b8f0',
+  - {id: sporeglass_chip, name: Sporeglass Chip, kind: fragment, template: frag_chunk, rarity: legendary, habitat: cave, weight_kg: [0.3, 2], colors: {back: '#a070b8', belly: '#e0b8f0',
          fin: '#583870', accent: '#b0ffd0'}}
-  - {id: starfall_sliver, name: Starfall Sliver, kind: fragment, template: frag_shard, rarity: secret, habitat: end, weight_kg: [0.05, 0.5], colors: {back: '#e8d870', belly: '#fffcc0',
+  - {id: starfall_sliver, name: Starfall Sliver, kind: fragment, template: frag_shard, rarity: secret, habitat: frozen_ocean, weight_kg: [0.05, 0.5], colors: {back: '#e8d870', belly: '#fffcc0',
          fin: '#907830', accent: '#ffffff'}}
   - {id: lilypad_kernel, name: Lilypad Kernel, kind: seed, template: seed_round, rarity: rare, habitat: pond, weight_kg: [0.001, 0.01], colors: {back: '#5a8a3a', belly: '#b8d890',
          fin: '#36561e', accent: '#f0b8d0'}}
@@ -1567,7 +1567,7 @@ fish:
          fin: '#3e5214', accent: '#e8f090'}}
   - {id: glowberry_pip, name: Glowberry Pip, kind: seed, template: seed_round, rarity: rare, habitat: cave, weight_kg: [0.001, 0.01], colors: {back: '#e0a020', belly: '#fff0a0',
          fin: '#8a5a10', accent: '#60d060'}}
-  - {id: sporebloom_kernel, name: Sporebloom Kernel, kind: seed, template: seed_oval, rarity: legendary, habitat: mushroom, weight_kg: [0.001, 0.01], colors: {back: '#b86ae0',
+  - {id: sporebloom_kernel, name: Sporebloom Kernel, kind: seed, template: seed_oval, rarity: legendary, habitat: mangrove, weight_kg: [0.001, 0.01], colors: {back: '#b86ae0',
          belly: '#f0c8ff', fin: '#6a3a88', accent: '#80ff90'}}
   - {id: peatwater_acorn, name: Peatwater Acorn, kind: seed, template: seed_oval, rarity: rare, habitat: swamp, weight_kg: [0.005, 0.03], colors: {back: '#7a5a3a', belly: '#c8a878',
          fin: '#483220', accent: '#70b040'}}
@@ -1579,7 +1579,7 @@ fish:
          fin: '#48301a', accent: '#70b848'}}
   - {id: cactus_pad_pip, name: Cactus Pad Pip, kind: seed, template: seed_pod, rarity: rare, habitat: desert, weight_kg: [0.001, 0.01], colors: {back: '#7aa05a', belly: '#d8e8a8',
          fin: '#48683a', accent: '#f0a0c0'}}
-  - {id: chorus_pip, name: Chorus Pip, kind: seed, template: seed_oval, rarity: mythical, habitat: end, weight_kg: [0.001, 0.01], colors: {back: '#a878d0', belly: '#e8d0f8', fin: '#603a88',
+  - {id: chorus_pip, name: Chorus Pip, kind: seed, template: seed_oval, rarity: mythical, habitat: desert, weight_kg: [0.001, 0.01], colors: {back: '#a878d0', belly: '#e8d0f8', fin: '#603a88',
          accent: '#e8f078'}}
   # ---------------------------------------------------------------- more depth for thin pools
   - {id: tiger_trout, name: Tiger Trout, template: salmonid, rarity: rare, habitat: lake, weight_kg: [1, 5], colors: {back: '#5f6b3f', belly: '#d3d3a8', fin: '#4f5a35', accent: '#2e3620'},
@@ -1630,20 +1630,20 @@ fish:
          tail: {type: fork, upper_bias: 0.3, lower_len: 0.8}}, colors: {back: '#b8a070', belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}}
   - {id: mangrove_monarch, name: Mangrove Monarch, template: forked, rarity: mythical, habitat: mangrove, weight_kg: [100, 300], shape: {body: {height: 8.0, length: 23.0}}, colors: {
          back: '#b86a3a', belly: '#ecc8a0', fin: '#a05a30', accent: '#5a2a14'}, pattern: [{type: spots, color: '#f0e0a0', density: 0.2, max_n: 0.6}]}
-  - {id: inkcap_minnow, name: Inkcap Minnow, template: forked, rarity: common, habitat: mushroom, weight_kg: [0.005, 0.03], shape: {body: {height: 3.6, length: 14.0}}, colors: {
+  - {id: inkcap_minnow, name: Inkcap Minnow, template: forked, rarity: common, habitat: cave, weight_kg: [0.005, 0.03], shape: {body: {height: 3.6, length: 14.0}}, colors: {
          back: '#7a828a', belly: '#d4d9dd', fin: '#636b73', accent: '#3c4248'}, pattern: [{type: spots, color: '#202028', density: 0.2, max_n: 0.6}]}
-  - {id: oyster_darter, name: Oyster Darter, template: forked, rarity: common, habitat: mushroom, weight_kg: [0.02, 0.1], shape: {body: {height: 4.4}}, colors: {back: '#b8a070',
+  - {id: oyster_darter, name: Oyster Darter, template: forked, rarity: common, habitat: mangrove, weight_kg: [0.02, 0.1], shape: {body: {height: 4.4}}, colors: {back: '#b8a070',
          belly: '#ece0bc', fin: '#a08a58', accent: '#6a5838'}, pattern: [{type: bars, color: '#806850', period: 4, width: 1, max_n: 0.45}]}
-  - {id: morel_loach, name: Morel Loach, template: catfish, rarity: uncommon, habitat: mushroom, weight_kg: [0.1, 0.4], shape: {body: {height: 3.4, length: 18.0}}, colors: {back: '#6b5a3f',
+  - {id: morel_loach, name: Morel Loach, template: catfish, rarity: uncommon, habitat: mangrove, weight_kg: [0.1, 0.4], shape: {body: {height: 3.4, length: 18.0}}, colors: {back: '#6b5a3f',
          belly: '#cdb98f', fin: '#5a4a33', accent: '#3a2e20'}, pattern: [{type: mottled, color: '#d8c8a0', density: 0.35, cell: 2}]}
-  - {id: mycelium_heart_carp, name: Mycelium Heart Carp, template: forked, rarity: secret, habitat: mushroom, weight_kg: [40, 200], shape: {body: {height: 8.0, length: 22.0}},
+  - {id: mycelium_heart_carp, name: Mycelium Heart Carp, template: forked, rarity: secret, habitat: cave, weight_kg: [40, 200], shape: {body: {height: 8.0, length: 22.0}},
        colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: spots, color: '#a0f0c0', density: 0.2, max_n: 0.6}]}
-  - {id: endwater_tetra, name: Endwater Tetra, template: forked, rarity: common, habitat: end, weight_kg: [0.005, 0.03], shape: {body: {height: 3.6, length: 13.0}}, colors: {back: '#7a4ab0',
+  - {id: endwater_tetra, name: Endwater Tetra, template: forked, rarity: common, habitat: cold_river, weight_kg: [0.005, 0.03], shape: {body: {height: 3.6, length: 13.0}}, colors: {back: '#7a4ab0',
          belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}, pattern: [{type: lateral, color: '#e0b0f0', row: 0.0, width: 0.1}]}
-  - {id: pearlfin_minnow, name: Pearlfin Minnow, template: forked, rarity: common, habitat: end, weight_kg: [0.005, 0.03], shape: {body: {height: 3.2, length: 13.0}}, colors: {
+  - {id: pearlfin_minnow, name: Pearlfin Minnow, template: forked, rarity: common, habitat: cold_river, weight_kg: [0.005, 0.03], shape: {body: {height: 3.2, length: 13.0}}, colors: {
          back: '#e8eaee', belly: '#ffffff', fin: '#c8ccd4', accent: '#8a909c'}}
-  - {id: chorus_goby, name: Chorus Goby, template: goby, rarity: common, habitat: end, weight_kg: [0.02, 0.1], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}}
-  - {id: obsidian_darter, name: Obsidian Darter, template: forked, rarity: uncommon, habitat: end, weight_kg: [0.1, 0.6], shape: {body: {height: 4.4}}, colors: {back: '#25252c',
+  - {id: chorus_goby, name: Chorus Goby, template: goby, rarity: common, habitat: desert, weight_kg: [0.02, 0.1], colors: {back: '#7a4ab0', belly: '#e0cdf0', fin: '#6a3a9a', accent: '#3a1c60'}}
+  - {id: obsidian_darter, name: Obsidian Darter, template: forked, rarity: uncommon, habitat: cold_river, weight_kg: [0.1, 0.6], shape: {body: {height: 4.4}}, colors: {back: '#25252c',
          belly: '#4a4a54', fin: '#1a1a20', accent: '#aaaab4'}, pattern: [{type: spots, color: '#c070f0', density: 0.2, max_n: 0.6}]}
   - {id: polar_night_serpent, name: Polar Night Serpent, template: eel, rarity: secret, habitat: frozen_ocean, weight_kg: [300, 900], shape: {body: {height: 4.4}, fins: {dorsal: {
              height: 4}}, eye_size: 3}, colors: {back: '#14181f', belly: '#2a3340', fin: '#0e1116', accent: '#60e0d0'}, pattern: [{type: bars, color: '#a0e8ff', period: 4, width: 1,

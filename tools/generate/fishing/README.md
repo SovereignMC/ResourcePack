@@ -21,7 +21,7 @@ drawing model. `--sheet` writes a 4x contact sheet of all fish (15 columns, sort
 adds the ids) before you write the pack; output is deterministic.
 
 Bestiary size: 606 entries (561 fish, 45 non-fish items) in 19 habitats (ocean, warm_ocean, deep_ocean, cold_ocean,
-frozen_ocean, reef, river, cold_river, jungle_river, lake, pond, swamp, mangrove, cave, desert, mushroom, end, lava,
+frozen_ocean, reef, river, cold_river, jungle_river, lake, pond, swamp, mangrove, cave, desert, lava,
 nether). Rarities: junk, common, uncommon, rare, legendary, mythical, exotic, secret (the last two are the tiers above
 mythical; see `docs/fishing/fishing_proposal.md` 4.1 in ArgentumRevamped).
 
