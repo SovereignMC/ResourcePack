@@ -1,0 +1,157 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_hud/panel.png",
+      "ascent": -3,
+      "height": 54,
+      "chars": [
+        "\ue000",
+        "\ue001",
+        "\ue002",
+        "\ue003",
+        "\ue004",
+        "\ue005",
+        "\ue006",
+        "\ue007"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_hud/bar_track.png",
+      "ascent": -55,
+      "height": 2,
+      "chars": [
+        "\ue010",
+        "\ue011",
+        "\ue012",
+        "\ue013",
+        "\ue014",
+        "\ue015",
+        "\ue016",
+        "\ue017"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_hud/bar.png",
+      "ascent": -55,
+      "height": 2,
+      "chars": [
+        "\ue020",
+        "\ue021",
+        "\ue022",
+        "\ue023",
+        "\ue024",
+        "\ue025",
+        "\ue026",
+        "\ue027"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/ak47_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/m14_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/g3_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/ppsh41_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/uzi_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/m3_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/dragunov_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/ssg69_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue107"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/remington700_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_preview/glock17_thumb.png",
+      "ascent": -11,
+      "height": 36,
+      "chars": [
+        "\ue109"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/gun_hud/ammo.png",
+      "ascent": -45,
+      "height": 8,
+      "chars": [
+        "\ue200",
+        "\ue201",
+        "\ue202",
+        "\ue203",
+        "\ue204",
+        "\ue205",
+        "\ue206"
+      ]
+    }
+  ]
+}
