@@ -924,6 +924,110 @@
           "height": 9
         }
       ]
+    },
+    "glock17": {
+      "thumb": [
+        {
+          "glyph": "\ue090",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue091",
+          "x": 0,
+          "y": 9,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue092",
+          "x": 0,
+          "y": 18,
+          "width": 96,
+          "height": 9
+        },
+        {
+          "glyph": "\ue093",
+          "x": 0,
+          "y": 27,
+          "width": 96,
+          "height": 9
+        }
+      ],
+      "hero": [
+        {
+          "glyph": "\ue320",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue321",
+          "x": 0,
+          "y": 9,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue322",
+          "x": 0,
+          "y": 18,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue323",
+          "x": 0,
+          "y": 27,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue324",
+          "x": 0,
+          "y": 36,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue325",
+          "x": 0,
+          "y": 45,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue326",
+          "x": 0,
+          "y": 54,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue327",
+          "x": 0,
+          "y": 63,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue328",
+          "x": 0,
+          "y": 72,
+          "width": 240,
+          "height": 9
+        },
+        {
+          "glyph": "\ue329",
+          "x": 0,
+          "y": 81,
+          "width": 240,
+          "height": 9
+        }
+      ]
     }
   }
 }

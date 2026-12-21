@@ -38,7 +38,7 @@ FONT_ID = "sovereignmc:gun_preview"
 # (gun id, script) in gun-index order; the id is checked against the script's model.id
 GUNS = [("ak47", "ak47.py"), ("m14", "m14.py"), ("g3", "g3.py"), ("ppsh41", "ppsh41.py"), ("uzi", "uzi.py"),
         ("m3", "m3_grease_gun.py"), ("dragunov", "dragunov.py"), ("ssg69", "ssg69.py"),
-        ("remington700", "remington700.py")]
+        ("remington700", "remington700.py"), ("glock17", "glock17.py")]
 TILE_H = 9
 PIN_ALPHA = 12  # < 25: discarded by the text shader, but survives as non-transparent for the advance
 THUMB = (96, 36)
