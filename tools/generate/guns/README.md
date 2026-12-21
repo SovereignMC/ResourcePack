@@ -19,6 +19,15 @@ Each script writes:
 
 Do not hand-edit the outputs; change the script and re-run it.
 
+### Glock 17
+
+`glock17.py` (first-generation Glock 17, 1982) is the only pistol. Like the Christmas guns it uses
+`item_definition=True` in the main pack (`assets/weapons/items/glock17.json`, WM `Item_Model: weapons:glock17`).
+It is modelled at true scale and then enlarged by `GAME_SCALE = 1.5` before placement, because a true-scale
+pistol disappears inside Steve's 4 px fist; its texture may use up to 12 texels/px (`gunlib.DENSITIES` is
+overridden in the script). Fire sound `weapons:glock17.fire` = Walther PPQ 9mm, Free Firearm Sound Library
+(CC0). WM config: `../SovereignGuns/server-config/WeaponMechanics/`.
+
 ### Events pack guns
 
 `xmas_ak.py`, `xmas_lmg.py`, `xmas_sniper.py` (shared palette and pattern painters in `xmas_common.py`) use

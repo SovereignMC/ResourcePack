@@ -211,7 +211,8 @@ Releases are the distribution channel; never commit `pack.zip`.
    `assets/<ns>/textures/...`. Vanilla item overrides live in `assets/minecraft/items/`.
 2. `assets/minecraft/items/feather.json` dispatches guns and magazines on
    `minecraft:custom_model_data`: thresholds `10`–`32` map to `weapons:item/*` gun models,
-   `1000001`–`1000006` to `weapons:ammo/*` magazines. `assets/minecraft/items/stick.json`
+   `1000001`–`1000006` to `weapons:ammo/*` magazines, `1000007` to `weapons:ammo/9mm_rounds` (loose
+   9mm rounds for the Glock 17, which has its own item definition `weapons:glock17` like the Christmas guns). `assets/minecraft/items/stick.json`
    dispatches torpedoes at thresholds `100`, `101`, `102`. The server plugin must use the
    same numbers; renumbering is a coordinated change with the plugin.
 3. Paths must be valid resource locations: lowercase `a-z 0-9 _ . - /` only, no spaces or
@@ -330,7 +331,7 @@ Derived from objmc (MIT, `LICENSE-OBJMC`). Every other item renders exactly like
   exactly the WeaponMechanics `Reload_Duration`: frames = ticks + 1, `t_i = min(L, i * L / ticks)`, one-shot,
   json length = ticks/20. The ticks table `RELOAD_TICKS` in `viewmodel_bake.py` MUST match
   `plugins/WeaponMechanics/weapons/*.yml` `Reload_Duration` (ak47 57, g3 50, m14 65, ppsh41 104, uzi 25,
-  m3 31, dragunov 70, ssg69 50, remington700 40; xmas_ak 40, xmas_lmg 80, Events pack xmas_sniper 40);
+  m3 31, dragunov 70, ssg69 50, remington700 40, glock17 30; xmas_ak 40, xmas_lmg 80, Events pack xmas_sniper 40);
   change both together. No `reload_empty` slot is baked.
 - `reload_fail` (`GunModel.reload_fail`, called in every gun script, 1.2 s once): played when reload is pressed
   with no magazine item. Left hand leaves `support`, drops to an off-screen pouch point (reach-limited,

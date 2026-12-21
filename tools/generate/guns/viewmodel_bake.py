@@ -61,6 +61,8 @@ RELOAD_TICKS = {
     "dragunov": 70, "ssg69": 50, "remington700": 40,
     # Events pack (Christmas) guns
     "xmas_ak": 40, "xmas_lmg": 80, "xmas_sniper": 40,
+    # pistols
+    "glock17": 30,
 }
 STANDING = ANIMATIONS.index("standing")
 MARKER = (83, 71, 86, 77)

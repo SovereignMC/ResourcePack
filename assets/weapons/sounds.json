@@ -9,5 +9,6 @@
     "ssg69.fire": { "sounds": [{ "name": "weapons:ssg69_fire"}] },
     "dragunov.fire": { "sounds": [{ "name": "weapons:dragunov_fire"}] },
     "r700.fire": { "sounds": [{ "name": "weapons:r700_fire"}] },
+    "glock17.fire": { "sounds": [{ "name": "weapons:glock17_fire"}] },
     "generic.hitmarker": { "sounds": [{ "name": "weapons:hitmarker"}] }
 }

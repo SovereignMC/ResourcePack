@@ -185,6 +185,63 @@
       "loop": false
     }
   },
+  "glock17": {
+    "aiming": {
+      "frames": 40,
+      "length": 2.0,
+      "loop": true
+    },
+    "aiming_shoot": {
+      "frames": 5,
+      "length": 0.2,
+      "loop": false
+    },
+    "equip": {
+      "frames": 11,
+      "length": 0.5,
+      "loop": false
+    },
+    "inspect": {
+      "frames": 61,
+      "length": 3.0,
+      "loop": false
+    },
+    "reload": {
+      "frames": 31,
+      "length": 1.5,
+      "loop": false
+    },
+    "reload_fail": {
+      "frames": 25,
+      "length": 1.2,
+      "loop": false
+    },
+    "scoped": {
+      "frames": 1,
+      "length": 0.05,
+      "loop": true
+    },
+    "shoot": {
+      "frames": 5,
+      "length": 0.2,
+      "loop": false
+    },
+    "sprint": {
+      "frames": 14,
+      "length": 0.7,
+      "loop": true
+    },
+    "standing": {
+      "frames": 60,
+      "length": 3.0,
+      "loop": true
+    },
+    "unequip": {
+      "frames": 9,
+      "length": 0.4,
+      "loop": false
+    }
+  },
   "m14": {
     "aiming": {
       "frames": 40,
