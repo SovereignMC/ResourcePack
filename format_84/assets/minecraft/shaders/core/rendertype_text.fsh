@@ -5,6 +5,7 @@
 // GUI text whose colour carries the HUD tag is drawn at a fixed size and pinned to a screen
 // edge (contract: SovereignTinsel/docs/HUD_PIN.md). A GUI player-head glyph carrying the model tag
 // becomes a 3D player model in a chest viewport (SovereignTinsel/docs/PLAYER_MODEL.md).
+// Glyphs in the Patron tag colours are animated (aurora hue + wave, see the generator's PATRON_VS).
 // All other text renders exactly like vanilla.
 
 #moj_import <minecraft:fog.glsl>

@@ -5,6 +5,7 @@
 // GUI text whose colour carries the HUD tag is drawn at a fixed size and pinned to a screen
 // edge (contract: SovereignTinsel/docs/HUD_PIN.md). A GUI player-head glyph carrying the model tag
 // becomes a 3D player model in a chest viewport (SovereignTinsel/docs/PLAYER_MODEL.md).
+// Glyphs in the Patron tag colours are animated (aurora hue + wave, see the generator's PATRON_VS).
 // All other text renders exactly like vanilla.
 
 #moj_import <minecraft:fog.glsl>
@@ -70,6 +71,35 @@ vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 ou
     return vec4((projMat[0][0] * nx + projMat[3][0]) * clipPos.w,
                 (projMat[1][1] * ny + projMat[3][1]) * clipPos.w,
                 clipPos.z, clipPos.w);
+}
+
+vec3 patronHsl(float h, float s, float l) {
+    vec3 k = mod(vec3(0.0, 8.0, 4.0) + h * 12.0, 12.0);
+    return l - s * min(l, 1.0 - l) * clamp(min(k - 3.0, 9.0 - k), -1.0, 1.0);
+}
+
+bool patronVertex(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, float gameTime,
+                  out vec4 outPos, out vec4 outColor) {
+    outPos = clipPos;
+    outColor = color;
+    int r = int(floor(color.r * 255.0 + 0.5));
+    int g = int(floor(color.g * 255.0 + 0.5));
+    int b = int(floor(color.b * 255.0 + 0.5));
+    bool front = g == 211 && b == 253 && (r & 227) == 160;
+    bool shadow = g == 52 && b == 63 && (r & 248) == 40;
+    if (!front && !shadow) {
+        return false;
+    }
+    float i = float(front ? (r >> 2) & 7 : r & 7);
+    float t = gameTime * 1200.0;
+    float hue = 212.0 + 34.0 * sin(6.2831853 * t / 6.0 + 0.55 * i);
+    vec3 rgb = patronHsl(hue / 360.0, 0.78, 0.76);
+    outColor = vec4(shadow ? floor(rgb * 63.75) / 255.0 : rgb, color.a);
+    float W = 2.0 / abs(projMat[0][0]);
+    float gui = max(1.0, floor(screenSize.x / W + 0.5));
+    float dy = floor(1.25 * sin(6.2831853 * t / 2.4 - 0.75 * i) * gui + 0.5) / gui;
+    outPos = vec4(clipPos.x, clipPos.y + projMat[1][1] * dy * clipPos.w, clipPos.z, clipPos.w);
+    return true;
 }
 
 bool playerModelVertex(vec4 clipPos, vec4 color, vec2 uv, mat4 projMat, float gameTime,
@@ -178,7 +208,9 @@ void main() {
     pmParams = vec4(0.0);
     if (abs(ProjMat[2][3]) < 1e-5
             && !playerModelVertex(gl_Position, Color, UV0, ProjMat, GameTime, gl_Position, pmLocal, pmRect, pmParams)) {
-        gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, hudColor);
+        if (!patronVertex(gl_Position, Color, ScreenSize, ProjMat, GameTime, gl_Position, hudColor)) {
+            gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, hudColor);
+        }
     }
 
     sphericalVertexDistance = fog_spherical_distance(Position);

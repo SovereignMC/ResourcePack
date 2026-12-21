@@ -23,6 +23,9 @@ per row (PlaneChase HUD fonts, tools/generate/planechase-hud).
 over a viewport of chest slots and the fragment shader ray-marches the player's boxes from the bound skin,
 looking at the cursor (the glyph sits in a filler item's tooltip). Contract: ``SovereignTinsel/docs/PLAYER_MODEL.md``.
 
+4. Animated Patron tag. GUI glyphs in the Patron colours (and their shadows) get a drifting aurora hue and a
+travelling wave; see ``PATRON_VS`` for the colour contract, which the LuckPerms prefix of group patron writes.
+
 All versions share the GLSL below (``WALL_VS`` / ``WALL_FS`` / ``HUD_VS`` / ``PM_VS`` / ``PM_FS``); only the vanilla shell
 around it differs per client. Edit the GLSL here and rerun:
 
@@ -240,6 +243,49 @@ vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 ou
                 clipPos.z, clipPos.w);
 }
 """
+
+# --------------------------------------------------------------------------------------------
+# Animated Patron rank tag (GUI text: chat, tablist). Rides along with HUD_VS into every GUI text shader.
+# --------------------------------------------------------------------------------------------
+
+# The LuckPerms prefix of group patron writes each letter i (0..7) in colour (0xA0 + 4 i, 0xD3, 0xFD), a light
+# sky blue without the pack. The client draws that glyph's shadow in floor(c / 4) = (0x28 + i, 0x34, 0x3F), so
+# both quads are recognised and move together. Each gets an aurora hue (sky -> periwinkle/teal, 6 s loop) and
+# a travelling wave (1.25 GUI px, 2.4 s loop), snapped to framebuffer pixels. Both loops divide the 1200 s
+# GameTime wrap. Call only for the GUI's orthographic projection, before hudPin (the tags never meet: green
+# 0xD3 / 0x34 has low nibble 3 / 4, HUD pin needs 11, the player model 13). Returns false, changing nothing,
+# for every other vertex.
+PATRON_VS = """\
+vec3 patronHsl(float h, float s, float l) {
+    vec3 k = mod(vec3(0.0, 8.0, 4.0) + h * 12.0, 12.0);
+    return l - s * min(l, 1.0 - l) * clamp(min(k - 3.0, 9.0 - k), -1.0, 1.0);
+}
+
+bool patronVertex(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, float gameTime,
+                  out vec4 outPos, out vec4 outColor) {
+    outPos = clipPos;
+    outColor = color;
+    int r = int(floor(color.r * 255.0 + 0.5));
+    int g = int(floor(color.g * 255.0 + 0.5));
+    int b = int(floor(color.b * 255.0 + 0.5));
+    bool front = g == 211 && b == 253 && (r & 227) == 160;
+    bool shadow = g == 52 && b == 63 && (r & 248) == 40;
+    if (!front && !shadow) {
+        return false;
+    }
+    float i = float(front ? (r >> 2) & 7 : r & 7);
+    float t = gameTime * 1200.0;
+    float hue = 212.0 + 34.0 * sin(6.2831853 * t / 6.0 + 0.55 * i);
+    vec3 rgb = patronHsl(hue / 360.0, 0.78, 0.76);
+    outColor = vec4(shadow ? floor(rgb * 63.75) / 255.0 : rgb, color.a);
+    float W = 2.0 / abs(projMat[0][0]);
+    float gui = max(1.0, floor(screenSize.x / W + 0.5));
+    float dy = floor(1.25 * sin(6.2831853 * t / 2.4 - 0.75 * i) * gui + 0.5) / gui;
+    outPos = vec4(clipPos.x, clipPos.y + projMat[1][1] * dy * clipPos.w, clipPos.z, clipPos.w);
+    return true;
+}
+"""
+HUD_VS += "\n" + PATRON_VS
 
 # --------------------------------------------------------------------------------------------
 # Shared player model GLSL (contract: SovereignTinsel/docs/PLAYER_MODEL.md)
@@ -529,6 +575,7 @@ HUD_HEADER = """\
 // GUI text whose colour carries the HUD tag is drawn at a fixed size and pinned to a screen
 // edge (contract: SovereignTinsel/docs/HUD_PIN.md). A GUI player-head glyph carrying the model tag
 // becomes a 3D player model in a chest viewport (SovereignTinsel/docs/PLAYER_MODEL.md).
+// Glyphs in the Patron tag colours are animated (aurora hue + wave, see the generator's PATRON_VS).
 // All other text renders exactly like vanilla.
 """
 
@@ -569,7 +616,9 @@ void main() {
     pmParams = vec4(0.0);
     if (abs(ProjMat[2][3]) < 1e-5
             && !playerModelVertex(gl_Position, Color, UV0, ProjMat, GameTime, gl_Position, pmLocal, pmRect, pmParams)) {
-        gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, hudColor);
+        if (!patronVertex(gl_Position, Color, ScreenSize, ProjMat, GameTime, gl_Position, hudColor)) {
+            gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, hudColor);
+        }
     }
 
     sphericalVertexDistance = fog_spherical_distance(Position);
@@ -666,7 +715,9 @@ void main() {
 #elif defined(IS_GUI)
     vertexColor = Color;
     if (!playerModelVertex(gl_Position, Color, UV0, ProjMat, GameTime, gl_Position, pmLocal, pmRect, pmParams)) {
-        gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+        if (!patronVertex(gl_Position, Color, ScreenSize, ProjMat, GameTime, gl_Position, vertexColor)) {
+            gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+        }
     }
 #else
     vertexColor = Color;
@@ -1009,7 +1060,9 @@ void main() {
 #elif defined(IS_GUI)
     vertexColor = Color;
     if (!playerModelVertex(gl_Position, Color, UV0, ProjMat, GameTime, gl_Position, pmLocal, pmRect, pmParams)) {
-        gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+        if (!patronVertex(gl_Position, Color, ScreenSize, ProjMat, GameTime, gl_Position, vertexColor)) {
+            gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, vertexColor);
+        }
     }
 #else
     vertexColor = Color;
