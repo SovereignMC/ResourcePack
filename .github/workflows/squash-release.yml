@@ -24,13 +24,30 @@ jobs:
     # A healthy run takes 2-7 minutes. Without a cap, a runner starved of memory hangs
     # until GitHub's 6-hour limit (or loses contact after ~45 minutes).
     timeout-minutes: 30
+    env:
+      BETTERMODEL_VERSION: '3.7.0'
+      PAPER_VERSION: '26.3'
     steps:
       - name: Clone repository
         uses: actions/checkout@v5
         with:
           fetch-depth: 0 # A non-shallow repository clone is required
 
+      # BetterModel output is gitignored and regenerated, so it has no git commit time for
+      # PackSquash to compare. Fresh mtimes made PackSquash reprocess all ~4,600 generated
+      # files (4,186 JSON + 454 PNG) on every run. The generated tree is cached with its
+      # mtimes: an exact key hit (bbmodels/ and the generator unchanged) skips the Paper boot
+      # and gives PackSquash the old mtimes back, so it reuses every file from the previous zip.
+      - name: Restore BetterModel assets
+        id: bm-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/bettermodel-out
+          key: bettermodel-${{ env.BETTERMODEL_VERSION }}-${{ env.PAPER_VERSION }}-${{ hashFiles('bbmodels/**', 'tools/generate/bettermodel/**') }}
+          restore-keys: bettermodel-
+
       - name: Set up Java
+        if: steps.bm-cache.outputs.cache-hit != 'true'
         uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -39,29 +56,61 @@ jobs:
       # Runs the real BetterModel jar inside a throwaway Paper server. BetterModel
       # writes its generated resource pack for every model in bbmodels/, and the
       # script merges that pack's namespace into assets/ before PackSquash runs.
+      # On a partial cache hit, regenerated files with the same bytes as the cached copy
+      # keep the cached mtime, so only models that really changed are reprocessed.
       - name: Generate BetterModel assets
         shell: bash
         env:
-          BETTERMODEL_VERSION: '3.7.0'
-          PAPER_VERSION: '26.3'
-        run: tools/generate/bettermodel/generate.sh
-
-      - name: Verify texture references
-        shell: bash
-        run: tools/verify/pack.sh
+          CACHE_HIT: ${{ steps.bm-cache.outputs.cache-hit }}
+        run: |
+          cache="$HOME/.cache/bettermodel-out/bettermodel"
+          dest=assets/bettermodel
+          if [ "$CACHE_HIT" = true ] && [ -d "$cache" ]; then
+            rm -rf "$dest"
+            cp -a "$cache" "$dest"
+            echo "[bettermodel] restored $(find "$dest" -type f | wc -l) cached file(s), generation skipped"
+            exit 0
+          fi
+          tools/generate/bettermodel/generate.sh
+          if [ -d "$cache" ]; then
+            kept=0
+            while IFS= read -r -d '' f; do
+              if cmp -s "$dest/$f" "$cache/$f"; then
+                touch -r "$cache/$f" "$dest/$f"
+                kept=$((kept + 1))
+              fi
+            done < <(cd "$dest" && find . -type f -print0)
+            echo "[bettermodel] $kept unchanged file(s) keep their cached mtime"
+          fi
+          rm -rf "$cache"
+          mkdir -p "$(dirname "$cache")"
+          cp -a "$dest" "$cache"
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
-      # Every font must load in the 1.21.8 and 1.21.11 clients; one bad provider makes
-      # the client drop the whole font file and every glyph in it renders as a box.
-      - name: Verify fonts load in game (source)
+      # The source checks only read files, so they run in the background alongside
+      # PackSquash; "Check source verifiers" below waits for them and fails the job
+      # before anything is released.
+      # - pack.sh: texture, model and resource-location references.
+      # - glyphs.py / font_memory.py: every font must load in the 1.21.8 and 1.21.11
+      #   clients; one bad provider makes the client drop the whole font file and every
+      #   glyph in it renders as a box.
+      - name: Start source verifiers
+        id: verify-start
         run: |
           pip install --quiet pillow
-          python3 tools/verify/glyphs.py
-          python3 tools/verify/font_memory.py
+          mkdir -p /tmp/verify
+          start() {
+            local name=$1; shift
+            nohup bash -c '"$@" > "/tmp/verify/$0.log" 2>&1; echo $? > "/tmp/verify/$0.rc.tmp"; mv "/tmp/verify/$0.rc.tmp" "/tmp/verify/$0.rc"' \
+              "$name" "$@" >/dev/null 2>&1 &
+          }
+          start pack tools/verify/pack.sh
+          start glyphs python3 tools/verify/glyphs.py
+          start font-memory python3 tools/verify/font_memory.py
 
       - name: Run PackSquash
         uses: ComunidadAylas/PackSquash-action@v4
@@ -132,6 +181,23 @@ jobs:
             # 1.21.9+ menu blur to 1.21.7-1.21.8. Copy every overlay file as-is.
             ['format_*/**']
             force_include = true
+
+      - name: Check source verifiers
+        if: ${{ !cancelled() && steps.verify-start.outcome == 'success' }}
+        run: |
+          status=0
+          for name in pack glyphs font-memory; do
+            while [ ! -f "/tmp/verify/$name.rc" ]; do sleep 1; done
+            rc=$(cat "/tmp/verify/$name.rc")
+            echo "::group::$name (exit $rc)"
+            cat "/tmp/verify/$name.log"
+            echo "::endgroup::"
+            if [ "$rc" != 0 ]; then
+              echo "::error::source verifier $name failed (exit $rc)"
+              status=1
+            fi
+          done
+          exit $status
 
       # Again on the zip players download: PackSquash rewrites JSON and PNGs.
       - name: Verify fonts load in game (built zip)
