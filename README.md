@@ -77,6 +77,13 @@ Copyright (c) 2022 SlimeKnights
 - Source: https://github.com/SlimeKnights/TinkersConstruct
 - License: MIT — see [LICENSE-TINKERSCONSTRUCT](LICENSE-TINKERSCONSTRUCT)
 
+### PlaneChase vehicle sounds
+
+Vehicle engine, track, tyre, turret, crash, cannon, machine gun, bomb and rocket sounds are cut and mixed from Freesound recordings under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and CC0. Every author and source is listed in
+[attribution-vehicle-sounds.txt](assets/planechase/attribution-vehicle-sounds.txt).
+
 ### Animated Architecture
 
 Sound effects used by the pack's BigDoors/AnimatedArchitecture events are taken from the
