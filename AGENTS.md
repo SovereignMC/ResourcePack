@@ -174,7 +174,8 @@ CI runs it on every push (`ci.yml`), and `squash-release.yml` runs it on the sou
 before PackSquash and on the built `/tmp/pack.zip` before publishing, so a font the
 game would reject never reaches the release. Run it on a downloaded release with
 `--zip pack.zip`, and add `--client-jar <client.jar>` to check vanilla references
-against a real client.
+against a real client. With `--zip` it also fails when a glyph of `planechase:dialog_art` or the
+`planechase:hud` fonts advances differently than in the source tree (`PINNED_FONTS`).
 
 `tools/verify/font_memory.py` (also run by `pack.sh`, `ci.yml` and both `squash-release.yml` checks;
 `--zip pack.zip` for a built zip) sums `width * height * 4` of the PNG of every bitmap provider of
@@ -199,6 +200,8 @@ files, keep each provider's image small (see `tools/generate/planechase-hud/READ
   The gun data textures (`assets/weapons/textures/item/objmc/*.png`) are exempt from
   PackSquash colour quantization and alpha optimizations; any other texture the shaders
   decode with texelFetch needs the same per-file override.
+  Font textures whose glyph advance is pinned by an alpha-1 texel need it too (for example
+  `planechase/textures/font/dialog/**` and `sovereignwiki/textures/font/wiki/**`).
 - `discord.yml` — posts each commit to `DISCORD_WEBHOOK`. Add `[nodiscord]` to the commit
   message to skip a commit.
 

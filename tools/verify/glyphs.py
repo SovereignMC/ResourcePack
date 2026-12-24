@@ -46,6 +46,10 @@ Runs on the source tree or on the built zip (what players download, after PackSq
     python3 tools/verify/glyphs.py --zip /tmp/pack.zip
     python3 tools/verify/glyphs.py --client-jar ~/.minecraft/versions/1.21.11/1.21.11.jar
 
+With --zip, every glyph of the fonts in PINNED_FONTS must also keep the advance it has in the
+source tree (--pack-dir): their rows pin it with an alpha-1 texel that PackSquash drops unless
+the texture folder is exempt in squash-release.yml.
+
 Exit 0 = every font loads (warnings allowed); 1 = something would not load in game.
 Requires python3 and Pillow.
 """
@@ -81,6 +85,9 @@ VANILLA_FONT_TEXTURES = {
 # FontTexture is 256x256: a glyph cell larger than that never gets stitched and the client
 # substitutes the missing glyph (FontTexture.Node.insert returns null, FontSet falls back).
 ATLAS = 256
+# Fonts whose built-zip glyph advances must equal the source tree's.
+PINNED_FONTS = ("planechase:dialog_art", "planechase:hud/y010", "planechase:hud/y074", "planechase:hud/y138",
+                "planechase:hud/y202")
 FONT_PATH_RE = re.compile(r"^(?:(format_[^/]+)/)?assets/([^/]+)/font/(.+)\.json$")
 
 
@@ -412,6 +419,50 @@ class Checker:
                         owner[cp] = where.split(" ")[0]
 
 
+def advances(source: Source, overlay: str | None, provider: dict) -> dict[int, int]:
+    """Codepoint -> advance in px, as the client measures a bitmap provider."""
+    namespace, path = parse_identifier(provider["file"])
+    found = source.find(overlay, f"assets/{namespace}/textures/{path}")
+    if found is None:
+        return {}
+    alpha = Image.open(io.BytesIO(source.read(found))).convert("RGBA").getchannel("A")
+    grid = [codepoints(line) for line in provider["chars"]]
+    cell_w, cell_h = alpha.width // len(grid[0]), alpha.height // len(grid)
+    result = {}
+    for row, line in enumerate(grid):
+        for col, cp in enumerate(line):
+            if cp == 0:
+                continue
+            cell = alpha.crop((col * cell_w, row * cell_h, (col + 1) * cell_w, (row + 1) * cell_h))
+            box = cell.point(lambda a: 255 if a else 0).getbbox()
+            scaled = (box[2] if box else 0) * (int(provider.get("height", 8)) / cell_h)
+            result[cp] = int(0.5 + scaled) + 1
+    return result
+
+
+def check_pinned_advances(built: Checker, pack_dir: str) -> None:
+    source = Source(pack_dir, None, [])
+    for font_id in PINNED_FONTS:
+        namespace, path = font_id.split(":", 1)
+        rel = f"assets/{namespace}/font/{path}.json"
+        if rel not in source.name_set:
+            built.fails.append(f"{font_id}: {rel} is missing from {pack_dir}")
+            continue
+        actual: dict[int, int] = {}
+        for _, provider in built.fonts.get(font_id, []):
+            if provider["type"] == "bitmap":
+                actual.update(advances(built.source, None, provider))
+        for provider in json.loads(source.read(rel).decode("utf-8"))["providers"]:
+            if provider["type"] != "bitmap":
+                continue
+            expected = advances(source, None, provider)
+            wrong = [cp for cp, value in expected.items() if actual.get(cp) != value]
+            if wrong:
+                cp = wrong[0]
+                built.fails.append(f"{font_id}: {provider['file']}: {len(wrong)} glyph(s) changed advance "
+                                   f"in the built zip, e.g. U+{cp:04X} {expected[cp]} -> {actual.get(cp)}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--pack-dir", default=None, help="pack root (default: repo root)")
@@ -423,6 +474,8 @@ def main() -> None:
     source = Source(None if args.zip else pack_dir, args.zip, args.client_jar)
     checker = Checker(source)
     checker.run()
+    if args.zip:
+        check_pinned_advances(checker, pack_dir)
 
     for warn in checker.warns:
         print(f"  [warn] {warn}")

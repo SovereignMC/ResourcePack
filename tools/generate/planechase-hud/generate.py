@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Generates the PlaneChase skinned pilot HUD fonts (textures plus planechase:hud/y010, y074, y138, y202 font JSON).
+"""Generates the PlaneChase skinned pilot HUD fonts (textures plus planechase:hud/y010, y074, y138, y202 font JSON), including the dashboard dial art of dial.py.
 
-Run from anywhere: python3 tools/generate/planechase-hud/generate.py. Deterministic and idempotent.
+Run from anywhere: python3 tools/generate/planechase-hud/generate.py. Deterministic and idempotent. Needs Pillow and
+numpy.
 """
 import json
 import math
@@ -10,6 +11,8 @@ import sys
 from pathlib import Path
 
 from PIL import Image
+
+import dial
 
 ROOT = Path(__file__).resolve().parents[3]
 TEX = ROOT / "assets" / "planechase" / "textures" / "font" / "hud"
@@ -289,6 +292,9 @@ def font_json(y):
                                ("craft_icons_small.png", ICON_SMALL_CELL, ICON_SMALL_BASE)):
         providers.append(provider(f"planechase:font/hud/{file}", height, a,
                                   ["".join(chr(base + i) for i in range(len(ICON_NAMES)))]))
+    if y in dial.FONT_ROWS:
+        providers.append(provider("planechase:font/hud/dial.png", dial.HEIGHT, a, dial.dial_chars()))
+    providers.append(provider("planechase:font/hud/hub.png", dial.HUB, a, [chr(dial.HUB_RING) + chr(dial.HUB_DISC)]))
     sym = "".join(chr(SYMBOL_BASE + i) for i in range(16))
     providers.append(provider("planechase:font/hud/symbols.png", 8, a, [sym]))
     big_sym = "".join(chr(BIG_SYMBOL_BASE + i) for i in range(16))
@@ -315,7 +321,9 @@ def main():
     big, small = icon_sheets()
     write_png(TEX / "craft_icons.png", big)
     write_png(TEX / "craft_icons_small.png", small)
-    textures |= {"craft_icons.png", "craft_icons_small.png"}
+    write_png(TEX / "dial.png", dial.dial_sheet())
+    write_png(TEX / "hub.png", dial.hub_sheet())
+    textures |= {"craft_icons.png", "craft_icons_small.png", "dial.png", "hub.png"}
     FONT.mkdir(parents=True, exist_ok=True)
     wanted = set()
     for y in range(MIN_Y, MAX_Y + 1, ROW_STEP):

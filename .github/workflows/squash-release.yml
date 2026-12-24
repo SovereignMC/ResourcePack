@@ -170,6 +170,18 @@ jobs:
             color_quantization_target = 'none'
             skip_alpha_optimizations = true
 
+            # PlaneChase /pc parts pictures (tools/generate/planechase-dialog-art): rows of thumb/
+            # and large/ pin their advance with an alpha-1 texel. Quantization drops it and the
+            # picture rows slide sideways.
+            ['assets/planechase/textures/font/dialog/**/*.png']
+            color_quantization_target = 'none'
+            skip_alpha_optimizations = true
+
+            # Wiki art and icons (tools/wiki-art): same pinned-advance cells.
+            ['assets/sovereignwiki/textures/font/wiki/**/*.png']
+            color_quantization_target = 'none'
+            skip_alpha_optimizations = true
+
             # Fishing reel HUD glyphs ("Tide Window"): every cell pins its advance with an alpha-1
             # texel and the net mesh uses alpha 140. Keep them lossless.
             ['assets/sovereignmc/textures/font/fishing/reel/*.png']

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Pre-renders every PlaneChase bogie and rail piece as custom-font glyph art for SovereignTinsel dialogs.
+Pre-renders every PlaneChase bogie, rail piece, engine and road wheel as custom-font glyph art for SovereignTinsel dialogs.
 
-Reads the bogie bbmodels (bettermodel names in PlaneChase rails/bogies.yml) and the four rail piece item models,
-renders each with a small numpy z-buffer rasteriser (orthographic 3/4 view, nearest texture sampling,
+Reads the bogie bbmodels (bettermodel names in PlaneChase rails/bogies.yml), the four rail piece item models and
+the engine and road wheel item models (PlaneChase vehicles/engines.yml and wheels.yml), renders each with a small numpy z-buffer rasteriser (orthographic 3/4 view, nearest texture sampling,
 alpha cutout, Minecraft-style face shading) and writes:
 
     assets/planechase/textures/font/dialog/<thumb|large>/<id path>.png
@@ -47,12 +47,26 @@ SSAA = 2
 MARGIN_GUI = 1
 CP_START = 0xF8000
 CP_END = 0xFFFFD
-JOINER = ""
+JOINER = "\ue000"
 RAILS = ["rail_straight", "rail_curve", "rail_switch", "rail_buffer"]
 SIZES = ("small", "large", "extra_large")
 
-YAW = math.radians(225.0)
-PITCH = math.radians(30.0)
+YAW_DEG, PITCH_DEG = 225.0, 30.0
+YAW = math.radians(YAW_DEG)
+PITCH = math.radians(PITCH_DEG)
+WHEEL_YAW_DEG, WHEEL_PITCH_DEG = 55.0, 20.0
+
+WHEEL_SIZES = ("small", "medium", "large")
+# Sizes that wheels.yml does not list yet (3x3 = huge, 5x5 = giant); remove an entry once the yml has it.
+EXTRA_WHEEL_SIZES = {
+    "truck": ("huge",),
+    "truck_dual": ("huge",),
+    "military": ("huge",),
+    "tractor": ("huge",),
+    "monster": ("huge", "giant"),
+}
+# Extra item models drawn with a wheel: style -> ((model ref, (x, y, z) translation in model px), ...).
+WHEEL_EXTRAS: dict[str, tuple[tuple[str, tuple[float, float, float]], ...]] = {}
 
 FACES = {
     "north": ((0, 0, -1), (-1, 0, 0), (0, -1, 0)),
@@ -332,14 +346,24 @@ def shade_of(n: np.ndarray) -> float:
     return float(0.6 * x2 + 0.8 * z2 + (1.0 if n[1] > 0 else 0.5) * y2)
 
 
-def render(assets: Assets, ref: str, out_w: int, out_h: int) -> Image.Image:
+def render(assets: Assets, ref: str, out_w: int, out_h: int, angles: tuple[float, float] | None = None,
+           extras: tuple = ()) -> Image.Image:
+    """Draws the model; angles = (yaw, pitch) in degrees, extras = (model ref, translation) drawn with it."""
     if ref.startswith("bbmodel:"):
         quads, flat = build_quads_bb(assets, ref.split(":", 1)[1]), False
     else:
         quads, flat = build_quads(assets, ref)
     if not quads:
         raise RuntimeError(f"{ref}: nothing to render")
-    view = np.eye(3) if flat else rot_matrix("x", PITCH) @ rot_matrix("y", YAW)
+    for extra_ref, offset in extras:
+        extra, _ = build_quads(assets, extra_ref)
+        if not extra:
+            raise RuntimeError(f"{extra_ref}: nothing to render")
+        for q in extra:
+            q.origin = q.origin + np.array(offset, dtype=float)
+        quads += extra
+    yaw, pitch = (math.radians(a) for a in angles) if angles else (YAW, PITCH)
+    view = np.eye(3) if flat else rot_matrix("x", pitch) @ rot_matrix("y", yaw)
     W, H = out_w * SSAA, out_h * SSAA
     margin = MARGIN_GUI * OVERSAMPLE * SSAA
     pts = []
@@ -464,6 +488,42 @@ def read_bogies(yml: Path) -> list[tuple[str, str]]:
     return out
 
 
+def read_entries(yml: Path, section: str) -> dict[str, tuple[dict[str, str], list[str]]]:
+    """id -> (scalar keys, diameter-blocks size keys) of every entry of a top-level section, in file order."""
+    out: dict[str, tuple[dict[str, str], list[str]]] = {}
+    inside = False
+    entry = None
+    for line in yml.read_text("utf-8").splitlines():
+        if re.match(r"^\S", line) and not line.startswith("#"):
+            inside = line.rstrip() == f"{section}:"
+            continue
+        if not inside:
+            continue
+        m = re.match(r"^  ([a-z0-9_]+):\s*$", line)
+        if m:
+            entry = out.setdefault(m.group(1), ({}, []))
+            continue
+        if entry is None:
+            continue
+        m = re.match(r"^    ([a-z-]+):\s*\"?([^\"#]*?)\"?\s*$", line)
+        if m and m.group(2):
+            entry[0][m.group(1)] = m.group(2)
+            continue
+        m = re.match(r"^      ([a-z0-9]+):\s*[0-9.]+\s*$", line)
+        if m:
+            entry[1].append(m.group(1))
+    return out
+
+
+def item_model(root: Path, item_id: str) -> str:
+    """The model an item definition id (ns:name) points at."""
+    ns, _, name = item_id.rpartition(":")
+    definition = root / "assets" / (ns or "minecraft") / "items" / f"{name}.json"
+    if not definition.is_file():
+        raise SystemExit(f"item definition not found: {definition}")
+    return json.loads(definition.read_text("utf-8"))["model"]["model"]
+
+
 class Allocations:
     def __init__(self, path: Path):
         data = json.loads(path.read_text("utf-8")) if path.is_file() else {}
@@ -557,6 +617,8 @@ def main() -> int:
     ap.add_argument("--plugin-index", default=None,
                     help="where to write dialog-art.json (default ../PlaneChase/src/main/resources/rails/dialog-art.json)")
     ap.add_argument("--bogies-yml", default=None, help="PlaneChase rails/bogies.yml (default next to the plugin index)")
+    ap.add_argument("--vehicles-dir", default=None,
+                    help="PlaneChase vehicles/ with engines.yml and wheels.yml (default next to the plugin index)")
     ap.add_argument("--only", default=None, help="render only ids containing this text (PNGs only, no index or font)")
     args = ap.parse_args()
 
@@ -564,20 +626,42 @@ def main() -> int:
     index_path = Path(args.plugin_index) if args.plugin_index else \
         root.parent / "PlaneChase" / "src" / "main" / "resources" / "rails" / "dialog-art.json"
     yml = Path(args.bogies_yml) if args.bogies_yml else index_path.parent / "bogies.yml"
+    vehicles = Path(args.vehicles_dir) if args.vehicles_dir else index_path.parent.parent / "vehicles"
     assets = Assets(root)
     alloc = Allocations(TOOL_DIR / "allocations.json")
 
-    jobs = read_bogies(yml)
-    if not jobs:
+    bogies = read_bogies(yml)
+    if not bogies:
         raise SystemExit(f"no bogies read from {yml}")
-    bogie_count = len(jobs)
+    bogie_count = len(bogies)
+    # (ids sharing one picture, picture path, model ref, render keywords)
+    jobs = [([rid], rid.split(":", 1)[1], ref, {}) for rid, ref in bogies]
     for r in RAILS:
         item_def = root / "assets" / NS / "items" / f"{r}.json"
         ref = f"{NS}:item/{r}"
         if item_def.is_file():
             ref = json.loads(item_def.read_text("utf-8")).get("model", {}).get("model", ref)
-        jobs.append((f"{NS}:{r}", ref))
-    ids = [i for i, _ in jobs]
+        jobs.append(([f"{NS}:{r}"], r, ref, {}))
+    engines = read_entries(vehicles / "engines.yml", "engines")
+    if not engines:
+        raise SystemExit(f"no engines read from {vehicles / 'engines.yml'}")
+    for engine, (keys, _) in engines.items():
+        jobs.append(([f"{NS}:{engine}"], engine, item_model(root, keys["model"]), {}))
+    wheels = read_entries(vehicles / "wheels.yml", "styles")
+    if not wheels:
+        raise SystemExit(f"no wheel styles read from {vehicles / 'wheels.yml'}")
+    wheel_ids = 0
+    for style, (keys, listed) in wheels.items():
+        sizes = listed + [s for s in EXTRA_WHEEL_SIZES.get(style, ()) if s not in listed]
+        unknown = set(listed) - set(WHEEL_SIZES) - set(EXTRA_WHEEL_SIZES.get(style, ()))
+        if unknown:
+            warn(f"wheel {style}: sizes {sorted(unknown)} come from wheels.yml")
+        if not sizes:
+            raise SystemExit(f"wheel {style}: no sizes")
+        wheel_ids += len(sizes)
+        jobs.append(([f"{NS}:wheel_{size}_{style}" for size in sizes], f"wheel_{style}", item_model(root, keys["model"]),
+                     {"angles": (WHEEL_YAW_DEG, WHEEL_PITCH_DEG), "extras": WHEEL_EXTRAS.get(style, ())}))
+    ids = [i for job in jobs for i in job[0]]
     if len(set(ids)) != len(ids):
         raise SystemExit("duplicate ids")
 
@@ -585,22 +669,23 @@ def main() -> int:
     images: dict[str, dict] = {}
     tex_root = root / "assets" / NS / "textures" / "font" / "dialog"
     keep: dict[str, set[str]] = {v: set() for v in VARIANTS}
-    for rid, ref in jobs:
-        if args.only and args.only not in rid:
+    for rids, path, ref, options in jobs:
+        if args.only and not any(args.only in rid for rid in rids):
             continue
-        path = rid.split(":", 1)[1]
+        key = f"{NS}:{path}"
         entry = {}
         for vn, (gw, gh) in VARIANTS.items():
-            sheet, rows, n, cw = build_sheet(render(assets, ref, gw * OVERSAMPLE, gh * OVERSAMPLE), gw, gh)
+            sheet, rows, n, cw = build_sheet(render(assets, ref, gw * OVERSAMPLE, gh * OVERSAMPLE, **options), gw, gh)
             fname = f"{path}.png"
             keep[vn].add(fname)
             write_if_changed(tex_root / vn / fname, png_bytes(sheet))
-            chars = [[chr(alloc.get(f"{rid}:{vn}:{r}:{c}")) for c in range(n)] for r in range(rows)]
+            chars = [[chr(alloc.get(f"{key}:{vn}:{r}:{c}")) for c in range(n)] for r in range(rows)]
             providers.append({"type": "bitmap", "file": f"{NS}:font/dialog/{vn}/{fname}",
                               "height": ROW_GUI, "ascent": 7, "chars": ["".join(r) for r in chars]})
             entry[vn] = {"width": n * cw + 1, "rows": [JOINER.join(r) for r in chars]}
-        images[rid] = entry
-        print(f"rendered {rid}")
+        for rid in rids:
+            images[rid] = entry
+        print(f"rendered {key}")
     if args.only:
         return 0
     for vn in VARIANTS:
@@ -616,7 +701,8 @@ def main() -> int:
     write_if_changed(index_path, (json.dumps(index, indent=1, ensure_ascii=True) + "\n").encode("utf-8"))
     write_if_changed(TOOL_DIR / "allocations.json", alloc.dumps().encode("utf-8"))
     self_check(root, index, font_path, ids)
-    print(f"ok: {len(images)} images ({bogie_count} bogies, {len(RAILS)} rails), "
+    print(f"ok: {len(jobs)} pictures for {len(images)} ids ({bogie_count} bogies, {len(RAILS)} rails, "
+          f"{len(engines)} engines, {len(wheels)} wheel styles in {wheel_ids} sizes), "
           f"U+{CP_START:X}..U+{alloc.next - 1:X}")
     return 0
 

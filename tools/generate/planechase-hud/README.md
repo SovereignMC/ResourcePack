@@ -6,18 +6,19 @@ and action bar text pinned to the bottom edge drawn upward).
 ## Run
 
 ```bash
-python3 tools/generate/planechase-hud/generate.py   # from the pack root; needs Python 3 and Pillow
+python3 tools/generate/planechase-hud/generate.py   # from the pack root; needs Python 3, Pillow and numpy
 ```
 
 Deterministic and idempotent. Writes `assets/planechase/textures/font/hud/` (`text.png`, `symbols.png`, their 2x `text_big.png` and `symbols_big.png`, and three rect sheets
-per rect height: `rect_<H>_n.png`, `rect_<H>_w.png`, `rect_<H>_s.png`; `craft_icons.png`, `craft_icons_small.png`; 54 PNGs) and
+per rect height: `rect_<H>_n.png`, `rect_<H>_w.png`, `rect_<H>_s.png`; `craft_icons.png`, `craft_icons_small.png`, `dial.png`, `hub.png`; 56 PNGs) and
 `assets/planechase/font/hud/y010.json`, `y074.json`, `y138.json`, `y202.json`, and removes stale `y*.json` / `u*.json` / textures there. Fonts
 are the same in every pack format, so no overlay is used. PlaneChase mirrors the contract below in
 `steer/hud/HudGlyphs.java`.
 
 ## Contract (shared with the plugin, never change a codepoint or size)
 
-Every font (`y` band font) has the same 55 providers (54 bitmap plus one space provider) and the same code points and advances; only the ascent differs.
+Every font (`y` band font) has the same 56 providers (55 bitmap plus one space provider) and the same code points and advances; only the ascent differs.
+The one exception is the dial: `y138` and `y202` have a 57th provider with the dial frames, `y010` and `y074` do not.
 
 | Class | Code points | Meaning | Advance |
 |---|---|---|---|
@@ -30,6 +31,15 @@ Every font (`y` band font) has the same 55 providers (54 bitmap plus one space p
 | Big symbols | U+E510..U+E51F | the same 16 symbols at 2x (height 16) | 18 |
 | Small craft icons | U+E780 + i, U+E780..U+E78F | Movecraft craft silhouettes, 16x16 cells (`craft_icons_small.png`, 256x16, height 16, scale 1), 2x2 max-alpha downscale of the big cell, alpha-1 width pin at column 15, row 15 | 17 |
 | Big craft icons | U+E790 + i, U+E790..U+E79F | the same silhouettes, 32x32 cells (`craft_icons.png`, 512x32, height 32, scale 1), alpha-1 width pin at column 31, row 31 | 33 |
+
+| Dial frames | U+E800 + v, v = 0..60 (U+E800..U+E83C) | rev dial at v/60 of full, `dial.png` (8 x 8 cells of 192x176 texels, height 88, drawn 96 x 88), full colour: send white | 97 |
+| Hub ring | U+E840 | white ring, radius 19.25 to 21, centred in 48 x 48 (`hub.png`, 96x96 cells, height 48); text colour tints it | 49 |
+| Hub disc | U+E841 | dark centre (`#0A0E16`), radius 19.5, same box; draw it before the ring, in white | 49 |
+
+Dial frames exist only in `planechase:hud/y138` and `y202` (`dial.FONT_ROWS`), where the plugin draws them (screen rows
+138..258; a plugin test asserts it); in `y010` and `y074` they are missing-glyph boxes. The hub glyphs are in all four
+fonts (the plugin draws them in `y202`). The dial and hub art is ported from PlaneChase `docs/design/car-hud.html` (`dial.py`). Their advances are pinned by an
+alpha-1 texel in each cell's bottom-right corner.
 
 Rect heights `hi` = index into 1,2,3,4,5,6,7,8,10,12,16,20,24,32,48,64; widths `wi` = index into 1,2,4,8,16,32,64,128
 (the glyph is W px wide and H px tall).
@@ -72,10 +82,11 @@ Rows (contract version 3, SovereignTinsel `HUD_PIN.md` v3):
 
 Every provider is loaded once per font file, so each one is paid 4 times here, twice over:
 
-- its image is decoded separately (native memory), so the sheets stay small: about 0.8 MiB decoded per font, 3.2 MiB for the four;
+- its image is decoded separately (native memory), so the sheets stay small: about 0.8 MiB decoded per font without the dial, 3.2 MiB for the four; the dial sheet adds
+  8.3 MiB per font, 16.5 MiB for the two that carry it;
 - it costs a fixed chunk of Java heap (its own code point map, about 20 KiB) whatever its size, and that counts against
   the player's `-Xmx`. One provider per rect glyph (388 per font, 96,678 in all) ran 2 GiB clients out of heap on join,
-  so the rects share providers: 55 per font (54 bitmap + the jump space provider), 220 in all.
+  so the rects share providers: 56 or 57 per font (with the jump space provider), 226 in all.
 
 `tools/verify/font_memory.py` enforces pack-wide budgets for both (decoded MiB and provider count).
 

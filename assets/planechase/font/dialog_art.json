@@ -1059,6 +1059,788 @@
         "󸎞󸎟",
         "󸎠󸎡"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_v6.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸎢",
+        "󸎣",
+        "󸎤",
+        "󸎥",
+        "󸎦",
+        "󸎧"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_v6.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸎨󸎩",
+        "󸎪󸎫",
+        "󸎬󸎭",
+        "󸎮󸎯",
+        "󸎰󸎱",
+        "󸎲󸎳",
+        "󸎴󸎵",
+        "󸎶󸎷",
+        "󸎸󸎹",
+        "󸎺󸎻",
+        "󸎼󸎽",
+        "󸎾󸎿"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_v8.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸏀",
+        "󸏁",
+        "󸏂",
+        "󸏃",
+        "󸏄",
+        "󸏅"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_v8.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸏆󸏇",
+        "󸏈󸏉",
+        "󸏊󸏋",
+        "󸏌󸏍",
+        "󸏎󸏏",
+        "󸏐󸏑",
+        "󸏒󸏓",
+        "󸏔󸏕",
+        "󸏖󸏗",
+        "󸏘󸏙",
+        "󸏚󸏛",
+        "󸏜󸏝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_v12.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸏞",
+        "󸏟",
+        "󸏠",
+        "󸏡",
+        "󸏢",
+        "󸏣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_v12.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸏤󸏥",
+        "󸏦󸏧",
+        "󸏨󸏩",
+        "󸏪󸏫",
+        "󸏬󸏭",
+        "󸏮󸏯",
+        "󸏰󸏱",
+        "󸏲󸏳",
+        "󸏴󸏵",
+        "󸏶󸏷",
+        "󸏸󸏹",
+        "󸏺󸏻"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_race_i4.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸏼",
+        "󸏽",
+        "󸏾",
+        "󸏿",
+        "󸐀",
+        "󸐁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_race_i4.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸐂󸐃",
+        "󸐄󸐅",
+        "󸐆󸐇",
+        "󸐈󸐉",
+        "󸐊󸐋",
+        "󸐌󸐍",
+        "󸐎󸐏",
+        "󸐐󸐑",
+        "󸐒󸐓",
+        "󸐔󸐕",
+        "󸐖󸐗",
+        "󸐘󸐙"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_race_v10.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸐚",
+        "󸐛",
+        "󸐜",
+        "󸐝",
+        "󸐞",
+        "󸐟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_race_v10.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸐠󸐡",
+        "󸐢󸐣",
+        "󸐤󸐥",
+        "󸐦󸐧",
+        "󸐨󸐩",
+        "󸐪󸐫",
+        "󸐬󸐭",
+        "󸐮󸐯",
+        "󸐰󸐱",
+        "󸐲󸐳",
+        "󸐴󸐵",
+        "󸐶󸐷"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_moto_single.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸐸",
+        "󸐹",
+        "󸐺",
+        "󸐻",
+        "󸐼",
+        "󸐽"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_moto_single.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸐾󸐿",
+        "󸑀󸑁",
+        "󸑂󸑃",
+        "󸑄󸑅",
+        "󸑆󸑇",
+        "󸑈󸑉",
+        "󸑊󸑋",
+        "󸑌󸑍",
+        "󸑎󸑏",
+        "󸑐󸑑",
+        "󸑒󸑓",
+        "󸑔󸑕"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_moto_v_twin.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸑖",
+        "󸑗",
+        "󸑘",
+        "󸑙",
+        "󸑚",
+        "󸑛"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_moto_v_twin.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸑜󸑝",
+        "󸑞󸑟",
+        "󸑠󸑡",
+        "󸑢󸑣",
+        "󸑤󸑥",
+        "󸑦󸑧",
+        "󸑨󸑩",
+        "󸑪󸑫",
+        "󸑬󸑭",
+        "󸑮󸑯",
+        "󸑰󸑱",
+        "󸑲󸑳"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_moto_parallel_twin.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸑴",
+        "󸑵",
+        "󸑶",
+        "󸑷",
+        "󸑸",
+        "󸑹"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_moto_parallel_twin.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸑺󸑻",
+        "󸑼󸑽",
+        "󸑾󸑿",
+        "󸒀󸒁",
+        "󸒂󸒃",
+        "󸒄󸒅",
+        "󸒆󸒇",
+        "󸒈󸒉",
+        "󸒊󸒋",
+        "󸒌󸒍",
+        "󸒎󸒏",
+        "󸒐󸒑"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_moto_inline_four.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸒒",
+        "󸒓",
+        "󸒔",
+        "󸒕",
+        "󸒖",
+        "󸒗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_moto_inline_four.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸒘󸒙",
+        "󸒚󸒛",
+        "󸒜󸒝",
+        "󸒞󸒟",
+        "󸒠󸒡",
+        "󸒢󸒣",
+        "󸒤󸒥",
+        "󸒦󸒧",
+        "󸒨󸒩",
+        "󸒪󸒫",
+        "󸒬󸒭",
+        "󸒮󸒯"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_moto_boxer_twin.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸒰",
+        "󸒱",
+        "󸒲",
+        "󸒳",
+        "󸒴",
+        "󸒵"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_moto_boxer_twin.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸒶󸒷",
+        "󸒸󸒹",
+        "󸒺󸒻",
+        "󸒼󸒽",
+        "󸒾󸒿",
+        "󸓀󸓁",
+        "󸓂󸓃",
+        "󸓄󸓅",
+        "󸓆󸓇",
+        "󸓈󸓉",
+        "󸓊󸓋",
+        "󸓌󸓍"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_compact.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸓎",
+        "󸓏",
+        "󸓐",
+        "󸓑",
+        "󸓒",
+        "󸓓"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_compact.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸓔󸓕",
+        "󸓖󸓗",
+        "󸓘󸓙",
+        "󸓚󸓛",
+        "󸓜󸓝",
+        "󸓞󸓟",
+        "󸓠󸓡",
+        "󸓢󸓣",
+        "󸓤󸓥",
+        "󸓦󸓧",
+        "󸓨󸓩",
+        "󸓪󸓫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_sport.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸓬",
+        "󸓭",
+        "󸓮",
+        "󸓯",
+        "󸓰",
+        "󸓱"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_sport.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸓲󸓳",
+        "󸓴󸓵",
+        "󸓶󸓷",
+        "󸓸󸓹",
+        "󸓺󸓻",
+        "󸓼󸓽",
+        "󸓾󸓿",
+        "󸔀󸔁",
+        "󸔂󸔃",
+        "󸔄󸔅",
+        "󸔆󸔇",
+        "󸔈󸔉"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_classic.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸔊",
+        "󸔋",
+        "󸔌",
+        "󸔍",
+        "󸔎",
+        "󸔏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_classic.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸔐󸔑",
+        "󸔒󸔓",
+        "󸔔󸔕",
+        "󸔖󸔗",
+        "󸔘󸔙",
+        "󸔚󸔛",
+        "󸔜󸔝",
+        "󸔞󸔟",
+        "󸔠󸔡",
+        "󸔢󸔣",
+        "󸔤󸔥",
+        "󸔦󸔧"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_racing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸔨",
+        "󸔩",
+        "󸔪",
+        "󸔫",
+        "󸔬",
+        "󸔭"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_racing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸔮󸔯",
+        "󸔰󸔱",
+        "󸔲󸔳",
+        "󸔴󸔵",
+        "󸔶󸔷",
+        "󸔸󸔹",
+        "󸔺󸔻",
+        "󸔼󸔽",
+        "󸔾󸔿",
+        "󸕀󸕁",
+        "󸕂󸕃",
+        "󸕄󸕅"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_offroad.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸕆",
+        "󸕇",
+        "󸕈",
+        "󸕉",
+        "󸕊",
+        "󸕋"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_offroad.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸕌󸕍",
+        "󸕎󸕏",
+        "󸕐󸕑",
+        "󸕒󸕓",
+        "󸕔󸕕",
+        "󸕖󸕗",
+        "󸕘󸕙",
+        "󸕚󸕛",
+        "󸕜󸕝",
+        "󸕞󸕟",
+        "󸕠󸕡",
+        "󸕢󸕣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_truck.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸕤",
+        "󸕥",
+        "󸕦",
+        "󸕧",
+        "󸕨",
+        "󸕩"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_truck.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸕪󸕫",
+        "󸕬󸕭",
+        "󸕮󸕯",
+        "󸕰󸕱",
+        "󸕲󸕳",
+        "󸕴󸕵",
+        "󸕶󸕷",
+        "󸕸󸕹",
+        "󸕺󸕻",
+        "󸕼󸕽",
+        "󸕾󸕿",
+        "󸖀󸖁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_truck_dual.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸖂",
+        "󸖃",
+        "󸖄",
+        "󸖅",
+        "󸖆",
+        "󸖇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_truck_dual.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸖈󸖉",
+        "󸖊󸖋",
+        "󸖌󸖍",
+        "󸖎󸖏",
+        "󸖐󸖑",
+        "󸖒󸖓",
+        "󸖔󸖕",
+        "󸖖󸖗",
+        "󸖘󸖙",
+        "󸖚󸖛",
+        "󸖜󸖝",
+        "󸖞󸖟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_military.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸖠",
+        "󸖡",
+        "󸖢",
+        "󸖣",
+        "󸖤",
+        "󸖥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_military.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸖦󸖧",
+        "󸖨󸖩",
+        "󸖪󸖫",
+        "󸖬󸖭",
+        "󸖮󸖯",
+        "󸖰󸖱",
+        "󸖲󸖳",
+        "󸖴󸖵",
+        "󸖶󸖷",
+        "󸖸󸖹",
+        "󸖺󸖻",
+        "󸖼󸖽"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_tractor.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸖾",
+        "󸖿",
+        "󸗀",
+        "󸗁",
+        "󸗂",
+        "󸗃"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_tractor.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸗄󸗅",
+        "󸗆󸗇",
+        "󸗈󸗉",
+        "󸗊󸗋",
+        "󸗌󸗍",
+        "󸗎󸗏",
+        "󸗐󸗑",
+        "󸗒󸗓",
+        "󸗔󸗕",
+        "󸗖󸗗",
+        "󸗘󸗙",
+        "󸗚󸗛"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_monster.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸗜",
+        "󸗝",
+        "󸗞",
+        "󸗟",
+        "󸗠",
+        "󸗡"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_monster.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸗢󸗣",
+        "󸗤󸗥",
+        "󸗦󸗧",
+        "󸗨󸗩",
+        "󸗪󸗫",
+        "󸗬󸗭",
+        "󸗮󸗯",
+        "󸗰󸗱",
+        "󸗲󸗳",
+        "󸗴󸗵",
+        "󸗶󸗷",
+        "󸗸󸗹"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_moto_sport.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸗺",
+        "󸗻",
+        "󸗼",
+        "󸗽",
+        "󸗾",
+        "󸗿"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_moto_sport.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸘀󸘁",
+        "󸘂󸘃",
+        "󸘄󸘅",
+        "󸘆󸘇",
+        "󸘈󸘉",
+        "󸘊󸘋",
+        "󸘌󸘍",
+        "󸘎󸘏",
+        "󸘐󸘑",
+        "󸘒󸘓",
+        "󸘔󸘕",
+        "󸘖󸘗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_moto_classic.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸘘",
+        "󸘙",
+        "󸘚",
+        "󸘛",
+        "󸘜",
+        "󸘝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_moto_classic.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸘞󸘟",
+        "󸘠󸘡",
+        "󸘢󸘣",
+        "󸘤󸘥",
+        "󸘦󸘧",
+        "󸘨󸘩",
+        "󸘪󸘫",
+        "󸘬󸘭",
+        "󸘮󸘯",
+        "󸘰󸘱",
+        "󸘲󸘳",
+        "󸘴󸘵"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_moto_cross.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸘶",
+        "󸘷",
+        "󸘸",
+        "󸘹",
+        "󸘺",
+        "󸘻"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_moto_cross.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸘼󸘽",
+        "󸘾󸘿",
+        "󸙀󸙁",
+        "󸙂󸙃",
+        "󸙄󸙅",
+        "󸙆󸙇",
+        "󸙈󸙉",
+        "󸙊󸙋",
+        "󸙌󸙍",
+        "󸙎󸙏",
+        "󸙐󸙑",
+        "󸙒󸙓"
+      ]
     }
   ]
 }
