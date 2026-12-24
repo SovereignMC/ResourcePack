@@ -157,11 +157,11 @@ rods:
   - {id: terrotrapper, name: "Terrotrapper"}
   - {id: cusk_purger, name: "Cusk Purger"}
   - {id: abaias_spite, name: "Abaia's Spite"}
-  # Fishing stall rods (ArgentumRevamped economy shop): no art of their own yet, they reuse the t1 model.
-  - {id: training_rod, name: "Training Rod", source: tools/art/fishing/argentum_rod_t1.bbmodel}
-  - {id: lucky_rod, name: "Lucky Rod", source: tools/art/fishing/argentum_rod_t1.bbmodel}
-  - {id: fortune_rod, name: "Fortune Rod", source: tools/art/fishing/argentum_rod_t1.bbmodel}
-  - {id: midas_rod, name: "Midas Rod", source: tools/art/fishing/argentum_rod_t1.bbmodel}
-  # Questline signature rods (ArgentumRevamped fishing.quests chapter rewards): no art of their own yet, they reuse the t1 model.
-  - {id: stormcaller_rod, name: "Stormcaller Rod", source: tools/art/fishing/argentum_rod_t1.bbmodel}
-  - {id: tidecaller_rod, name: "Tidecaller Rod", source: tools/art/fishing/argentum_rod_t1.bbmodel}
+  # Fishing stall rods (ArgentumRevamped economy shop): own models derived from the t1 rig (palette + themed parts).
+  - {id: training_rod, name: "Training Rod"}
+  - {id: lucky_rod, name: "Lucky Rod"}
+  - {id: fortune_rod, name: "Fortune Rod"}
+  - {id: midas_rod, name: "Midas Rod"}
+  # Questline signature rods (ArgentumRevamped fishing.quests chapter rewards): own models derived from the t1 rig (palette + themed parts).
+  - {id: stormcaller_rod, name: "Stormcaller Rod"}
+  - {id: tidecaller_rod, name: "Tidecaller Rod"}
