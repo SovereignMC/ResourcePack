@@ -18,3 +18,5 @@ Creative Commons Attribution (changed: cut, pitched, filtered, levelled, mixed):
 Public domain (CC0 1.0): 77Pacer, Borgory, GryffDavid, Jacco18, JetSmith88, KieranKeegan, Mozfoo, NHMWretched, Nox_Sound, OBXJohn, Qvantor, SamsterBirdies, Sclolex, Spencer_Eisenhauer, TheRandomSoundByte2637, audible-edge, bruno.auzet, christerljung, cognito%20perceptu, craigsmith, derjuli, goose278, kyles, lauderson, lorefold, magnuswaker, mwchristian95, qubodup, richwise, squareal, underscore_001, xkeril.
 
 The engine rpm grains (vehicle/{car,truck,moto}/rpm_*) and gear shift sounds (vehicle/*/shift_*) are cut from the recordings credited above, as already shipped in this pack; changed further: cut, pitched, time-stretched, filtered, levelled, mixed. No new recordings.
+
+The rev limiter sounds (vehicle/{car,truck,moto}/limiter_*) are made only from the top rpm grains above; changed further: overlapped, pitch and level varied. No new recordings.
