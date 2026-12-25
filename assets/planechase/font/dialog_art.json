@@ -1232,6 +1232,142 @@
     },
     {
       "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_hyper_w16.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸙔",
+        "󸙕",
+        "󸙖",
+        "󸙗",
+        "󸙘",
+        "󸙙"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_hyper_w16.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸙚󸙛",
+        "󸙜󸙝",
+        "󸙞󸙟",
+        "󸙠󸙡",
+        "󸙢󸙣",
+        "󸙤󸙥",
+        "󸙦󸙧",
+        "󸙨󸙩",
+        "󸙪󸙫",
+        "󸙬󸙭",
+        "󸙮󸙯",
+        "󸙰󸙱"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_super_v12.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸙲",
+        "󸙳",
+        "󸙴",
+        "󸙵",
+        "󸙶",
+        "󸙷"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_super_v12.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸙸󸙹",
+        "󸙺󸙻",
+        "󸙼󸙽",
+        "󸙾󸙿",
+        "󸚀󸚁",
+        "󸚂󸚃",
+        "󸚄󸚅",
+        "󸚆󸚇",
+        "󸚈󸚉",
+        "󸚊󸚋",
+        "󸚌󸚍",
+        "󸚎󸚏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_flat_plane_v8.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸚐",
+        "󸚑",
+        "󸚒",
+        "󸚓",
+        "󸚔",
+        "󸚕"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_flat_plane_v8.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸚖󸚗",
+        "󸚘󸚙",
+        "󸚚󸚛",
+        "󸚜󸚝",
+        "󸚞󸚟",
+        "󸚠󸚡",
+        "󸚢󸚣",
+        "󸚤󸚥",
+        "󸚦󸚧",
+        "󸚨󸚩",
+        "󸚪󸚫",
+        "󸚬󸚭"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/engine_super_v10.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸚮",
+        "󸚯",
+        "󸚰",
+        "󸚱",
+        "󸚲",
+        "󸚳"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/engine_super_v10.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸚴󸚵",
+        "󸚶󸚷",
+        "󸚸󸚹",
+        "󸚺󸚻",
+        "󸚼󸚽",
+        "󸚾󸚿",
+        "󸛀󸛁",
+        "󸛂󸛃",
+        "󸛄󸛅",
+        "󸛆󸛇",
+        "󸛈󸛉",
+        "󸛊󸛋"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "planechase:font/dialog/thumb/engine_moto_single.png",
       "height": 9,
       "ascent": 7,
@@ -1534,6 +1670,142 @@
         "󸕀󸕁",
         "󸕂󸕃",
         "󸕄󸕅"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_hyper_y.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸛌",
+        "󸛍",
+        "󸛎",
+        "󸛏",
+        "󸛐",
+        "󸛑"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_hyper_y.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸛒󸛓",
+        "󸛔󸛕",
+        "󸛖󸛗",
+        "󸛘󸛙",
+        "󸛚󸛛",
+        "󸛜󸛝",
+        "󸛞󸛟",
+        "󸛠󸛡",
+        "󸛢󸛣",
+        "󸛤󸛥",
+        "󸛦󸛧",
+        "󸛨󸛩"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_turbine.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸛪",
+        "󸛫",
+        "󸛬",
+        "󸛭",
+        "󸛮",
+        "󸛯"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_turbine.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸛰󸛱",
+        "󸛲󸛳",
+        "󸛴󸛵",
+        "󸛶󸛷",
+        "󸛸󸛹",
+        "󸛺󸛻",
+        "󸛼󸛽",
+        "󸛾󸛿",
+        "󸜀󸜁",
+        "󸜂󸜃",
+        "󸜄󸜅",
+        "󸜆󸜇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_deep_dish.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸜈",
+        "󸜉",
+        "󸜊",
+        "󸜋",
+        "󸜌",
+        "󸜍"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_deep_dish.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸜎󸜏",
+        "󸜐󸜑",
+        "󸜒󸜓",
+        "󸜔󸜕",
+        "󸜖󸜗",
+        "󸜘󸜙",
+        "󸜚󸜛",
+        "󸜜󸜝",
+        "󸜞󸜟",
+        "󸜠󸜡",
+        "󸜢󸜣",
+        "󸜤󸜥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_star.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸜦",
+        "󸜧",
+        "󸜨",
+        "󸜩",
+        "󸜪",
+        "󸜫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_star.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸜬󸜭",
+        "󸜮󸜯",
+        "󸜰󸜱",
+        "󸜲󸜳",
+        "󸜴󸜵",
+        "󸜶󸜷",
+        "󸜸󸜹",
+        "󸜺󸜻",
+        "󸜼󸜽",
+        "󸜾󸜿",
+        "󸝀󸝁",
+        "󸝂󸝃"
       ]
     },
     {
