@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "generatedAt": "2026-12-24T00:18:08Z",
+  "generatedAt": "2026-12-25T13:40:15Z",
   "source": "https://wiki-content.sovereignmc.net/pages.json",
   "images": {
     "/wiki/documentation/chest-shops/shop-browser.png": {
@@ -5047,6 +5047,306 @@
             "󲋯󲋰󲋱",
             "󲋲󲋳󲋴",
             "󲋵󲋶󲋷"
+          ]
+        }
+      }
+    },
+    "/wiki/nations/guides/questline-rods/cartographer-rod.png": {
+      "sha1": "231303e283358cbef8bb7ea92538b5b75373a0a1",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 95,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴷯󴷰󴷱󴷲",
+            "󴷳󴷴󴷵󴷶",
+            "󴷷󴷸󴷹󴷺",
+            "󴷻󴷼󴷽󴷾",
+            "󴷿󴸀󴸁󴸂",
+            "󴸃󴸄󴸅󴸆",
+            "󴸇󴸈󴸉󴸊",
+            "󴸋󴸌󴸍󴸎",
+            "󴸏󴸐󴸑󴸒",
+            "󴸓󴸔󴸕󴸖",
+            "󴸗󴸘󴸙󴸚"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 66,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴸛󴸜󴸝",
+            "󴸞󴸟󴸠",
+            "󴸡󴸢󴸣",
+            "󴸤󴸥󴸦",
+            "󴸧󴸨󴸩",
+            "󴸪󴸫󴸬",
+            "󴸭󴸮󴸯",
+            "󴸰󴸱󴸲"
+          ]
+        }
+      }
+    },
+    "/wiki/nations/guides/questline-rods/harpooner-rod.png": {
+      "sha1": "fbf285fe7ef40ddb76982bfd8806cf14ad93e26f",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 90,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴽲󴽳󴽴󴽵",
+            "󴽶󴽷󴽸󴽹",
+            "󴽺󴽻󴽼󴽽",
+            "󴽾󴽿󴾀󴾁",
+            "󴾂󴾃󴾄󴾅",
+            "󴾆󴾇󴾈󴾉",
+            "󴾊󴾋󴾌󴾍",
+            "󴾎󴾏󴾐󴾑",
+            "󴾒󴾓󴾔󴾕",
+            "󴾖󴾗󴾘󴾙"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 63,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴾚󴾛󴾜",
+            "󴾝󴾞󴾟",
+            "󴾠󴾡󴾢",
+            "󴾣󴾤󴾥",
+            "󴾦󴾧󴾨",
+            "󴾩󴾪󴾫",
+            "󴾬󴾭󴾮"
+          ]
+        }
+      }
+    },
+    "/wiki/nations/guides/questline-rods/lanternlight-rod.png": {
+      "sha1": "ee863050faf1889509eb7e03f548bb5b36d4200a",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 88,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴼵󴼶󴼷󴼸",
+            "󴼹󴼺󴼻󴼼",
+            "󴼽󴼾󴼿󴽀",
+            "󴽁󴽂󴽃󴽄",
+            "󴽅󴽆󴽇󴽈",
+            "󴽉󴽊󴽋󴽌",
+            "󴽍󴽎󴽏󴽐",
+            "󴽑󴽒󴽓󴽔",
+            "󴽕󴽖󴽗󴽘",
+            "󴽙󴽚󴽛󴽜"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 61,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴽝󴽞󴽟",
+            "󴽠󴽡󴽢",
+            "󴽣󴽤󴽥",
+            "󴽦󴽧󴽨",
+            "󴽩󴽪󴽫",
+            "󴽬󴽭󴽮",
+            "󴽯󴽰󴽱"
+          ]
+        }
+      }
+    },
+    "/wiki/nations/guides/questline-rods/leviathan-rod.png": {
+      "sha1": "91c6a8f5913b41f9002a7283c599cc66a90a5bc3",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 97,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴹷󴹸󴹹󴹺",
+            "󴹻󴹼󴹽󴹾",
+            "󴹿󴺀󴺁󴺂",
+            "󴺃󴺄󴺅󴺆",
+            "󴺇󴺈󴺉󴺊",
+            "󴺋󴺌󴺍󴺎",
+            "󴺏󴺐󴺑󴺒",
+            "󴺓󴺔󴺕󴺖",
+            "󴺗󴺘󴺙󴺚",
+            "󴺛󴺜󴺝󴺞",
+            "󴺟󴺠󴺡󴺢"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 68,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴺣󴺤󴺥",
+            "󴺦󴺧󴺨",
+            "󴺩󴺪󴺫",
+            "󴺬󴺭󴺮",
+            "󴺯󴺰󴺱",
+            "󴺲󴺳󴺴",
+            "󴺵󴺶󴺷",
+            "󴺸󴺹󴺺"
+          ]
+        }
+      }
+    },
+    "/wiki/nations/guides/questline-rods/old-salt-rod.png": {
+      "sha1": "a3044745e757e93a7186b365244e3b6b62f28723",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 87,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴻸󴻹󴻺󴻻",
+            "󴻼󴻽󴻾󴻿",
+            "󴼀󴼁󴼂󴼃",
+            "󴼄󴼅󴼆󴼇",
+            "󴼈󴼉󴼊󴼋",
+            "󴼌󴼍󴼎󴼏",
+            "󴼐󴼑󴼒󴼓",
+            "󴼔󴼕󴼖󴼗",
+            "󴼘󴼙󴼚󴼛",
+            "󴼜󴼝󴼞󴼟"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 61,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴼠󴼡󴼢",
+            "󴼣󴼤󴼥",
+            "󴼦󴼧󴼨",
+            "󴼩󴼪󴼫",
+            "󴼬󴼭󴼮",
+            "󴼯󴼰󴼱",
+            "󴼲󴼳󴼴"
+          ]
+        }
+      }
+    },
+    "/wiki/nations/guides/questline-rods/stormcaller-rod.png": {
+      "sha1": "81091c37a499116155df1486e4bed0aefbc6587d",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 91,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴸳󴸴󴸵󴸶",
+            "󴸷󴸸󴸹󴸺",
+            "󴸻󴸼󴸽󴸾",
+            "󴸿󴹀󴹁󴹂",
+            "󴹃󴹄󴹅󴹆",
+            "󴹇󴹈󴹉󴹊",
+            "󴹋󴹌󴹍󴹎",
+            "󴹏󴹐󴹑󴹒",
+            "󴹓󴹔󴹕󴹖",
+            "󴹗󴹘󴹙󴹚",
+            "󴹛󴹜󴹝󴹞"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 64,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴹟󴹠󴹡",
+            "󴹢󴹣󴹤",
+            "󴹥󴹦󴹧",
+            "󴹨󴹩󴹪",
+            "󴹫󴹬󴹭",
+            "󴹮󴹯󴹰",
+            "󴹱󴹲󴹳",
+            "󴹴󴹵󴹶"
+          ]
+        }
+      }
+    },
+    "/wiki/nations/guides/questline-rods/tidecaller-rod.png": {
+      "sha1": "979734a980da8a325eff7f4659c2f00e77b84ac7",
+      "variants": {
+        "wide": {
+          "font": "sovereignwiki:images",
+          "width": 424,
+          "height": 86,
+          "advance": 425,
+          "chunks": 4,
+          "chunkGap": -1,
+          "rows": [
+            "󴺻󴺼󴺽󴺾",
+            "󴺿󴻀󴻁󴻂",
+            "󴻃󴻄󴻅󴻆",
+            "󴻇󴻈󴻉󴻊",
+            "󴻋󴻌󴻍󴻎",
+            "󴻏󴻐󴻑󴻒",
+            "󴻓󴻔󴻕󴻖",
+            "󴻗󴻘󴻙󴻚",
+            "󴻛󴻜󴻝󴻞",
+            "󴻟󴻠󴻡󴻢"
+          ]
+        },
+        "narrow": {
+          "font": "sovereignwiki:images",
+          "width": 297,
+          "height": 60,
+          "advance": 298,
+          "chunks": 3,
+          "chunkGap": -1,
+          "rows": [
+            "󴻣󴻤󴻥",
+            "󴻦󴻧󴻨",
+            "󴻩󴻪󴻫",
+            "󴻬󴻭󴻮",
+            "󴻯󴻰󴻱",
+            "󴻲󴻳󴻴",
+            "󴻵󴻶󴻷"
           ]
         }
       }
@@ -10883,6 +11183,11 @@
     "M3 9h13l2-1.5h3v5h-3L16 11H3V9ZM6 11v4a3 3 0 1 0 6 0v-4M7 15h.01": {
       "font": "sovereignwiki:icons",
       "char": "􀀨",
+      "advance": 9
+    },
+    "M4 20 18 5M18 5v8a2 2 0 1 0 2 2M8 16a2 2 0 1 0 2 2": {
+      "font": "sovereignwiki:icons",
+      "char": "􀀭",
       "advance": 9
     },
     "M4 20h16M6 20v-4h12v4M8 16v-4a4 4 0 0 1 8 0v4M12 8V5M12 5h9": {

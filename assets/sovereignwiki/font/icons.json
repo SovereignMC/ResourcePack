@@ -236,6 +236,15 @@
     },
     {
       "type": "bitmap",
+      "file": "sovereignwiki:font/wiki/icon/11e567377449.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "􀀭"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "sovereignwiki:font/wiki/icon/0daeced10ed4.png",
       "height": 8,
       "ascent": 7,
