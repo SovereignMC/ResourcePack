@@ -18,7 +18,7 @@ are the same in every pack format, so no overlay is used. PlaneChase mirrors the
 ## Contract (shared with the plugin, never change a codepoint or size)
 
 Every font (`y` band font) has the same 56 providers (55 bitmap plus one space provider) and the same code points and advances; only the ascent differs.
-The one exception is the dial: `y138` and `y202` have a 57th provider with the dial frames, `y010` and `y074` do not.
+All four also have a 57th provider with the dial frames (`dial.FONT_ROWS`).
 
 | Class | Code points | Meaning | Advance |
 |---|---|---|---|
@@ -36,9 +36,9 @@ The one exception is the dial: `y138` and `y202` have a 57th provider with the d
 | Hub ring | U+E840 | white ring, radius 19.25 to 21, centred in 48 x 48 (`hub.png`, 96x96 cells, height 48); text colour tints it | 49 |
 | Hub disc | U+E841 | dark centre (`#0A0E16`), radius 19.5, same box; draw it before the ring, in white | 49 |
 
-Dial frames exist only in `planechase:hud/y138` and `y202` (`dial.FONT_ROWS`), where the plugin draws them (screen rows
-138..258; a plugin test asserts it); in `y010` and `y074` they are missing-glyph boxes. The hub glyphs are in all four
-fonts (the plugin draws them in `y202`). The dial and hub art is ported from PlaneChase `docs/design/car-hud.html` (`dial.py`). Their advances are pinned by an
+Dial frames exist in all four row fonts (`dial.FONT_ROWS`): the plugin draws them in `y074`, or in `y010` with a design
+cannon, and servers with an older plugin draw them in `y138` and `y202`. The hub glyphs are also in all four fonts. The
+dial and hub art is ported from PlaneChase `docs/design/car-hud.html` (`dial.py`). Their advances are pinned by an
 alpha-1 texel in each cell's bottom-right corner.
 
 Rect heights `hi` = index into 1,2,3,4,5,6,7,8,10,12,16,20,24,32,48,64; widths `wi` = index into 1,2,4,8,16,32,64,128
@@ -83,10 +83,10 @@ Rows (contract version 3, SovereignTinsel `HUD_PIN.md` v3):
 Every provider is loaded once per font file, so each one is paid 4 times here, twice over:
 
 - its image is decoded separately (native memory), so the sheets stay small: about 0.8 MiB decoded per font without the dial, 3.2 MiB for the four; the dial sheet adds
-  8.3 MiB per font, 16.5 MiB for the two that carry it;
+  8.3 MiB per font, 33 MiB for the four;
 - it costs a fixed chunk of Java heap (its own code point map, about 20 KiB) whatever its size, and that counts against
   the player's `-Xmx`. One provider per rect glyph (388 per font, 96,678 in all) ran 2 GiB clients out of heap on join,
-  so the rects share providers: 56 or 57 per font (with the jump space provider), 226 in all.
+  so the rects share providers: 57 per font (with the jump space provider), 228 in all.
 
 `tools/verify/font_memory.py` enforces pack-wide budgets for both (decoded MiB and provider count).
 

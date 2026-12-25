@@ -6,15 +6,16 @@ without its transparent bottom rows), 2x2 samples per texel. The hub is a white 
 and a dark disc, each 48 x 48 layout px in a 96 x 96 cell. Every cell pins its advance with an alpha-1 texel in
 its bottom-right corner. Needs numpy.
 
-Font rule: the dial frames are only in the row fonts of FONT_ROWS (y138 and y202), where the plugin draws them (its
-test asserts this), because the client decodes the sheet once per font file. The small hub is in all four fonts.
+Font rule: the dial frames are in all four row fonts (FONT_ROWS), like the small hub. The plugin draws them in y074,
+or in y010 with a design cannon; servers with an older plugin draw them in y138 and y202. The client decodes the sheet
+once per font file.
 """
 import numpy as np
 from PIL import Image
 
 DIAL_BASE, HUB_RING, HUB_DISC = 0xE800, 0xE840, 0xE841
 STEPS = 60
-FONT_ROWS = (138, 202)
+FONT_ROWS = (10, 74, 138, 202)
 SCALE = 2
 SUB = 2
 WIDTH, HEIGHT, HUB = 96, 88, 48

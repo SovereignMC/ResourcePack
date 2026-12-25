@@ -51,6 +51,7 @@
 {"type":"bitmap","file":"planechase:font/hud/rect_64_s.png","ascent":-64,"height":64,"chars":["\ue5fc\ue5fd\ue5fe\ue5ff"]},
 {"type":"bitmap","file":"planechase:font/hud/craft_icons.png","ascent":-64,"height":32,"chars":["\ue790\ue791\ue792\ue793\ue794\ue795\ue796\ue797\ue798\ue799\ue79a\ue79b\ue79c\ue79d\ue79e\ue79f"]},
 {"type":"bitmap","file":"planechase:font/hud/craft_icons_small.png","ascent":-64,"height":16,"chars":["\ue780\ue781\ue782\ue783\ue784\ue785\ue786\ue787\ue788\ue789\ue78a\ue78b\ue78c\ue78d\ue78e\ue78f"]},
+{"type":"bitmap","file":"planechase:font/hud/dial.png","ascent":-64,"height":88,"chars":["\ue800\ue801\ue802\ue803\ue804\ue805\ue806\ue807","\ue808\ue809\ue80a\ue80b\ue80c\ue80d\ue80e\ue80f","\ue810\ue811\ue812\ue813\ue814\ue815\ue816\ue817","\ue818\ue819\ue81a\ue81b\ue81c\ue81d\ue81e\ue81f","\ue820\ue821\ue822\ue823\ue824\ue825\ue826\ue827","\ue828\ue829\ue82a\ue82b\ue82c\ue82d\ue82e\ue82f","\ue830\ue831\ue832\ue833\ue834\ue835\ue836\ue837","\ue838\ue839\ue83a\ue83b\ue83c\u0000\u0000\u0000"]},
 {"type":"bitmap","file":"planechase:font/hud/hub.png","ascent":-64,"height":48,"chars":["\ue840\ue841"]},
 {"type":"bitmap","file":"planechase:font/hud/symbols.png","ascent":-64,"height":8,"chars":["\ue500\ue501\ue502\ue503\ue504\ue505\ue506\ue507\ue508\ue509\ue50a\ue50b\ue50c\ue50d\ue50e\ue50f"]},
 {"type":"bitmap","file":"planechase:font/hud/symbols_big.png","ascent":-64,"height":16,"chars":["\ue510\ue511\ue512\ue513\ue514\ue515\ue516\ue517\ue518\ue519\ue51a\ue51b\ue51c\ue51d\ue51e\ue51f"]},
