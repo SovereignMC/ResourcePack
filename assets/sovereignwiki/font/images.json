@@ -8061,26 +8061,6 @@
     },
     {
       "type": "bitmap",
-      "file": "sovereignwiki:font/wiki/img/e5eeaef7ae0e_wide.png",
-      "height": 9,
-      "ascent": 7,
-      "chars": [
-        "󴴠",
-        "󴴡"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "sovereignwiki:font/wiki/img/e5eeaef7ae0e_narrow.png",
-      "height": 9,
-      "ascent": 7,
-      "chars": [
-        "󴴢",
-        "󴴣"
-      ]
-    },
-    {
-      "type": "bitmap",
       "file": "sovereignwiki:font/wiki/img/e6fc4ab6bf6b_wide.png",
       "height": 9,
       "ascent": 7,

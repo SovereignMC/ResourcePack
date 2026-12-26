@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "generatedAt": "2026-12-25T13:40:15Z",
+  "generatedAt": "2026-12-26T21:46:07Z",
   "source": "https://wiki-content.sovereignmc.net/pages.json",
   "images": {
     "/wiki/documentation/chest-shops/shop-browser.png": {
@@ -8359,35 +8359,6 @@
             "󱝌󱝍󱝎",
             "󱝏󱝐󱝑",
             "󱝒󱝓󱝔"
-          ]
-        }
-      }
-    },
-    "/wiki/towny-structures/sigils/sigil-crucible.png": {
-      "sha1": "e5eeaef7ae0ec14247bfb5beb114f1218e7a5cf7",
-      "variants": {
-        "wide": {
-          "font": "sovereignwiki:images",
-          "width": 16,
-          "height": 16,
-          "advance": 17,
-          "chunks": 1,
-          "chunkGap": -1,
-          "rows": [
-            "󴴠",
-            "󴴡"
-          ]
-        },
-        "narrow": {
-          "font": "sovereignwiki:images",
-          "width": 16,
-          "height": 16,
-          "advance": 17,
-          "chunks": 1,
-          "chunkGap": -1,
-          "rows": [
-            "󴴢",
-            "󴴣"
           ]
         }
       }
