@@ -1368,172 +1368,546 @@
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/thumb/engine_moto_single.png",
+      "file": "planechase:font/dialog/thumb/engine_moto_ducati_1299.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸐸",
-        "󸐹",
-        "󸐺",
-        "󸐻",
-        "󸐼",
-        "󸐽"
+        "󸝄",
+        "󸝅",
+        "󸝆",
+        "󸝇",
+        "󸝈",
+        "󸝉"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/large/engine_moto_single.png",
+      "file": "planechase:font/dialog/large/engine_moto_ducati_1299.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸐾󸐿",
-        "󸑀󸑁",
-        "󸑂󸑃",
-        "󸑄󸑅",
-        "󸑆󸑇",
-        "󸑈󸑉",
-        "󸑊󸑋",
-        "󸑌󸑍",
-        "󸑎󸑏",
-        "󸑐󸑑",
-        "󸑒󸑓",
-        "󸑔󸑕"
+        "󸝊󸝋",
+        "󸝌󸝍",
+        "󸝎󸝏",
+        "󸝐󸝑",
+        "󸝒󸝓",
+        "󸝔󸝕",
+        "󸝖󸝗",
+        "󸝘󸝙",
+        "󸝚󸝛",
+        "󸝜󸝝",
+        "󸝞󸝟",
+        "󸝠󸝡"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/thumb/engine_moto_v_twin.png",
+      "file": "planechase:font/dialog/thumb/engine_moto_yamaha_r1.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸑖",
-        "󸑗",
-        "󸑘",
-        "󸑙",
-        "󸑚",
-        "󸑛"
+        "󸝢",
+        "󸝣",
+        "󸝤",
+        "󸝥",
+        "󸝦",
+        "󸝧"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/large/engine_moto_v_twin.png",
+      "file": "planechase:font/dialog/large/engine_moto_yamaha_r1.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸑜󸑝",
-        "󸑞󸑟",
-        "󸑠󸑡",
-        "󸑢󸑣",
-        "󸑤󸑥",
-        "󸑦󸑧",
-        "󸑨󸑩",
-        "󸑪󸑫",
-        "󸑬󸑭",
-        "󸑮󸑯",
-        "󸑰󸑱",
-        "󸑲󸑳"
+        "󸝨󸝩",
+        "󸝪󸝫",
+        "󸝬󸝭",
+        "󸝮󸝯",
+        "󸝰󸝱",
+        "󸝲󸝳",
+        "󸝴󸝵",
+        "󸝶󸝷",
+        "󸝸󸝹",
+        "󸝺󸝻",
+        "󸝼󸝽",
+        "󸝾󸝿"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/thumb/engine_moto_parallel_twin.png",
+      "file": "planechase:font/dialog/thumb/engine_moto_bmw_s1000rr.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸑴",
-        "󸑵",
-        "󸑶",
-        "󸑷",
-        "󸑸",
-        "󸑹"
+        "󸞀",
+        "󸞁",
+        "󸞂",
+        "󸞃",
+        "󸞄",
+        "󸞅"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/large/engine_moto_parallel_twin.png",
+      "file": "planechase:font/dialog/large/engine_moto_bmw_s1000rr.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸑺󸑻",
-        "󸑼󸑽",
-        "󸑾󸑿",
-        "󸒀󸒁",
-        "󸒂󸒃",
-        "󸒄󸒅",
-        "󸒆󸒇",
-        "󸒈󸒉",
-        "󸒊󸒋",
-        "󸒌󸒍",
-        "󸒎󸒏",
-        "󸒐󸒑"
+        "󸞆󸞇",
+        "󸞈󸞉",
+        "󸞊󸞋",
+        "󸞌󸞍",
+        "󸞎󸞏",
+        "󸞐󸞑",
+        "󸞒󸞓",
+        "󸞔󸞕",
+        "󸞖󸞗",
+        "󸞘󸞙",
+        "󸞚󸞛",
+        "󸞜󸞝"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/thumb/engine_moto_inline_four.png",
+      "file": "planechase:font/dialog/thumb/engine_moto_ducati_v4.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸒒",
-        "󸒓",
-        "󸒔",
-        "󸒕",
-        "󸒖",
-        "󸒗"
+        "󸞞",
+        "󸞟",
+        "󸞠",
+        "󸞡",
+        "󸞢",
+        "󸞣"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/large/engine_moto_inline_four.png",
+      "file": "planechase:font/dialog/large/engine_moto_ducati_v4.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸒘󸒙",
-        "󸒚󸒛",
-        "󸒜󸒝",
-        "󸒞󸒟",
-        "󸒠󸒡",
-        "󸒢󸒣",
-        "󸒤󸒥",
-        "󸒦󸒧",
-        "󸒨󸒩",
-        "󸒪󸒫",
-        "󸒬󸒭",
-        "󸒮󸒯"
+        "󸞤󸞥",
+        "󸞦󸞧",
+        "󸞨󸞩",
+        "󸞪󸞫",
+        "󸞬󸞭",
+        "󸞮󸞯",
+        "󸞰󸞱",
+        "󸞲󸞳",
+        "󸞴󸞵",
+        "󸞶󸞷",
+        "󸞸󸞹",
+        "󸞺󸞻"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/thumb/engine_moto_boxer_twin.png",
+      "file": "planechase:font/dialog/thumb/engine_moto_kawasaki_h2.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸒰",
-        "󸒱",
-        "󸒲",
-        "󸒳",
-        "󸒴",
-        "󸒵"
+        "󸞼",
+        "󸞽",
+        "󸞾",
+        "󸞿",
+        "󸟀",
+        "󸟁"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/large/engine_moto_boxer_twin.png",
+      "file": "planechase:font/dialog/large/engine_moto_kawasaki_h2.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸒶󸒷",
-        "󸒸󸒹",
-        "󸒺󸒻",
-        "󸒼󸒽",
-        "󸒾󸒿",
-        "󸓀󸓁",
-        "󸓂󸓃",
-        "󸓄󸓅",
-        "󸓆󸓇",
-        "󸓈󸓉",
-        "󸓊󸓋",
-        "󸓌󸓍"
+        "󸟂󸟃",
+        "󸟄󸟅",
+        "󸟆󸟇",
+        "󸟈󸟉",
+        "󸟊󸟋",
+        "󸟌󸟍",
+        "󸟎󸟏",
+        "󸟐󸟑",
+        "󸟒󸟓",
+        "󸟔󸟕",
+        "󸟖󸟗",
+        "󸟘󸟙"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_moto_akrapovic_evolution.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸡒",
+        "󸡓",
+        "󸡔",
+        "󸡕",
+        "󸡖",
+        "󸡗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_moto_akrapovic_evolution.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸡘󸡙",
+        "󸡚󸡛",
+        "󸡜󸡝",
+        "󸡞󸡟",
+        "󸡠󸡡",
+        "󸡢󸡣",
+        "󸡤󸡥",
+        "󸡦󸡧",
+        "󸡨󸡩",
+        "󸡪󸡫",
+        "󸡬󸡭",
+        "󸡮󸡯"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_moto_termignoni_4_uscite.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸡰",
+        "󸡱",
+        "󸡲",
+        "󸡳",
+        "󸡴",
+        "󸡵"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_moto_termignoni_4_uscite.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸡶󸡷",
+        "󸡸󸡹",
+        "󸡺󸡻",
+        "󸡼󸡽",
+        "󸡾󸡿",
+        "󸢀󸢁",
+        "󸢂󸢃",
+        "󸢄󸢅",
+        "󸢆󸢇",
+        "󸢈󸢉",
+        "󸢊󸢋",
+        "󸢌󸢍"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_moto_termignoni_force.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸢎",
+        "󸢏",
+        "󸢐",
+        "󸢑",
+        "󸢒",
+        "󸢓"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_moto_termignoni_force.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸢔󸢕",
+        "󸢖󸢗",
+        "󸢘󸢙",
+        "󸢚󸢛",
+        "󸢜󸢝",
+        "󸢞󸢟",
+        "󸢠󸢡",
+        "󸢢󸢣",
+        "󸢤󸢥",
+        "󸢦󸢧",
+        "󸢨󸢩",
+        "󸢪󸢫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_moto_yoshimura_at2.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸢬",
+        "󸢭",
+        "󸢮",
+        "󸢯",
+        "󸢰",
+        "󸢱"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_moto_yoshimura_at2.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸢲󸢳",
+        "󸢴󸢵",
+        "󸢶󸢷",
+        "󸢸󸢹",
+        "󸢺󸢻",
+        "󸢼󸢽",
+        "󸢾󸢿",
+        "󸣀󸣁",
+        "󸣂󸣃",
+        "󸣄󸣅",
+        "󸣆󸣇",
+        "󸣈󸣉"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_moto_kawasaki_h2.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸣊",
+        "󸣋",
+        "󸣌",
+        "󸣍",
+        "󸣎",
+        "󸣏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_moto_kawasaki_h2.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸣐󸣑",
+        "󸣒󸣓",
+        "󸣔󸣕",
+        "󸣖󸣗",
+        "󸣘󸣙",
+        "󸣚󸣛",
+        "󸣜󸣝",
+        "󸣞󸣟",
+        "󸣠󸣡",
+        "󸣢󸣣",
+        "󸣤󸣥",
+        "󸣦󸣧"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_akrapovic_slip_on.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸣨",
+        "󸣩",
+        "󸣪",
+        "󸣫",
+        "󸣬",
+        "󸣭"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_akrapovic_slip_on.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸣮󸣯",
+        "󸣰󸣱",
+        "󸣲󸣳",
+        "󸣴󸣵",
+        "󸣶󸣷",
+        "󸣸󸣹",
+        "󸣺󸣻",
+        "󸣼󸣽",
+        "󸣾󸣿",
+        "󸤀󸤁",
+        "󸤂󸤃",
+        "󸤄󸤅"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_capristo.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸤆",
+        "󸤇",
+        "󸤈",
+        "󸤉",
+        "󸤊",
+        "󸤋"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_capristo.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸤌󸤍",
+        "󸤎󸤏",
+        "󸤐󸤑",
+        "󸤒󸤓",
+        "󸤔󸤕",
+        "󸤖󸤗",
+        "󸤘󸤙",
+        "󸤚󸤛",
+        "󸤜󸤝",
+        "󸤞󸤟",
+        "󸤠󸤡",
+        "󸤢󸤣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_novitec.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸤤",
+        "󸤥",
+        "󸤦",
+        "󸤧",
+        "󸤨",
+        "󸤩"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_novitec.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸤪󸤫",
+        "󸤬󸤭",
+        "󸤮󸤯",
+        "󸤰󸤱",
+        "󸤲󸤳",
+        "󸤴󸤵",
+        "󸤶󸤷",
+        "󸤸󸤹",
+        "󸤺󸤻",
+        "󸤼󸤽",
+        "󸤾󸤿",
+        "󸥀󸥁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_gintani.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸥂",
+        "󸥃",
+        "󸥄",
+        "󸥅",
+        "󸥆",
+        "󸥇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_gintani.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸥈󸥉",
+        "󸥊󸥋",
+        "󸥌󸥍",
+        "󸥎󸥏",
+        "󸥐󸥑",
+        "󸥒󸥓",
+        "󸥔󸥕",
+        "󸥖󸥗",
+        "󸥘󸥙",
+        "󸥚󸥛",
+        "󸥜󸥝",
+        "󸥞󸥟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_truck_peterbilt_389.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸥠",
+        "󸥡",
+        "󸥢",
+        "󸥣",
+        "󸥤",
+        "󸥥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_truck_peterbilt_389.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸥦󸥧",
+        "󸥨󸥩",
+        "󸥪󸥫",
+        "󸥬󸥭",
+        "󸥮󸥯",
+        "󸥰󸥱",
+        "󸥲󸥳",
+        "󸥴󸥵",
+        "󸥶󸥷",
+        "󸥸󸥹",
+        "󸥺󸥻",
+        "󸥼󸥽"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/exhaust_truck_kenworth_w900.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸥾",
+        "󸥿",
+        "󸦀",
+        "󸦁",
+        "󸦂",
+        "󸦃"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/exhaust_truck_kenworth_w900.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸦄󸦅",
+        "󸦆󸦇",
+        "󸦈󸦉",
+        "󸦊󸦋",
+        "󸦌󸦍",
+        "󸦎󸦏",
+        "󸦐󸦑",
+        "󸦒󸦓",
+        "󸦔󸦕",
+        "󸦖󸦗",
+        "󸦘󸦙",
+        "󸦚󸦛"
       ]
     },
     {
@@ -2014,104 +2388,138 @@
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/thumb/wheel_moto_sport.png",
+      "file": "planechase:font/dialog/thumb/wheel_moto_m7rs_genesi.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸗺",
-        "󸗻",
-        "󸗼",
-        "󸗽",
-        "󸗾",
-        "󸗿"
+        "󸟸",
+        "󸟹",
+        "󸟺",
+        "󸟻",
+        "󸟼",
+        "󸟽"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/large/wheel_moto_sport.png",
+      "file": "planechase:font/dialog/large/wheel_moto_m7rs_genesi.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸘀󸘁",
-        "󸘂󸘃",
-        "󸘄󸘅",
-        "󸘆󸘇",
-        "󸘈󸘉",
-        "󸘊󸘋",
-        "󸘌󸘍",
-        "󸘎󸘏",
-        "󸘐󸘑",
-        "󸘒󸘓",
-        "󸘔󸘕",
-        "󸘖󸘗"
+        "󸟾󸟿",
+        "󸠀󸠁",
+        "󸠂󸠃",
+        "󸠄󸠅",
+        "󸠆󸠇",
+        "󸠈󸠉",
+        "󸠊󸠋",
+        "󸠌󸠍",
+        "󸠎󸠏",
+        "󸠐󸠑",
+        "󸠒󸠓",
+        "󸠔󸠕"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/thumb/wheel_moto_classic.png",
+      "file": "planechase:font/dialog/thumb/wheel_moto_rapid_tek.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸘘",
-        "󸘙",
-        "󸘚",
-        "󸘛",
-        "󸘜",
-        "󸘝"
+        "󸠖",
+        "󸠗",
+        "󸠘",
+        "󸠙",
+        "󸠚",
+        "󸠛"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/large/wheel_moto_classic.png",
+      "file": "planechase:font/dialog/large/wheel_moto_rapid_tek.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸘞󸘟",
-        "󸘠󸘡",
-        "󸘢󸘣",
-        "󸘤󸘥",
-        "󸘦󸘧",
-        "󸘨󸘩",
-        "󸘪󸘫",
-        "󸘬󸘭",
-        "󸘮󸘯",
-        "󸘰󸘱",
-        "󸘲󸘳",
-        "󸘴󸘵"
+        "󸠜󸠝",
+        "󸠞󸠟",
+        "󸠠󸠡",
+        "󸠢󸠣",
+        "󸠤󸠥",
+        "󸠦󸠧",
+        "󸠨󸠩",
+        "󸠪󸠫",
+        "󸠬󸠭",
+        "󸠮󸠯",
+        "󸠰󸠱",
+        "󸠲󸠳"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/thumb/wheel_moto_cross.png",
+      "file": "planechase:font/dialog/thumb/wheel_moto_cattiva.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸘶",
-        "󸘷",
-        "󸘸",
-        "󸘹",
-        "󸘺",
-        "󸘻"
+        "󸠴",
+        "󸠵",
+        "󸠶",
+        "󸠷",
+        "󸠸",
+        "󸠹"
       ]
     },
     {
       "type": "bitmap",
-      "file": "planechase:font/dialog/large/wheel_moto_cross.png",
+      "file": "planechase:font/dialog/large/wheel_moto_cattiva.png",
       "height": 9,
       "ascent": 7,
       "chars": [
-        "󸘼󸘽",
-        "󸘾󸘿",
-        "󸙀󸙁",
-        "󸙂󸙃",
-        "󸙄󸙅",
-        "󸙆󸙇",
-        "󸙈󸙉",
-        "󸙊󸙋",
-        "󸙌󸙍",
-        "󸙎󸙏",
-        "󸙐󸙑",
-        "󸙒󸙓"
+        "󸠺󸠻",
+        "󸠼󸠽",
+        "󸠾󸠿",
+        "󸡀󸡁",
+        "󸡂󸡃",
+        "󸡄󸡅",
+        "󸡆󸡇",
+        "󸡈󸡉",
+        "󸡊󸡋",
+        "󸡌󸡍",
+        "󸡎󸡏",
+        "󸡐󸡑"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/wheel_aircraft.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸟚",
+        "󸟛",
+        "󸟜",
+        "󸟝",
+        "󸟞",
+        "󸟟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/wheel_aircraft.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸟠󸟡",
+        "󸟢󸟣",
+        "󸟤󸟥",
+        "󸟦󸟧",
+        "󸟨󸟩",
+        "󸟪󸟫",
+        "󸟬󸟭",
+        "󸟮󸟯",
+        "󸟰󸟱",
+        "󸟲󸟳",
+        "󸟴󸟵",
+        "󸟶󸟷"
       ]
     }
   ]
