@@ -164,6 +164,61 @@
       "catch"
     ]
   },
+  "cartographer_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
   "celestial_rod": {
     "animations": {
       "bite": {
@@ -659,7 +714,172 @@
       "catch"
     ]
   },
+  "harpooner_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
   "krampuss_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "lanternlight_rod": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "leviathan_rod": {
     "animations": {
       "bite": {
         "frames": 11,
@@ -990,6 +1210,61 @@
     ]
   },
   "north_pole": {
+    "animations": {
+      "bite": {
+        "frames": 11,
+        "length": 0.5,
+        "loop": false,
+        "slot": 4
+      },
+      "cast": {
+        "frames": 19,
+        "length": 0.9,
+        "loop": false,
+        "slot": 3
+      },
+      "catch": {
+        "frames": 17,
+        "length": 0.8,
+        "loop": false,
+        "slot": 6
+      },
+      "equip": {
+        "frames": 9,
+        "length": 0.4,
+        "loop": false,
+        "slot": 0
+      },
+      "idle": {
+        "frames": 40,
+        "length": 2.0,
+        "loop": true,
+        "slot": 2
+      },
+      "reel": {
+        "frames": 20,
+        "length": 1.0,
+        "loop": true,
+        "slot": 5
+      },
+      "unequip": {
+        "frames": 7,
+        "length": 0.3,
+        "loop": false,
+        "slot": 1
+      }
+    },
+    "slots": [
+      "equip",
+      "unequip",
+      "idle",
+      "cast",
+      "bite",
+      "reel",
+      "catch"
+    ]
+  },
+  "old_salt_rod": {
     "animations": {
       "bite": {
         "frames": 11,

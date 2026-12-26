@@ -25,6 +25,24 @@ bake:
   hip_pitch: -4.0              # added to the idle pitch of the root bone, degrees (- = tip lower)
   viewmodel_scale: 0.78        # uniform scale of the rod about the grip (arms are not scaled)
   arm_reach_warn: 11.0         # warn when a hand target is further than this from its shoulder
+  # Quad reduction: small t1 details left out of every baked rod (the bbmodels keep them): guides 2
+  # and 4 with their wraps, the wrap of guide 6, the hook keeper, the reel foot plate, the spool
+  # core, the butt cap end and the fore grip ring. A cube stays anyway when removing it would
+  # leave another part floating; a rod entry can list `keep_cubes`. The handle bands stay: they
+  # are right in front of the camera in first person.
+  drop_cubes:
+    - guide_2_stem
+    - guide_2_ring
+    - wrap_2
+    - guide_4_stem
+    - guide_4_ring
+    - wrap_4
+    - wrap_6
+    - hook_keeper
+    - reel_foot_plate
+    - reel_spool
+    - butt_cap_end
+    - seat_ring_cork
 
 output:
   namespace: argentum
@@ -165,3 +183,8 @@ rods:
   # Questline signature rods (ArgentumRevamped fishing.quests chapter rewards): own models derived from the t1 rig (palette + themed parts).
   - {id: stormcaller_rod, name: "Stormcaller Rod"}
   - {id: tidecaller_rod, name: "Tidecaller Rod"}
+  - {id: lanternlight_rod, name: "Lanternlight Rod"}
+  - {id: cartographer_rod, name: "Cartographer Rod", item_model_scale: 0.8}
+  - {id: old_salt_rod, name: "Old Salt Rod"}
+  - {id: harpooner_rod, name: "Harpooner Rod", item_model_scale: 0.8}
+  - {id: leviathan_rod, name: "Leviathan Rod", item_model_scale: 0.8}

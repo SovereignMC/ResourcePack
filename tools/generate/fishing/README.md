@@ -104,6 +104,24 @@ fishing rods 180 degrees, its legacy item positions rotate and scale them) used 
 rod viewmodel ~1.5 blocks to the right. The shader now detects a hand pose no vanilla swing explains
 and pins the viewmodel to its baked rest pose instead (no bob or equip dip on such clients).
 
+Quad reduction (`rod_bake.py`, bake time only; the bbmodels keep every cube, the textures do not
+depend on it and skin arm quads are never touched):
+
+- Hidden faces: a face covered entirely by the union of the other opaque cubes (contained or in
+  flush contact, rotations and inflate included) is dropped, and so are elements left without
+  faces. In the viewmodel only cubes of the same bone cover each other, because bones move against
+  each other; the item model never animates, so any of its cubes may cover a face there
+  (`bake.cull_item_across_bones`, default true). `bake.cull_hidden_faces: false` turns culling off.
+  `bake.cull_sliver_px` (default 0) also drops faces whose uncovered parts are all narrower than
+  that many model px, which can leave hairline cracks.
+- Dropped details: `bake.drop_cubes` in `rods.yml` names small shared t1 cubes to leave out. A cube
+  stays anyway when removing it would leave another cube without a touching path to the grip (so
+  the spool core and the butt cap end remain on most rods). A rod entry can keep more with
+  `keep_cubes: [name, ...]`. Compare renders before adding names; cubes near the camera, such as
+  the handle bands, change the first-person look noticeably.
+
+Cubes are not merged: each face has its own painted bevel, so a merge would change the look.
+
 Known limit: the client draws the fishing line from the vanilla hand position, not from the
 baked rod tip. Check the line in 1.21.8 and 26.x before modelling more rods.
 

@@ -40,7 +40,17 @@ sys.path.insert(0, str(HERE.parent / "guns"))
 
 import gunlib  # noqa: E402
 import viewmodel_bake  # noqa: E402
-from gunlib import GunModel, Material, MATERIALS, v_add, v_sub  # noqa: E402
+from gunlib import (GunModel, Material, MATERIALS, Xf, m_t, m_vec, v_add, v_cross,  # noqa: E402
+                    v_norm, v_sub)
+
+# Quad reduction defaults; the `bake:` keys of the same names in lower case override them.
+CULL_HIDDEN_FACES = True
+CULL_SLIVER_PX = 0.0      # also drop a face whose uncovered pieces are all narrower than this (px)
+CULL_ITEM_ACROSS_BONES = True   # the item model is static, so any of its cubes may cover a face
+DROP_CUBES = ()           # names of detail cubes left out of the bake; a rod's `keep_cubes` wins
+ANCHOR_CUBE = "handle_cork"
+TOUCH_PX = 0.02
+CULL_PROBE_PX = 1e-3      # a face is covered when the plane this far outside it is inside solids
 
 
 # ----------------------------------------------------------------------------- bbmodel
@@ -272,6 +282,178 @@ def build(rod, cfg):
     return m
 
 
+# ----------------------------------------------------------------------------- cull
+
+def _clip(poly, a, b, c):
+    """The part of the 2D polygon with a*x + b*y <= c."""
+    out = []
+    for i, p in enumerate(poly):
+        q = poly[(i + 1) % len(poly)]
+        dp, dq = a * p[0] + b * p[1] - c, a * q[0] + b * q[1] - c
+        if dp <= 0:
+            out.append(p)
+        if dp * dq < 0:
+            k = dp / (dp - dq)
+            out.append((p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k))
+    return out
+
+
+def _subtract(poly, half_planes):
+    """Convex pieces of the polygon outside the convex region bounded by the half planes."""
+    out = []
+    for a, b, c in half_planes:
+        piece = _clip(poly, -a, -b, -c)
+        if len(piece) >= 3:
+            out.append(piece)
+        poly = _clip(poly, a, b, c)
+        if len(poly) < 3:
+            break
+    return out
+
+
+def _width(poly):
+    """Smallest width of a convex polygon."""
+    best = None
+    for i, p in enumerate(poly):
+        q = poly[(i + 1) % len(poly)]
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        n = math.hypot(dx, dy)
+        if n > 1e-9:
+            w = max(abs((r[0] - p[0]) * dy - (r[1] - p[1]) * dx) / n for r in poly)
+            best = w if best is None else min(best, w)
+    return best or 0.0
+
+
+def _covered(quad, solids, sliver):
+    """True if the face (corners counter-clockwise from outside) is inside the union of solids."""
+    a0, e1, e3 = quad[0], v_sub(quad[1], quad[0]), v_sub(quad[3], quad[0])
+    len1, len3 = math.hypot(*e1), math.hypot(*e3)
+    if len1 < 1e-9 or len3 < 1e-9:
+        return True
+    u, w, n = v_norm(e1), v_norm(e3), v_norm(v_cross(e1, e3))
+    base = tuple(a0[i] + n[i] * CULL_PROBE_PX for i in range(3))
+    polys = [[(0.0, 0.0), (len1, 0.0), (len1, len3), (0.0, len3)]]
+    flo = [min(p[i] for p in quad) - CULL_PROBE_PX for i in range(3)]
+    fhi = [max(p[i] for p in quad) + CULL_PROBE_PX for i in range(3)]
+    for inv, t, lo, hi, blo, bhi in solids:
+        if any(blo[i] > fhi[i] or bhi[i] < flo[i] for i in range(3)):
+            continue
+        q, du, dw = m_vec(inv, v_sub(base, t)), m_vec(inv, u), m_vec(inv, w)
+        half_planes = []
+        for k in range(3):
+            half_planes.append((du[k], dw[k], hi[k] + 1e-6 - q[k]))
+            half_planes.append((-du[k], -dw[k], q[k] - lo[k] + 1e-6))
+        polys = [piece for poly in polys for piece in _subtract(poly, half_planes)]
+        if not polys:
+            return True
+    return all(_width(poly) < sliver for poly in polys)
+
+
+def _reachable(start, touching, skip):
+    seen, todo = {start}, [start]
+    while todo:
+        for j in touching[todo.pop()]:
+            if j not in seen and j not in skip:
+                seen.add(j)
+                todo.append(j)
+    return seen
+
+
+def dropped_cubes(m: GunModel, names, keep):
+    """Ids of the rod cubes to leave out: those named in `names` and not in `keep`, minus any whose
+    removal would leave another cube without a touching path to the grip."""
+    cubes = [c for c in m.cubes if c.group.is_under(m.gun) and c.material not in ("skin", "flash")]
+    drop = {i for i, c in enumerate(cubes) if c.name in names and c.name not in keep}
+    anchor = next((i for i, c in enumerate(cubes) if c.name == ANCHOR_CUBE), None)
+    if not drop or anchor is None:
+        return set()
+    bounds = []
+    for c in cubes:
+        xf = Xf.pivot(c.origin, c.rotation)
+        pts = [xf.apply(p) for p in c.corners()]
+        bounds.append(([min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]))
+    touching = [[j for j, (lo2, hi2) in enumerate(bounds) if j != i
+                 and all(lo[k] <= hi2[k] + TOUCH_PX and lo2[k] <= hi[k] + TOUCH_PX for k in range(3))]
+                for i, (lo, hi) in enumerate(bounds)]
+    attached = _reachable(anchor, touching, set())
+    while True:
+        lost = attached - drop - _reachable(anchor, touching, drop)
+        back = {j for i in lost for j in touching[i] if j in drop}
+        if not back:
+            return {id(cubes[i]) for i in drop}
+        drop -= back
+
+
+def hidden_faces(boxes, sliver=0.0):
+    """Per box the set of faces that can never be seen. boxes: [(bone, Xf, lo, hi, faces, opaque)].
+    Only opaque boxes with the same bone key cover a face."""
+    solids, corners = {}, []
+    for bone, xf, lo, hi, _faces, opaque in boxes:
+        pts = [xf.apply((x, y, z)) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+        corners.append(pts)
+        solid = None
+        if opaque:
+            solid = (m_t(xf.r), xf.t, lo, hi, [min(p[i] for p in pts) for i in range(3)],
+                     [max(p[i] for p in pts) for i in range(3)])
+        solids.setdefault(bone, []).append(solid)
+    out, seen = [], {}
+    for (bone, _xf, _lo, _hi, faces, _opaque), pts in zip(boxes, corners):
+        own = seen.get(bone, 0)
+        seen[bone] = own + 1
+        others = [s for i, s in enumerate(solids[bone]) if s is not None and i != own]
+        out.append({f for f in faces
+                    if _covered([pts[i] for i in viewmodel_bake.CCW[f]], others, sliver)})
+    return out
+
+
+def _opaque(m: GunModel, c):
+    return (MATERIALS[c.material].kind != "emissive" and not c.faces_off
+            and all(m.texture.crop(rect).getchannel("A").getextrema()[0] == 255 for rect in c.uv.values()))
+
+
+def cull_item_model(m: GunModel, item_model, dropped, cull, across_bones, sliver):
+    """Remove dropped cubes, hidden faces and elements without faces from the item model, judged on
+    the emitted geometry (item model rotations are snapped, so it differs from the viewmodel's).
+    The model was built from every cube, so its centring and display transforms are unaffected."""
+    cubes = [c for c in m.cubes if c.item_model and c.group.is_under(m.gun) and c.material != "flash"
+             and not any(g.hidden for g in c.group.path())]
+    boxes = []
+    for c, el in zip(cubes, item_model["elements"], strict=True):
+        r = el.get("rotation")
+        rot, origin = [0.0, 0.0, 0.0], (0.0, 0.0, 0.0)
+        if r:
+            rot["xyz".index(r["axis"])] = r["angle"]
+            origin = tuple(r["origin"])
+        boxes.append(("" if across_bones else c.group.name, Xf.pivot(origin, tuple(rot)),
+                      tuple(el["from"]), tuple(el["to"]), () if id(c) in dropped else tuple(el["faces"]),
+                      id(c) not in dropped and _opaque(m, c)))
+    gone_faces = hidden_faces(boxes, sliver) if cull else [set()] * len(boxes)
+    for c, el, gone in zip(cubes, item_model["elements"], gone_faces):
+        el["faces"] = {} if id(c) in dropped else {f: v for f, v in el["faces"].items() if f not in gone}
+    item_model["elements"] = [el for el in item_model["elements"] if el["faces"]]
+
+
+def cull_viewmodel(m: GunModel, dropped, cull, sliver):
+    """Remove the uv rect of every dropped or hidden rod face (the baker then emits no quad) and
+    turn the face off for the previews; returns the original uv dicts for restoring. Faces are
+    only hidden by cubes of the same bone, since bones move against each other. Arm cubes are
+    untouched."""
+    cubes = [c for c in m.cubes if c.material not in ("skin", "flash")]
+    boxes = []
+    for c in cubes:
+        pts = c.corners()
+        boxes.append((c.group.name, Xf.pivot(c.origin, c.rotation), pts[0], pts[7],
+                      () if id(c) in dropped else tuple(c.uv), id(c) not in dropped and _opaque(m, c)))
+    saved = [(c, c.uv) for c in cubes]
+    gone_faces = hidden_faces(boxes, sliver) if cull else [set()] * len(boxes)
+    for c, gone in zip(cubes, gone_faces):
+        if id(c) in dropped:
+            gone = set(c.uv)
+        c.faces_off = tuple(gone)
+        c.uv = {f: v for f, v in c.uv.items() if f not in gone}
+    return saved
+
+
 # ----------------------------------------------------------------------------- write
 
 def write(rod, m: GunModel, cfg, pack: Path, previews: bool):
@@ -330,6 +512,13 @@ def write(rod, m: GunModel, cfg, pack: Path, previews: bool):
         for d in item_model["display"].values():
             if "scale" in d:
                 d["scale"] = [round(v / k, 4) for v in d["scale"]]
+    cull = bool(bake.get("cull_hidden_faces", CULL_HIDDEN_FACES))
+    sliver = float(bake.get("cull_sliver_px", CULL_SLIVER_PX))
+    item_quads = sum(len(el["faces"]) for el in item_model["elements"])
+    dropped = dropped_cubes(m, set(bake.get("drop_cubes", DROP_CUBES)), set(rod.get("keep_cubes") or ()))
+    cull_item_model(m, item_model, dropped, cull,
+                    bool(bake.get("cull_item_across_bones", CULL_ITEM_ACROSS_BONES)), sliver * k)
+    print(f"[{rid}] item model: {item_quads} -> {sum(len(el['faces']) for el in item_model['elements'])} quads")
     item_model["credit"] = "SovereignMC tools/generate/fishing/rod_bake.py"
     item_model["textures"] = {"0": item_tex_id, "particle": item_tex_id}
     item_mdl = res("models", out["item_model_dir"], ".json")
@@ -337,11 +526,16 @@ def write(rod, m: GunModel, cfg, pack: Path, previews: bool):
     item_mdl.write_text(json.dumps(item_model, indent=1) + "\n")
 
     vm_id = f"{ns}:{out['viewmodel_model_dir']}/{rid}"
-    info = viewmodel_bake.bake(
-        m, pack, rid, animations=slots,
-        texture_id=f"{ns}:{out['viewmodel_texture_dir']}/{rid}", particle_id=item_tex_id,
-        texture_path=res("textures", out["viewmodel_texture_dir"], ".png"),
-        model_path=res("models", out["viewmodel_model_dir"], ".json"), contracts=False)
+    uvs = cull_viewmodel(m, dropped, cull, sliver)
+    try:
+        info = viewmodel_bake.bake(
+            m, pack, rid, animations=slots,
+            texture_id=f"{ns}:{out['viewmodel_texture_dir']}/{rid}", particle_id=item_tex_id,
+            texture_path=res("textures", out["viewmodel_texture_dir"], ".png"),
+            model_path=res("models", out["viewmodel_model_dir"], ".json"), contracts=False)
+    finally:
+        for c, uv in uvs:
+            c.uv = uv
     for (name, n, loop) in [(s, *info["table"][i][1:]) for i, s in enumerate(slots)]:
         if n > int(bake["max_frames"]):
             raise SystemExit(f"{rid}/{name}: {n} frames > max_frames {bake['max_frames']}")
