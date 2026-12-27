@@ -1912,6 +1912,686 @@
     },
     {
       "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_kawasaki_h2_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸦜",
+        "󸦝",
+        "󸦞",
+        "󸦟",
+        "󸦠",
+        "󸦡"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_kawasaki_h2_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸦢󸦣",
+        "󸦤󸦥",
+        "󸦦󸦧",
+        "󸦨󸦩",
+        "󸦪󸦫",
+        "󸦬󸦭",
+        "󸦮󸦯",
+        "󸦰󸦱",
+        "󸦲󸦳",
+        "󸦴󸦵",
+        "󸦶󸦷",
+        "󸦸󸦹"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_kawasaki_h2_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸦺",
+        "󸦻",
+        "󸦼",
+        "󸦽",
+        "󸦾",
+        "󸦿"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_kawasaki_h2_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸧀󸧁",
+        "󸧂󸧃",
+        "󸧄󸧅",
+        "󸧆󸧇",
+        "󸧈󸧉",
+        "󸧊󸧋",
+        "󸧌󸧍",
+        "󸧎󸧏",
+        "󸧐󸧑",
+        "󸧒󸧓",
+        "󸧔󸧕",
+        "󸧖󸧗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_kawasaki_h2_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸧘",
+        "󸧙",
+        "󸧚",
+        "󸧛",
+        "󸧜",
+        "󸧝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_kawasaki_h2_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸧞󸧟",
+        "󸧠󸧡",
+        "󸧢󸧣",
+        "󸧤󸧥",
+        "󸧦󸧧",
+        "󸧨󸧩",
+        "󸧪󸧫",
+        "󸧬󸧭",
+        "󸧮󸧯",
+        "󸧰󸧱",
+        "󸧲󸧳",
+        "󸧴󸧵"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_kawasaki_h2_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸧶",
+        "󸧷",
+        "󸧸",
+        "󸧹",
+        "󸧺",
+        "󸧻"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_kawasaki_h2_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸧼󸧽",
+        "󸧾󸧿",
+        "󸨀󸨁",
+        "󸨂󸨃",
+        "󸨄󸨅",
+        "󸨆󸨇",
+        "󸨈󸨉",
+        "󸨊󸨋",
+        "󸨌󸨍",
+        "󸨎󸨏",
+        "󸨐󸨑",
+        "󸨒󸨓"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_ducati_1299_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸨔",
+        "󸨕",
+        "󸨖",
+        "󸨗",
+        "󸨘",
+        "󸨙"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_ducati_1299_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸨚󸨛",
+        "󸨜󸨝",
+        "󸨞󸨟",
+        "󸨠󸨡",
+        "󸨢󸨣",
+        "󸨤󸨥",
+        "󸨦󸨧",
+        "󸨨󸨩",
+        "󸨪󸨫",
+        "󸨬󸨭",
+        "󸨮󸨯",
+        "󸨰󸨱"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_ducati_1299_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸨲",
+        "󸨳",
+        "󸨴",
+        "󸨵",
+        "󸨶",
+        "󸨷"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_ducati_1299_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸨸󸨹",
+        "󸨺󸨻",
+        "󸨼󸨽",
+        "󸨾󸨿",
+        "󸩀󸩁",
+        "󸩂󸩃",
+        "󸩄󸩅",
+        "󸩆󸩇",
+        "󸩈󸩉",
+        "󸩊󸩋",
+        "󸩌󸩍",
+        "󸩎󸩏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_ducati_1299_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸩐",
+        "󸩑",
+        "󸩒",
+        "󸩓",
+        "󸩔",
+        "󸩕"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_ducati_1299_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸩖󸩗",
+        "󸩘󸩙",
+        "󸩚󸩛",
+        "󸩜󸩝",
+        "󸩞󸩟",
+        "󸩠󸩡",
+        "󸩢󸩣",
+        "󸩤󸩥",
+        "󸩦󸩧",
+        "󸩨󸩩",
+        "󸩪󸩫",
+        "󸩬󸩭"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_ducati_1299_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸩮",
+        "󸩯",
+        "󸩰",
+        "󸩱",
+        "󸩲",
+        "󸩳"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_ducati_1299_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸩴󸩵",
+        "󸩶󸩷",
+        "󸩸󸩹",
+        "󸩺󸩻",
+        "󸩼󸩽",
+        "󸩾󸩿",
+        "󸪀󸪁",
+        "󸪂󸪃",
+        "󸪄󸪅",
+        "󸪆󸪇",
+        "󸪈󸪉",
+        "󸪊󸪋"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_yamaha_r1_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸪌",
+        "󸪍",
+        "󸪎",
+        "󸪏",
+        "󸪐",
+        "󸪑"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_yamaha_r1_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸪒󸪓",
+        "󸪔󸪕",
+        "󸪖󸪗",
+        "󸪘󸪙",
+        "󸪚󸪛",
+        "󸪜󸪝",
+        "󸪞󸪟",
+        "󸪠󸪡",
+        "󸪢󸪣",
+        "󸪤󸪥",
+        "󸪦󸪧",
+        "󸪨󸪩"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_yamaha_r1_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸪪",
+        "󸪫",
+        "󸪬",
+        "󸪭",
+        "󸪮",
+        "󸪯"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_yamaha_r1_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸪰󸪱",
+        "󸪲󸪳",
+        "󸪴󸪵",
+        "󸪶󸪷",
+        "󸪸󸪹",
+        "󸪺󸪻",
+        "󸪼󸪽",
+        "󸪾󸪿",
+        "󸫀󸫁",
+        "󸫂󸫃",
+        "󸫄󸫅",
+        "󸫆󸫇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_yamaha_r1_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸫈",
+        "󸫉",
+        "󸫊",
+        "󸫋",
+        "󸫌",
+        "󸫍"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_yamaha_r1_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸫎󸫏",
+        "󸫐󸫑",
+        "󸫒󸫓",
+        "󸫔󸫕",
+        "󸫖󸫗",
+        "󸫘󸫙",
+        "󸫚󸫛",
+        "󸫜󸫝",
+        "󸫞󸫟",
+        "󸫠󸫡",
+        "󸫢󸫣",
+        "󸫤󸫥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_yamaha_r1_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸫦",
+        "󸫧",
+        "󸫨",
+        "󸫩",
+        "󸫪",
+        "󸫫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_yamaha_r1_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸫬󸫭",
+        "󸫮󸫯",
+        "󸫰󸫱",
+        "󸫲󸫳",
+        "󸫴󸫵",
+        "󸫶󸫷",
+        "󸫸󸫹",
+        "󸫺󸫻",
+        "󸫼󸫽",
+        "󸫾󸫿",
+        "󸬀󸬁",
+        "󸬂󸬃"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_bmw_s1000rr_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸬄",
+        "󸬅",
+        "󸬆",
+        "󸬇",
+        "󸬈",
+        "󸬉"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_bmw_s1000rr_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸬊󸬋",
+        "󸬌󸬍",
+        "󸬎󸬏",
+        "󸬐󸬑",
+        "󸬒󸬓",
+        "󸬔󸬕",
+        "󸬖󸬗",
+        "󸬘󸬙",
+        "󸬚󸬛",
+        "󸬜󸬝",
+        "󸬞󸬟",
+        "󸬠󸬡"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_bmw_s1000rr_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸬢",
+        "󸬣",
+        "󸬤",
+        "󸬥",
+        "󸬦",
+        "󸬧"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_bmw_s1000rr_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸬨󸬩",
+        "󸬪󸬫",
+        "󸬬󸬭",
+        "󸬮󸬯",
+        "󸬰󸬱",
+        "󸬲󸬳",
+        "󸬴󸬵",
+        "󸬶󸬷",
+        "󸬸󸬹",
+        "󸬺󸬻",
+        "󸬼󸬽",
+        "󸬾󸬿"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_bmw_s1000rr_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸭀",
+        "󸭁",
+        "󸭂",
+        "󸭃",
+        "󸭄",
+        "󸭅"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_bmw_s1000rr_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸭆󸭇",
+        "󸭈󸭉",
+        "󸭊󸭋",
+        "󸭌󸭍",
+        "󸭎󸭏",
+        "󸭐󸭑",
+        "󸭒󸭓",
+        "󸭔󸭕",
+        "󸭖󸭗",
+        "󸭘󸭙",
+        "󸭚󸭛",
+        "󸭜󸭝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_bmw_s1000rr_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸭞",
+        "󸭟",
+        "󸭠",
+        "󸭡",
+        "󸭢",
+        "󸭣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_bmw_s1000rr_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸭤󸭥",
+        "󸭦󸭧",
+        "󸭨󸭩",
+        "󸭪󸭫",
+        "󸭬󸭭",
+        "󸭮󸭯",
+        "󸭰󸭱",
+        "󸭲󸭳",
+        "󸭴󸭵",
+        "󸭶󸭷",
+        "󸭸󸭹",
+        "󸭺󸭻"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_ducati_v4_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸭼",
+        "󸭽",
+        "󸭾",
+        "󸭿",
+        "󸮀",
+        "󸮁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_ducati_v4_fairing.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸮂󸮃",
+        "󸮄󸮅",
+        "󸮆󸮇",
+        "󸮈󸮉",
+        "󸮊󸮋",
+        "󸮌󸮍",
+        "󸮎󸮏",
+        "󸮐󸮑",
+        "󸮒󸮓",
+        "󸮔󸮕",
+        "󸮖󸮗",
+        "󸮘󸮙"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_ducati_v4_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸮚",
+        "󸮛",
+        "󸮜",
+        "󸮝",
+        "󸮞",
+        "󸮟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_ducati_v4_tank.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸮠󸮡",
+        "󸮢󸮣",
+        "󸮤󸮥",
+        "󸮦󸮧",
+        "󸮨󸮩",
+        "󸮪󸮫",
+        "󸮬󸮭",
+        "󸮮󸮯",
+        "󸮰󸮱",
+        "󸮲󸮳",
+        "󸮴󸮵",
+        "󸮶󸮷"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_ducati_v4_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸮸",
+        "󸮹",
+        "󸮺",
+        "󸮻",
+        "󸮼",
+        "󸮽"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_ducati_v4_seat.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸮾󸮿",
+        "󸯀󸯁",
+        "󸯂󸯃",
+        "󸯄󸯅",
+        "󸯆󸯇",
+        "󸯈󸯉",
+        "󸯊󸯋",
+        "󸯌󸯍",
+        "󸯎󸯏",
+        "󸯐󸯑",
+        "󸯒󸯓",
+        "󸯔󸯕"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/thumb/bodywork_moto_ducati_v4_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸯖",
+        "󸯗",
+        "󸯘",
+        "󸯙",
+        "󸯚",
+        "󸯛"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planechase:font/dialog/large/bodywork_moto_ducati_v4_tail.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "󸯜󸯝",
+        "󸯞󸯟",
+        "󸯠󸯡",
+        "󸯢󸯣",
+        "󸯤󸯥",
+        "󸯦󸯧",
+        "󸯨󸯩",
+        "󸯪󸯫",
+        "󸯬󸯭",
+        "󸯮󸯯",
+        "󸯰󸯱",
+        "󸯲󸯳"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "planechase:font/dialog/thumb/wheel_compact.png",
       "height": 9,
       "ascent": 7,

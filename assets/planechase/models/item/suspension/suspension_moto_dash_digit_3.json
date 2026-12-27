@@ -1,0 +1,1 @@
+{"texture_size":[64,32],"textures":{"0":"planechase:item/suspension/suspension_moto_dash","particle":"planechase:item/suspension/suspension_moto_dash"},"elements":[{"name":"dash_digit_3","from":[7.6875,7.4531,8],"to":[8.3125,8.5469,8],"faces":{"south":{"uv":[6.75,0.0,8.75,7.0],"texture":"#0"}}}]}

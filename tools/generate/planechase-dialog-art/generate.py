@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Pre-renders every PlaneChase bogie, rail piece, engine, exhaust and road wheel as custom-font glyph art for SovereignTinsel dialogs.
+Pre-renders every PlaneChase bogie, rail piece, engine, exhaust, motorcycle bodywork part and road wheel as custom-font glyph art for SovereignTinsel dialogs.
 
 Reads the bogie bbmodels (bettermodel names in PlaneChase rails/bogies.yml), the four rail piece item models and
-the engine, exhaust and road wheel item models (PlaneChase vehicles/engines.yml, exhausts.yml and wheels.yml), renders each with a small numpy z-buffer rasteriser (orthographic 3/4 view, nearest texture sampling,
+the engine, exhaust, bodywork and road wheel item models (PlaneChase vehicles/engines.yml, exhausts.yml, bodywork.yml and wheels.yml), renders each with a small numpy z-buffer rasteriser (orthographic 3/4 view, nearest texture sampling,
 alpha cutout, Minecraft-style face shading) and writes:
 
     assets/planechase/textures/font/dialog/<thumb|large>/<id path>.png
@@ -620,7 +620,7 @@ def main() -> int:
                     help="where to write dialog-art.json (default ../PlaneChase/src/main/resources/rails/dialog-art.json)")
     ap.add_argument("--bogies-yml", default=None, help="PlaneChase rails/bogies.yml (default next to the plugin index)")
     ap.add_argument("--vehicles-dir", default=None,
-                    help="PlaneChase vehicles/ with engines.yml, exhausts.yml and wheels.yml (default next to the plugin index)")
+                    help="PlaneChase vehicles/ with engines.yml, exhausts.yml, bodywork.yml and wheels.yml (default next to the plugin index)")
     ap.add_argument("--only", default=None, help="render only ids containing this text (PNGs only, no index or font)")
     args = ap.parse_args()
 
@@ -655,6 +655,11 @@ def main() -> int:
     for exhaust, (keys, _) in exhausts.items():
         jobs.append(([f"{NS}:{exhaust}"], exhaust, item_model(root, keys["model"]),
                      {"angles": (EXHAUST_YAW_DEG, PITCH_DEG)}))
+    bodywork = read_entries(vehicles / "bodywork.yml", "bodywork")
+    if not bodywork:
+        raise SystemExit(f"no bodywork read from {vehicles / 'bodywork.yml'}")
+    for part, (keys, _) in bodywork.items():
+        jobs.append(([f"{NS}:{part}"], part, item_model(root, keys["model"]), {}))
     wheels = read_entries(vehicles / "wheels.yml", "styles")
     if not wheels:
         raise SystemExit(f"no wheel styles read from {vehicles / 'wheels.yml'}")
@@ -710,7 +715,7 @@ def main() -> int:
     write_if_changed(TOOL_DIR / "allocations.json", alloc.dumps().encode("utf-8"))
     self_check(root, index, font_path, ids)
     print(f"ok: {len(jobs)} pictures for {len(images)} ids ({bogie_count} bogies, {len(RAILS)} rails, "
-          f"{len(engines)} engines, {len(exhausts)} exhausts, {len(wheels)} wheel styles in {wheel_ids} sizes), "
+          f"{len(engines)} engines, {len(exhausts)} exhausts, {len(bodywork)} bodywork parts, {len(wheels)} wheel styles in {wheel_ids} sizes), "
           f"U+{CP_START:X}..U+{alloc.next - 1:X}")
     return 0
 
