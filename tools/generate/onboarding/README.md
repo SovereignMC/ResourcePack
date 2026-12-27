@@ -1,0 +1,74 @@
+# Onboarding scene font
+
+The onboarding dialogs of SovereignHelp paint an animated full-screen backdrop behind the dialog. The contract
+(tag colour, scene numbers) is "Pack scene contract" in `SovereignHelp/docs/ONBOARDING.md`; the shader is
+`SC_VS` / `SC_FS` in `tools/generate/boundaries/boundary_shaders.py`.
+
+```bash
+python3 tools/generate/onboarding/scene_texture.py           # textures + font (python3, numpy, Pillow)
+python3 tools/generate/onboarding/scene_texture.py --check   # committed files match the source image
+python3 -I tools/generate/boundaries/boundary_shaders.py     # shaders
+tools/verify/boundary_shaders.sh                             # stale check + compile, every client
+python3 -I tools/verify/onboarding_scene.py --preview /tmp/scenes   # behaviour tests + PNG previews
+```
+
+## Source image
+
+`tools/art/onboarding/earth_source.png` is the server's own world map, the 840x484 whole-Earth crop (28 px from
+the top) of the two SovereignMapRenderer zoom-1 tiles `0_-1.webp` and `1_-1.webp` placed side by side. It is in
+Miller cylindrical projection (about 83.7 N to 74.6 S); the generator reprojects it to equirectangular.
+
+## scene.png (256x256, own font atlas page)
+
+| Area | Contents |
+|---|---|
+| rows 0..127 | Day map, equirectangular (ocean recoloured, land from the map) |
+| rows 128..255 | R cloud density (periodic in x), G city lights, B water mask |
+| texel (255, 255) | magic `#C35A9E`, how the vertex shader knows the page |
+
+Every texel is opaque: the client measures the glyph's advance from the last column with a non-zero alpha, so it
+is 257. PackSquash must keep the file lossless (`squash-release.yml`).
+
+## Font `sovereignmc:onboarding/scene`
+
+| Char | Meaning |
+|---|---|
+| `U+E000` | the scene glyph, 256x256, advance 257 |
+| `U+E001` | space, -257: cancels `U+E000` exactly |
+| `U+E002` | transparent 1x1 anchor at GUI y 0, advance 1 |
+| `U+E003` | transparent 1x1 anchor at GUI y about 4096, advance 1 |
+| `U+E010` `U+E011` `U+E012` | spaces -2048, +4095, -2049 around the anchors |
+
+Dialog title, first component (colour `#5A S9 PP`, `shadow_color` 0, this font):
+
+```
+\uE000\uE001\uE010\uE002\uE011\uE003\uE012
+```
+
+Its net advance is 0, so the title text that follows stays centred. A tooltip needs only `\uE000\uE001`.
+
+### Layering (why the anchors exist)
+
+From 1.21.6 the GUI draws in layers: an element goes above another only if their CPU bounds intersect, and inside
+one layer every sprite is drawn before every glyph. The shader moves the scene's vertices but the client still
+sorts by the unmoved 256x256 quad, so a button sprite outside it (a footer button on a tall window) would land in
+the title's layer and be painted over. The two off-screen anchors widen the title's bounds to the whole screen, so
+everything added after the title is drawn above it. They are off screen and cost no pixels.
+
+## Tooltip (hover) version
+
+A glyph whose top is more than 6 GUI px below the top of the screen is in a tooltip: it covers only the right
+third, at 45 % opacity (less over the dialog column). A dialog title puts the top at y 0 (title text at y 11,
+ascent 18).
+
+## Spawn globe
+
+```bash
+python3 tools/generate/onboarding/globe_model.py           # models, items, textures (python3, numpy, Pillow)
+python3 tools/generate/onboarding/globe_model.py --check   # committed files match the source image
+```
+
+`sovereignmc:onboarding/globe` (voxel sphere, at most 160 elements, textured from `earth_source.png`) and
+`sovereignmc:onboarding/globe_ring` (16 bars in the equator plane). Both span -16..32, 3 blocks before the item
+display's scale. SovereignHelp (`onboarding/world/Globe.java`) shows them on item displays with transform `NONE`,
+tilted, and turns the sphere. The elements are shaded like blocks on purpose, so no `shade` keys.

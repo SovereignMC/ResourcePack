@@ -73,3 +73,8 @@ GUI text targets above gain a fragment file: base and `format_84` `rendertype_te
 Dialogs (contract v2): a glyph whose shadow colour has alpha `0x60..0x6F` carries a dialog viewport
 (box `6n x 9n` px, left `floor(Wi/2) + 4dx`, top `clamp(Hi - below, 33, 63) + 4 + 9 line`); its shadow quad
 draws the model, and its main quad (colour `#000D02`, tag role 2) is collapsed.
+
+## Onboarding scenes (GUI text)
+
+`SC_VS` / `SC_FS` (functions `sceneVertex`, `sceneColor`) are in all four GUI text shaders, checked before the
+player model and the HUD pin. Contract and textures: `tools/generate/onboarding/README.md`.

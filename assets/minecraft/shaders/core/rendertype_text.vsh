@@ -5,6 +5,8 @@
 // GUI text whose colour carries the HUD tag is drawn at a fixed size and pinned to a screen
 // edge (contract: SovereignTinsel/docs/HUD_PIN.md). A GUI player-head glyph carrying the model tag
 // becomes a 3D player model in a chest viewport (SovereignTinsel/docs/PLAYER_MODEL.md).
+// The tagged onboarding glyph is stretched over the screen as an animated scene
+// (SovereignHelp/docs/ONBOARDING.md, "Pack scene contract").
 // Glyphs in the Patron tag colours are animated (aurora hue + wave, see the generator's PATRON_VS).
 // All other text renders exactly like vanilla.
 
@@ -18,6 +20,7 @@ in vec4 Color;
 in vec2 UV0;
 in ivec2 UV2;
 
+uniform sampler2D Sampler0;
 uniform sampler2D Sampler2;
 
 out float sphericalVertexDistance;
@@ -27,6 +30,9 @@ out vec2 texCoord0;
 out vec2 pmLocal;
 flat out vec4 pmRect;
 flat out vec4 pmParams;
+out vec2 scPos;
+flat out vec4 scView;
+flat out vec4 scInfo;
 
 vec4 hudPin(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, out vec4 outColor) {
     outColor = color;
@@ -98,6 +104,49 @@ bool patronVertex(vec4 clipPos, vec4 color, vec2 screenSize, mat4 projMat, float
     float gui = max(1.0, floor(screenSize.x / W + 0.5));
     float dy = floor(1.25 * sin(6.2831853 * t / 2.4 - 0.75 * i) * gui + 0.5) / gui;
     outPos = vec4(clipPos.x, clipPos.y + projMat[1][1] * dy * clipPos.w, clipPos.z, clipPos.w);
+    return true;
+}
+
+bool sceneVertex(vec4 clipPos, vec4 color, vec2 uv, sampler2D page, vec2 screenSize, mat4 projMat, float gameTime,
+                 out vec4 outPos, out vec2 pos, out vec4 view, out vec4 info) {
+    outPos = clipPos;
+    pos = vec2(0.0);
+    view = vec4(0.0);
+    info = vec4(0.0);
+    ivec3 c = ivec3(floor(color.rgb * 255.0 + 0.5));
+    bool front = c.r == 90 && (c.g & 15) == 9 && c.g <= 105;
+    bool shadow = c.r == 22 && (c.g & 3) == 2 && c.g <= 26 && c.b <= 63;
+    if (!front && !shadow) {
+        return false;
+    }
+    vec2 q = uv * 256.0;
+    bvec2 lo = lessThan(abs(q), vec2(0.02));
+    bvec2 hi = lessThan(abs(q - 256.0), vec2(0.02));
+    if (!(lo.x || hi.x) || !(lo.y || hi.y)) {
+        return false;
+    }
+    ivec4 magic = ivec4(floor(texelFetch(page, ivec2(255), 0) * 255.0 + 0.5));
+    if (magic != ivec4(195, 90, 158, 255)) {
+        return false;
+    }
+    if (shadow) {
+        outPos = vec4(-4.0 * clipPos.w, -4.0 * clipPos.w, clipPos.z, clipPos.w);
+        return true;
+    }
+    float W = 2.0 / abs(projMat[0][0]);
+    float H = 2.0 / abs(projMat[1][1]);
+    vec2 corner = vec2(hi.x ? 1.0 : 0.0, hi.y ? 1.0 : 0.0);
+    // a dialog title puts the quad's top at GUI y 0 (ascent 18); a tooltip puts it at the cursor, lower down
+    float top = (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1] - corner.y * 256.0;
+    float hover = top > 6.0 ? 1.0 : 0.0;
+    float left = hover > 0.5 ? W * (2.0 / 3.0) : 0.0;
+    vec2 p = vec2(mix(left, W, corner.x), H * corner.y);
+    outPos = vec4((projMat[0][0] * p.x + projMat[3][0]) * clipPos.w,
+                  (projMat[1][1] * p.y + projMat[3][1]) * clipPos.w,
+                  clipPos.z, clipPos.w);
+    pos = (p - vec2(W, H) * 0.5) / H;
+    view = vec4(W / H, 1.0 / max(screenSize.y, 1.0), 160.0 / H, hover);
+    info = vec4(float((c.g >> 4) + 1), float(c.b), gameTime, color.a);
     return true;
 }
 
@@ -205,7 +254,11 @@ void main() {
     pmLocal = vec2(0.0);
     pmRect = vec4(0.0);
     pmParams = vec4(0.0);
+    scPos = vec2(0.0);
+    scView = vec4(0.0);
+    scInfo = vec4(0.0);
     if (abs(ProjMat[2][3]) < 1e-5
+            && !sceneVertex(gl_Position, Color, UV0, Sampler0, ScreenSize, ProjMat, GameTime, gl_Position, scPos, scView, scInfo)
             && !playerModelVertex(gl_Position, Color, UV0, ProjMat, GameTime, gl_Position, pmLocal, pmRect, pmParams)) {
         if (!patronVertex(gl_Position, Color, ScreenSize, ProjMat, GameTime, gl_Position, hudColor)) {
             gl_Position = hudPin(gl_Position, Color, ScreenSize, ProjMat, hudColor);
