@@ -72,3 +72,20 @@ python3 tools/generate/onboarding/globe_model.py --check   # committed files mat
 `sovereignmc:onboarding/globe_ring` (16 bars in the equator plane). Both span -16..32, 3 blocks before the item
 display's scale. SovereignHelp (`onboarding/world/Globe.java`) shows them on item displays with transform `NONE`,
 tilted, and turns the sphere. The elements are shaded like blocks on purpose, so no `shade` keys.
+
+# Tutorial Book
+
+`tutorial_book.py` writes the Tutorial Book item and the "Open your Tutorial Book" screen prompt. SovereignHelp uses
+both; its side of the contract is "Kits, directions and tutorial" in `SovereignHelp/docs/ONBOARDING.md`.
+
+```bash
+python3 tools/generate/onboarding/tutorial_book.py [--client-jar JAR]   # python3, numpy, Pillow
+python3 tools/generate/onboarding/tutorial_book.py --check              # committed files are current
+```
+
+- **Item:** `assets/minecraft/items/book.json` picks the custom look for the custom model data string
+  `sovereignmc:tutorial_book`; every other book stays vanilla. In menus it is the 16x16 icon with the turning globe
+  (16 frames), everywhere else a small 3D book.
+- **Prompt:** font `sovereignmc:tutorial_prompt`, sent as a subtitle (drawn at 2x, so a texel is one GUI pixel) without a
+  shadow. `U+E001`..`U+E009` hold the book in hotbar slot 1..9, `U+E00A` right-click, `U+E00B` find it in the inventory.
+  148x124 GUI px: it fits beside the sidebar and above the quest line on a 427x240 GUI.
