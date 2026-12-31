@@ -95,6 +95,7 @@ zip is built by CI (see below).
 | `tools/generate/items/` | Flag holder texture generator. |
 | `tools/generate/lobby_planes/` | Lobby plane schematic -> single item model baker (`schems/*.schem`, `planes.json`, `tests/`). |
 | `tools/generate/fishing/` | Fish icons (`fish.yml`) and core-shader fishing rod viewmodels (`rods.yml`, Blockbench sources in `tools/art/fishing/`). See its README. |
+| `tools/generate/protection/` | Starter protection HUD ("Fuse") font `sovereignmc:protection/fuse` (`fuse_hud.py`, contract `FUSE_HUD.md`, shared with SovereignHelp). |
 | `tools/verify/` | Pack and Argentum integrity checks. |
 | `tools/render/` | Offline Minecraft text renderer and its metric reference. |
 | `tools/migrate/` | One-shot Argentum texture migration. |

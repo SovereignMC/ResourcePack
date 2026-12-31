@@ -188,6 +188,12 @@ jobs:
             color_quantization_target = 'none'
             skip_alpha_optimizations = true
 
+            # Starter protection HUD glyphs ("Fuse", tools/generate/protection): every cell's advance is
+            # pinned, by an alpha-1 texel or its opaque last column. Keep them lossless.
+            ['assets/sovereignmc/textures/font/protection/fuse/*.png']
+            color_quantization_target = 'none'
+            skip_alpha_optimizations = true
+
             # Onboarding scene (tools/generate/onboarding): the shader reads the map with
             # texelFetch and recognises the page by one exact texel.
             ['assets/sovereignmc/textures/font/onboarding/*.png']
