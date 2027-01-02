@@ -85,6 +85,17 @@ python3 tools/generate/onboarding/globe_model.py --check   # committed files mat
 display's scale. SovereignHelp (`onboarding/world/Globe.java`) shows them on item displays with transform `NONE`,
 tilted, and turns the sphere. The elements are shaded like blocks on purpose, so no `shade` keys.
 
+## Guide arrow
+
+```bash
+python3 tools/generate/onboarding/guide_arrow.py           # model, item, texture (python3, Pillow)
+python3 tools/generate/onboarding/guide_arrow.py --check
+```
+
+`sovereignmc:onboarding/guide_arrow`: the "GPS" arrow that SovereignHelp (`onboarding/guide/`) floats in front of one
+player. The tip points to model +Z; the client turns item displays by 180 degrees, so an unrotated display with
+transform `NONE` points to -Z. Barb angles are 45 degrees because clients before 1.21.11 only take steps of 22.5.
+
 # Tutorial Book
 
 `tutorial_book.py` writes the Tutorial Book item and the "Open your Tutorial Book" screen prompt. SovereignHelp uses
