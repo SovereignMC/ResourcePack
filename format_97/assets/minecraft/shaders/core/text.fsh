@@ -858,8 +858,254 @@ vec3 scFactory(vec2 p, vec4 view, float time) {
     return col;
 }
 
+const vec3 SG_INK = vec3(14.0, 11.0, 22.0) / 255.0;
+const vec3 SG_BLUE = vec3(43.0, 43.0, 255.0) / 255.0;
+const vec3 SG_LAGOON = vec3(0.0, 196.0, 167.0) / 255.0;
+const vec3 SG_RED = vec3(255.0, 59.0, 31.0) / 255.0;
+const vec3 SG_YELLOW = vec3(217.0, 242.0, 28.0) / 255.0;
+const vec3 SG_R = vec3(1.0, 0.0, 0.0);
+const vec3 SG_G = vec3(0.0, 1.0, 0.0);
+const vec3 SG_B = vec3(0.0, 0.0, 1.0);
+
+// top of the first of 18 body lines: header 33, footer 33, 4 px of padding, 30 px of slack when there is room
+float sgBodyTop(float H) {
+    return clamp(H - 203.0, 33.0, 63.0) + 4.0;
+}
+
+float sgFetch(sampler2D page, ivec2 t, vec3 plane) {
+    return dot(texelFetch(page, t, 0).rgb, plane);
+}
+
+// bilinear read inside the cell (256 wide, `rows` high, from `row`); t in texels from the cell's corner
+float sgRead(sampler2D page, vec3 plane, vec2 t, int row, int rows) {
+    t = clamp(t, vec2(0.5), vec2(255.5, float(rows) - 0.5)) - 0.5;
+    ivec2 i = ivec2(floor(t));
+    vec2 f = t - vec2(i);
+    ivec2 j = min(i + 1, ivec2(255, rows - 1));
+    return mix(mix(sgFetch(page, ivec2(i.x, row + i.y), plane), sgFetch(page, ivec2(j.x, row + i.y), plane), f.x),
+               mix(sgFetch(page, ivec2(i.x, row + j.y), plane), sgFetch(page, ivec2(j.x, row + j.y), plane), f.x), f.y);
+}
+
+// coverage of a field value; `texels` per framebuffer pixel
+float sgEdge(float v, float texels) {
+    return clamp(0.5 + (v * 255.0 - 128.0) / 127.0 * 4.0 / texels, 0.0, 1.0);
+}
+
+// A string: q in GUI px from the left end of its baseline box (bottom of the cell), `scale` texels per GUI px.
+float sgText(sampler2D page, vec3 plane, vec2 q, float scale, float px, int row, int rows, int chunks) {
+    vec2 t = vec2(q.x * scale + 4.0, q.y * scale + float(rows) - 4.0);
+    float wide = 256.0 + 248.0 * float(chunks - 1);
+    if (t.x < 0.0 || t.y < 0.0 || t.x >= wide || t.y >= float(rows)) {
+        return 0.0;
+    }
+    if (chunks > 1 && t.x >= 252.0) {
+        t.x -= 248.0;
+        row += rows;
+    }
+    return sgEdge(sgRead(page, plane, t, row, rows), scale * px);
+}
+
+// a slab from x0 to x1 (at its middle height) between y0 and y1, leaning right by `lean` per px
+float sgSlab(vec2 p, float x0, float x1, float y0, float y1, float lean, float px) {
+    float x = p.x + (p.y - 0.5 * (y0 + y1)) * lean;
+    return scCover(max(max(x0 - x, x - x1), max(y0 - p.y, p.y - y1)), px);
+}
+
+vec3 sgQuarters(vec2 d) {
+    float a = fract((atan(d.x, -d.y) - 0.2094) / SC_TAU);
+    return a < 84.0 / 360.0 ? SG_YELLOW : a < 168.0 / 360.0 ? SG_RED : a < 270.0 / 360.0 ? SG_BLUE : SG_LAGOON;
+}
+
+// the halftone Earth; q from the centre in radii, y down. Dots sit still on the screen and the map turns below.
+float sgGlobe(sampler2D page, vec2 q, float px, float time) {
+    const vec2 CELL = vec2(0.0215, 0.0215 * 1.7320508);
+    float best = 0.0;
+    for (int k = 0; k < 2; k++) {
+        vec2 shift = float(k) * 0.5 * CELL;
+        vec2 c = (floor((q - shift) / CELL) + 0.5) * CELL + shift;
+        float r2 = dot(c, c);
+        if (r2 > 0.965) {
+            continue;
+        }
+        vec3 n = vec3(c.x, -c.y, sqrt(1.0 - r2));
+        const float CL = 0.9336;  // the view looks down from 21 degrees north
+        const float SL = 0.3584;
+        vec3 m = vec3(n.x, n.y * CL + n.z * SL, n.z * CL - n.y * SL);
+        float lon = atan(m.x, m.z) + 0.30 - SC_TAU * scCyc(time, 4.0);
+        float lat = asin(clamp(m.y, -1.0, 1.0));
+        vec2 uv = vec2(fract(lon / SC_TAU + 0.5), 0.5 - lat / 3.14159265);
+        float land = smoothstep(0.35, 0.65, scMap(page, uv, 0, 1.0).r);
+        float light = clamp(dot(n, vec3(-0.35, 0.42, 0.84)), 0.0, 1.0);
+        float size = mix(0.16, 0.40 + 0.20 * light, land) * CELL.x;
+        best = max(best, scCover(length(q - c) - size, px) * mix(0.34, 1.0, land));
+    }
+    return best;
+}
+
+vec4 sgTitle(sampler2D page, vec2 p, vec4 view, vec4 info) {
+    float px = view.z;
+    float cx = view.x * 0.5;
+    float T = sgBodyTop(view.y);
+    bool hover = info.y > 0.5;
+    float left = cx - 197.0;
+
+    // the Start button: 100 x 28 over body lines 14..17
+    float push = hover ? 5.0 : 0.0;
+    float by = T + 130.0;
+    float start = sgSlab(p, left + push, left + 100.0 + push, by, by + 28.0, 0.21, px);
+    float word = sgText(page, SG_B, p - vec2(left + 29.0 + push, by + 21.0), 90.0 / 19.0, px, 0, 80, 1);
+    vec3 button = hover ? mix(vec3(1.0), SG_INK, word) : mix(SG_INK, vec3(1.0), word);
+    if (hover && (p.y >= view.y - 33.0 || (abs(p.x - cx - 5.0) < 13.0 && abs(p.y - 16.0) < 13.0))) {
+        return vec4(0.0);  // the footer buttons and the warning button stay visible
+    }
+
+    vec2 centre = vec2(cx + 0.479 * view.y, 0.5 * view.y);
+    float R = 0.452 * view.y;
+    vec2 d = p - centre;
+    float e = px * 0.25;
+    vec3 col = 0.25 * (sgQuarters(d + vec2(e, e)) + sgQuarters(d + vec2(-e, e))
+                     + sgQuarters(d + vec2(e, -e)) + sgQuarters(d - vec2(e, e)));
+    float disc = scCover(length(d) - R, px);
+    if (disc > 0.0) {
+        col = mix(col, mix(SG_INK, vec3(1.0), sgGlobe(page, d / R, px / R, info.z)), disc);
+    }
+    col = mix(col, SG_INK, sgSlab(p, -1000.0, cx + 76.0, T + 12.0, T + 94.0, 0.21, px));
+    col = mix(col, vec3(1.0), sgText(page, SG_G, p - vec2(left, T + 68.0), 122.0 / 54.0, px, 0, 128, 2));
+    col = mix(col, vec3(1.0), sgText(page, SG_R, p - vec2(left + 1.0, T + 88.0), 24.0 / 11.5, px, 128, 38, 1));
+    col = mix(col, vec3(1.0), sgSlab(p, -1000.0, cx - 40.0, T + 101.0, T + 123.0, 0.21, px));
+    col = mix(col, SG_INK, sgText(page, SG_R, p - vec2(left, T + 117.0), 25.0 / 8.6, px, 166, 36, 2));
+    col = mix(col, button, start);
+    return vec4(col, info.w);
+}
+
+vec3 sgGround(int i) {
+    return i == 0 ? SG_BLUE : i == 1 ? SG_LAGOON : i == 2 ? SG_RED : SG_YELLOW;
+}
+
+// left edge of column i from the centre; the hovered one (hot, or -1) is 1.6 units wide
+float sgColumn(int i, int hot, float unit) {
+    return -200.0 + unit * (float(i) + (hot >= 0 && i > hot ? 0.6 : 0.0));
+}
+
+// Parameter: bits 0..1 the poster (its page), bits 2..4 the hovered poster + 1 or 0, bits 5..6 its state
+// (0 open, 1 finished, 2 not available). Each poster paints only its own column; the first one also paints the
+// heading and the footer bar. Columns are 100 px of the 400 px body, skewed about its middle line.
+vec4 sgPoster(sampler2D page, vec2 p, vec4 view, vec4 info) {
+    const float LEAN = 0.14;
+    int param = int(info.y + 0.5);
+    int me = param & 3;
+    int hot = ((param >> 2) & 7) - 1;
+    int state = (param >> 5) & 3;
+    float px = view.z;
+    float cx = view.x * 0.5;
+    float floorY = view.y - 33.0;
+    float axis = sgBodyTop(view.y) + 81.0;
+
+    if (p.y >= floorY) {
+        return hot < 0 && me == 0 ? vec4(SG_INK, info.w) : vec4(0.0);
+    }
+    float x = p.x - cx + (p.y - axis) * LEAN;
+    float unit = hot < 0 ? 100.0 : 400.0 / 4.6;
+    if (p.y < 40.0) {
+        // heading slab: the same in every version, with the dialog's warning button on it
+        float slab = sgSlab(p, -1000.0, cx + 28.0, 5.0, 35.0, 0.21, px);
+        float tag = sgSlab(p, cx + 40.0, cx + 152.0, 11.0, 29.0, 0.21, px);
+        float over = max(slab, tag);
+        if (me == 0 && over > 0.0 && (hot < 0 || over < 1.0)) {
+            float a = sgText(page, SG_R, p - vec2(cx - 197.0, 29.0), 38.0 / 25.0, px, 212, 43, 1);
+            float b = sgText(page, SG_G, p - vec2(cx + 48.0, 25.1), 23.0 / 9.3, px, 212, 43, 1);
+            vec3 col = tag > 0.0 ? mix(vec3(1.0), SG_INK, b) : mix(SG_INK, vec3(1.0), a);
+            // the soft edge blends with the column behind it, which leaves this pixel to the heading
+            int under = 0;
+            for (int i = 1; i < 4; i++) {
+                under += x >= sgColumn(i, hot, unit) ? 1 : 0;
+            }
+            vec3 back = sgGround(under);
+            back = hot >= 0 && under != hot ? mix(back, SG_INK, 0.30) : back;
+            return vec4(mix(back, col, over), info.w);
+        }
+        if (over > 0.0) {
+            return vec4(0.0);
+        }
+    }
+
+    float x0 = sgColumn(me, hot, unit);
+    float x1 = x0 + unit * (me == hot ? 1.6 : 1.0);
+    // each column keeps the pixel centres from half a pixel left of its edge and blends that one pixel
+    float halfPx = 0.5 * px;
+    if ((me > 0 && x < x0 - halfPx) || (me < 3 && x >= x1 - halfPx)) {
+        return vec4(0.0);
+    }
+
+    vec3 ground = sgGround(me);
+    vec3 ink = me == 0 ? vec3(1.0) : SG_INK;
+    vec3 col = ground;
+
+    // text block, from the floor up; every line starts on the slanted edge
+    float from = cx + x0 + 9.0;
+    float textTop = floorY - 62.0;
+
+    // the picture, in units of its SVG, filling the space above the text
+    float h = min(textTop - 44.0, 165.0);
+    float unitPx = 620.0 / h;
+    float middle = (me == hot ? 0.5 : 0.56) * (x1 - x0) + x0;
+    float drift = sin(SC_TAU * scCyc(info.z, 300.0) + float(me));
+    vec2 q = vec2(p.x - cx - middle + (textTop - 0.5 * h - axis) * LEAN, p.y - textTop + h) * unitPx;
+    q.x += me == 0 ? 440.0 : me == 1 ? 400.0 : me == 2 ? 440.0 : 470.0;
+    vec2 body = q + vec2(0.0, me < 2 ? drift * 7.0 : 0.0);
+    vec2 t = (body + vec2(45.0, 0.0)) * (256.0 / 930.0);
+    float texels = unitPx * px * (256.0 / 930.0);
+    if (t.x > 0.0 && t.x < 256.0 && t.y > 0.0 && t.y < 176.0) {
+        float shape = sgEdge(sgRead(page, SG_R, t, 0, 176), texels);
+        float white = sgEdge(sgRead(page, SG_G, t, 0, 176), texels);
+        // dividing by the shape keeps ink out of an edge that white shares with the ground
+        col = mix(col, mix(SG_INK, vec3(1.0), clamp(white / max(shape, 0.01), 0.0, 1.0)), shape);
+    }
+    if (me < 2 && q.y < 600.0) {
+        float roll = SC_TAU * (q.x / 234.0 - scCyc(info.z, 240.0));
+        col = mix(col, vec3(1.0), scCover((484.0 - 21.0 * sin(roll) - q.y) / unitPx, px));
+        col = mix(col, SG_INK, scCover((542.0 - 17.0 * sin(roll) - q.y) / unitPx, px));
+        col = mix(col, ground, scCover((596.0 - q.y) / unitPx, px));
+    }
+
+    float y = floorY - 42.0;
+    col = mix(col, ink, sgText(page, SG_B, p - vec2(from - (y - axis) * LEAN, y), 45.0 / 14.2, px, 0, 60, 1));
+    y = floorY - 31.0;
+    vec2 at = p - vec2(from - (y - axis) * LEAN, y);
+    float small = 26.0 / 9.6;
+    float line = state == 0 ? sgText(page, SG_B, at, small, px, 60, 36, 1)
+               : state == 1 ? sgText(page, SG_R, at, small, px, 176, 36, 1)
+                            : sgText(page, SG_G, at, small, px, 176, 36, 1);
+    col = mix(col, ink, line);
+    if (me == hot) {
+        y = floorY - 18.0;
+        small = 28.0 / 8.4;
+        col = mix(col, ink, sgText(page, SG_B, p - vec2(from - (y - axis) * LEAN, y), small, px, 96, 38, 2));
+        y = floorY - 7.0;
+        col = mix(col, ink, sgText(page, SG_B, p - vec2(from - (y - axis) * LEAN, y), small, px, 172, 38, 2));
+    }
+    if (state > 0) {
+        col = mix(vec3(dot(col, vec3(0.30, 0.55, 0.15))), col, 0.25);
+    }
+    if (hot >= 0 && me != hot) {
+        col = mix(col, SG_INK, 0.30);
+    }
+    if (me > 0 && x < x0 + halfPx) {
+        vec3 back = sgGround(me - 1);
+        back = hot >= 0 && me - 1 != hot ? mix(back, SG_INK, 0.30) : back;
+        col = mix(back, col, (x - x0) / px + 0.5);
+    }
+    return vec4(col, info.w);
+}
+
 vec4 sceneColor(sampler2D map, vec2 p, vec4 view, vec4 info) {
     int scene = int(info.x + 0.5) - 1;
+    if (scene == 7) {
+        return sgTitle(map, p, view, info);
+    }
+    if (scene == 8) {
+        return sgPoster(map, p, view, info);
+    }
     float time = info.z;
     vec3 col;
     if (scene <= 1 || scene == 6) {

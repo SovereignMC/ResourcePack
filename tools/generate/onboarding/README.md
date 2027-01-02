@@ -38,6 +38,7 @@ is 257. PackSquash must keep the file lossless (`squash-release.yml`).
 | `U+E002` | transparent 1x1 anchor at GUI y 0, advance 1 |
 | `U+E003` | transparent 1x1 anchor at GUI y about 4096, advance 1 |
 | `U+E010` `U+E011` `U+E012` | spaces -2048, +4095, -2049 around the anchors |
+| `U+E004`–`U+E008` | Signal pages: title, craftbuilder, fisherman, gunslinger, engineer; same quad as `U+E000` |
 
 Dialog title, first component (colour `#5A S9 PP`, `shadow_color` 0, this font):
 
@@ -60,6 +61,17 @@ everything added after the title is drawn above it. They are off screen and cost
 A glyph whose top is more than 6 GUI px below the top of the screen is in a tooltip: it covers only the right
 third, at 45 % opacity (less over the dialog column). A dialog title puts the top at y 0 (title text at y 11,
 ascent 18).
+
+## Signal pages (signal_texture.py)
+
+```bash
+python3 tools/generate/onboarding/signal_texture.py           # numpy, Pillow, rsvg-convert
+python3 tools/generate/onboarding/signal_texture.py --check
+```
+
+`signal_title.png` and one `signal_<trade>.png` per trade, 256x256, magic texel `#C35A9F`. Every plane holds distance
+fields (128 = edge, 4 texels to 0 or 255), except the title's land mask in R rows 0..127. The rows are repeated in
+`SG_FS` of `boundary_shaders.py`. The trade texts must equal SovereignHelp's `TradeText`.
 
 ## Spawn globe
 

@@ -115,8 +115,8 @@ bool sceneVertex(vec4 clipPos, vec4 color, vec2 uv, sampler2D page, vec2 screenS
     view = vec4(0.0);
     info = vec4(0.0);
     ivec3 c = ivec3(floor(color.rgb * 255.0 + 0.5));
-    bool front = c.r == 90 && (c.g & 15) == 9 && c.g <= 105;
-    bool shadow = c.r == 22 && (c.g & 3) == 2 && c.g <= 26 && c.b <= 63;
+    bool front = c.r == 90 && (c.g & 15) == 9 && c.g <= 137;
+    bool shadow = c.r == 22 && (c.g & 3) == 2 && c.g <= 34 && c.b <= 63;
     if (!front && !shadow) {
         return false;
     }
@@ -127,7 +127,9 @@ bool sceneVertex(vec4 clipPos, vec4 color, vec2 uv, sampler2D page, vec2 screenS
         return false;
     }
     ivec4 magic = ivec4(floor(texelFetch(page, ivec2(255), 0) * 255.0 + 0.5));
-    if (magic != ivec4(195, 90, 158, 255)) {
+    // scenes 0..6 live on the scene page, 7 and 8 on the Signal pages (one more in blue)
+    bool signal = (shadow ? c.g : c.g / 4) >= 30;
+    if (magic != ivec4(195, 90, signal ? 159 : 158, 255)) {
         return false;
     }
     if (shadow) {
@@ -137,6 +139,16 @@ bool sceneVertex(vec4 clipPos, vec4 color, vec2 uv, sampler2D page, vec2 screenS
     float W = 2.0 / abs(projMat[0][0]);
     float H = 2.0 / abs(projMat[1][1]);
     vec2 corner = vec2(hi.x ? 1.0 : 0.0, hi.y ? 1.0 : 0.0);
+    if (signal) {
+        // always the whole screen; pos is in GUI px from the top left and the parameter says what is hovered
+        pos = vec2(W, H) * corner;
+        outPos = vec4((projMat[0][0] * pos.x + projMat[3][0]) * clipPos.w,
+                      (projMat[1][1] * pos.y + projMat[3][1]) * clipPos.w,
+                      clipPos.z, clipPos.w);
+        view = vec4(W, H, H / max(screenSize.y, 1.0), 0.0);
+        info = vec4(float((c.g >> 4) + 1), float(c.b), gameTime, color.a);
+        return true;
+    }
     // a dialog title puts the quad's top at GUI y 0 (ascent 18); a tooltip puts it at the cursor, lower down
     float top = (clipPos.y / clipPos.w - projMat[3][1]) / projMat[1][1] - corner.y * 256.0;
     float hover = top > 6.0 ? 1.0 : 0.0;

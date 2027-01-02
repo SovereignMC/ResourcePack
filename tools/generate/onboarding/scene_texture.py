@@ -182,6 +182,11 @@ def font() -> str:
          "height": 1, "ascent": 1, "chars": ["\ue002"]},
         {"type": "bitmap", "file": "sovereignmc:font/onboarding/anchor.png",
          "height": 1, "ascent": -4078, "chars": ["\ue003"]},
+        # Signal pages (signal_texture.py), same quad as the scene glyph
+        *({"type": "bitmap", "file": f"sovereignmc:font/onboarding/signal_{name}.png",
+           "height": 256, "ascent": 18, "chars": [char]}
+          for name, char in (("title", "\ue004"), ("craftbuilder", "\ue005"), ("fisherman", "\ue006"),
+                             ("gunslinger", "\ue007"), ("engineer", "\ue008"))),
         {"type": "space", "advances": {
             "\ue001": -257,   # cancels U+E000 exactly
             "\ue010": -2048,  # to the top-left anchor

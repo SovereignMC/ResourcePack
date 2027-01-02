@@ -493,6 +493,12 @@ change both together). Component: char `U+E000` of font `sovereignmc:onboarding/
 | 4 | gunslinger: range, targets, tracers |
 | 5 | engineer: factory, meshing gears, sparks |
 | 6 | landing: Earth turned to continent PP (0 North America, 1 South America, 2 Europe, 3 Middle East, 4 India, 5 South East Asia, 6 East Asia, 7 Oceania) |
+| 7 | Signal title page, own glyph page `U+E004`; PP 1 lights the Start button |
+| 8 | Signal trade posters, glyph pages `U+E005`–`U+E008`; PP = poster, hovered poster and state bits |
+
+Scenes 7 and 8 paint a complete screen, lettering included, instead of a backdrop (`SG_FS`; layout contract:
+"Signal screens" in the same SovereignHelp document). Their textures `signal_*.png` come from
+`tools/generate/onboarding/signal_texture.py` (art and Barlow Condensed, OFL, in `tools/art/onboarding/signal/`).
 
 Files: shader `SC_VS` / `SC_FS` in `tools/generate/boundaries/boundary_shaders.py` (part of all four GUI text
 shaders: base and `format_84` `rendertype_text`, `format_88` and `format_97` `text`, under `IS_GUI` on 26.2+);
@@ -502,11 +508,12 @@ generator and details `tools/generate/onboarding/` (source image `tools/art/onbo
 - The server writes `\uE000\uE001\uE010\uE002\uE011\uE003\uE012` as that component: `U+E001` cancels the glyph's
   advance (-257) and the rest are two off-screen anchors with zero net advance. Without them the client's GUI
   layering can draw buttons under the scene (see the generator README, "Layering").
-- Detection (vertex, GUI projection only): colour `#5A S9 PP` with S <= 6 (or its default shadow), UVs at the
-  edges of the atlas page, and the magic texel `#C35A9E` at (255, 255). The shadow quad is collapsed. Colour is
+- Detection (vertex, GUI projection only): colour `#5A S9 PP` with S <= 8 (or its default shadow), UVs at the
+  edges of the atlas page, and the magic texel at (255, 255): `#C35A9E` for S 0–6, `#C35A9F` for S 7 and 8. The shadow quad is collapsed. Colour is
   tested first, so other text takes the same path as before. The tag does not meet the HUD pin, player model,
   Patron or dialog-model tags.
-- A glyph whose top is below GUI y 6 is a tooltip: right third only, 45 % opacity.
+- A glyph whose top is below GUI y 6 is a tooltip: right third only, 45 % opacity. Scenes 7 and 8 always take the
+  whole screen; their hover versions are set in PP and stay transparent over the footer and the warning button.
 - Animations are whole cycles per 24000 ticks (the GameTime wrap); nothing flashes faster than 1 Hz. The dialog
   column (160 GUI px each side of the centre) is capped so white text keeps more than 7:1 contrast. The output is
   never discarded.

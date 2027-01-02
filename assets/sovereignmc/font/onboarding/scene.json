@@ -28,6 +28,51 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "sovereignmc:font/onboarding/signal_title.png",
+      "height": 256,
+      "ascent": 18,
+      "chars": [
+        "\ue004"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/onboarding/signal_craftbuilder.png",
+      "height": 256,
+      "ascent": 18,
+      "chars": [
+        "\ue005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/onboarding/signal_fisherman.png",
+      "height": 256,
+      "ascent": 18,
+      "chars": [
+        "\ue006"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/onboarding/signal_gunslinger.png",
+      "height": 256,
+      "ascent": 18,
+      "chars": [
+        "\ue007"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "sovereignmc:font/onboarding/signal_engineer.png",
+      "height": 256,
+      "ascent": 18,
+      "chars": [
+        "\ue008"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         "\ue001": -257,

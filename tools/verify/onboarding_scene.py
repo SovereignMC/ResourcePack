@@ -11,7 +11,9 @@ the client's own includes, feeds it glyph quads with the vertex data the client 
 * a tag colour without the exact UVs, or on another atlas page, renders as ordinary text;
 * the dialog column keeps at least 7:1 contrast against white text in every scene;
 * the picture at the end of the GameTime day equals the one at its start;
-* the scenes move, and no pixel area flashes faster than the contract allows.
+* the scenes move, and no pixel area flashes faster than the contract allows;
+* the Signal screens (scenes 7 and 8) cover the screen, their hover versions leave the vanilla buttons visible
+  and the hovered poster stays under the cursor.
 
 --preview DIR also writes PNGs of every scene at 854x480 and 1920x1080 with a mock 320 px dialog on top.
 Needs numpy, Pillow, libEGL, libGL and a 1.21.11 client jar (default ~/.minecraft/versions).
@@ -35,6 +37,7 @@ sys.path.append(str(ROOT / "tools/generate/boundaries"))
 import boundary_shaders  # noqa: E402
 
 PAGE = ROOT / "assets/sovereignmc/textures/font/onboarding/scene.png"
+SIGNAL = ["title", "craftbuilder", "fisherman", "gunslinger", "engineer"]
 SHADER = ROOT / "assets/minecraft/shaders/core/rendertype_text"
 SCENES = ["space", "space_low", "sea", "dusk", "range", "factory", "landing"]
 
@@ -308,6 +311,82 @@ def tests(sc: Scene) -> int:
     return failures
 
 
+def signal_quads(screen: str, hot: int, y: int = 0, states=(0, 0, 0, 0)):
+    """The glyph quads of a Signal screen; hot is 0 or the hovered poster + 1 (the title: 1)."""
+    out = []
+    for i, name in enumerate(SIGNAL[:1] if screen == "title" else SIGNAL[1:]):
+        rgba = np.asarray(Image.open(PAGE.with_name(f"signal_{name}.png")).convert("RGBA")).copy()
+        c = colour(7, hot) if screen == "title" else colour(8, i | hot << 2 | states[i] << 5)
+        out.append((f"signal_{name}", rgba, 60, y, 256, 256, INSET, c))
+    return out
+
+
+def signal_tests(sc: Scene) -> int:
+    failures = 0
+
+    def check(ok: bool, what: str):
+        nonlocal failures
+        print(("ok   " if ok else "FAIL ") + what)
+        failures += 0 if ok else 1
+
+    sizes = (((854, 480), 2), ((1280, 720), 3), ((960, 540), 2), ((1920, 1080), 3))
+    grounds = [(43, 43, 255), (0, 196, 167), (255, 59, 31), (217, 242, 28)]
+    for size, gui in sizes:
+        gw, gh = size[0] / gui, size[1] / gui
+        top = min(max(gh - 203, 33), 63) + 4
+        label = f"{size[0]}x{size[1]} at {gui}"
+        for screen, hovers in (("title", 1), ("trades", 4)):
+            rest = sc.r.draw(size, gui, signal_quads(screen, 0), 100)
+            check(bool((rest[..., 3] == 255).all()), f"signal {screen} covers {label}")
+            for hot in range(1, hovers + 1):
+                tip = sc.r.draw(size, gui, signal_quads(screen, hot, 90), 100)
+                bar = tip[int(np.ceil(gh - 33)) * gui:, :, 3]
+                warning = tip[6 * gui:26 * gui, int((gw / 2 - 5) * gui) + 1:int((gw / 2 + 15) * gui), 3]
+                check(not bar.any() and not warning.any(), f"signal {screen} hover {hot} leaves the buttons, {label}")
+                both = sc.r.draw(size, gui, signal_quads(screen, 0) + signal_quads(screen, hot, 90), 100)
+                check(bool((both[..., 3] == 255).all()), f"signal {screen} hover {hot} has no holes, {label}")
+                if screen == "title":
+                    continue
+                # wherever the plugin's region of a poster is, the hovered version shows that same poster
+                good = True
+                for line in range(0, 18, 3):
+                    y = top + line * 9 + 13.5
+                    shift = (line * 9 + 13.5 - 81) * 0.14
+                    for edge in ((hot - 1) * 100 + 2, hot * 100 - 2):
+                        x = gw / 2 - 200 + edge - shift
+                        alone = sc.r.draw(size, gui, [signal_quads(screen, hot, 90)[hot - 1]], 100)
+                        good &= alone[int(y * gui), int(x * gui), 3] == 255
+                check(good, f"signal poster {hot} stays under the cursor, {label}")
+    size, gui = (854, 480), 2
+    for i, name in enumerate(SIGNAL[1:]):
+        flat = sc.r.draw(size, gui, [signal_quads("trades", 0)[i]], 100)[120:400].reshape(-1, 4)
+        check(bool((np.abs(flat[:, :3].astype(int) - grounds[i]).max(axis=1) < 3).any()), f"signal {name} has its colour")
+        sh = [(k, p, x, y, w, h, uv, shadow_of(c)) for k, p, x, y, w, h, uv, c in signal_quads("trades", 0)[i:i + 1]]
+        check(not sc.r.draw(size, gui, sh, 100).any(), f"signal {name} shadow draws nothing")
+    wrong = [("scene", sc.page, 20, 10, 256, 256, INSET, colour(8))]
+    check(not sc.r.draw(size, gui, wrong, 100)[:, (20 + 256) * gui + 1:, 3].any(), "scene 8 on the scene page is ordinary text")
+    for screen in ("title", "trades"):
+        a, b, later = (sc.r.draw(size, gui, signal_quads(screen, 0), t).astype(int) for t in (0, 24000, 90))
+        check(float((np.abs(a - b).max(axis=-1) > 8).mean()) < 0.0005, f"signal {screen}: seamless over the day wrap")
+        check(int((np.abs(a - later).max(axis=-1) > 8).sum()) > 150, f"signal {screen}: animates")
+        means = [float(sc.r.draw(size, gui, signal_quads(screen, 0), 1000 + i / 3.0)[..., :3].mean()) for i in range(90)]
+        check(float(np.abs(np.diff(means)).max()) < 1.0 and max(means) - min(means) < 8.0, f"signal {screen}: no flashing")
+    return failures
+
+
+def signal_previews(sc: Scene, out: Path):
+    for size, gui in (((1280, 720), 3), ((1920, 1080), 3)):
+        for name, quads in {
+            "title": signal_quads("title", 0),
+            "title_hover": signal_quads("title", 0) + signal_quads("title", 1, 90),
+            "trades": signal_quads("trades", 0),
+            "trades_states": signal_quads("trades", 0, 0, (1, 0, 2, 0)),
+            **{f"trades_hover{h}": signal_quads("trades", 0) + signal_quads("trades", h, 90) for h in range(1, 5)},
+        }.items():
+            Image.fromarray(sc.r.draw(size, gui, quads, 100), "RGBA").convert("RGB").save(
+                out / f"signal_{name}_{size[0]}.png")
+
+
 def mock_dialog(img: np.ndarray, gui: int, scene: int) -> Image.Image:
     """A 320 px dialog over the scene: title, body text, cards and a footer button."""
     h, w = img.shape[:2]
@@ -378,13 +457,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--preview", type=Path, help="write preview PNGs here")
     ap.add_argument("--client-jar", type=Path, default=Path.home() / ".minecraft/versions/1.21.11/1.21.11.jar")
+    ap.add_argument("--only", choices=("scenes", "signal"), help="run one half (the halves can run side by side)")
     args = ap.parse_args()
     with tempfile.TemporaryDirectory() as td:
         vsh, fsh = load_shaders(args.client_jar, Path(td))
     sc = Scene(Renderer(vsh, fsh))
     if args.preview:
         previews(sc, args.preview)
-    return 1 if tests(sc) else 0
+        signal_previews(sc, args.preview)
+    failures = 0
+    if args.only != "signal":
+        failures += tests(sc)
+    if args.only != "scenes":
+        failures += signal_tests(sc)
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
